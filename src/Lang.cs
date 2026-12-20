@@ -1,21 +1,46 @@
 using System;
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Threading;
+
+// Údaje, které Windows ukazuje ve vlastnostech souboru (karta Podrobnosti).
+[assembly: AssemblyTitle(TotalPcStressTest.App.Name + " - CPU and RAM stress test for desktops and laptops")]
+[assembly: AssemblyProduct(TotalPcStressTest.App.Name)]
+[assembly: AssemblyCompany(TotalPcStressTest.App.Author)]
+[assembly: AssemblyCopyright("Copyright © " + TotalPcStressTest.App.Year + " " + TotalPcStressTest.App.Author + ", MIT license")]
+[assembly: AssemblyVersion(TotalPcStressTest.App.Version + ".0")]
+[assembly: AssemblyFileVersion(TotalPcStressTest.App.Version + ".0")]
+[assembly: AssemblyInformationalVersion(TotalPcStressTest.App.Version)]
 
 namespace TotalPcStressTest
 {
-    /// <summary>Název programu na jednom místě.</summary>
+    /// <summary>Název programu, verze, autor a adresy na jednom místě.</summary>
     internal static class App
     {
         public const string Name = "Total PC Stress Test";
 
+        /// <summary>
+        /// Verze programu. Zvyšuje se v commitu, který připravuje vydání; vydání na GitHubu pak nese
+        /// značku „v“ + toto číslo (například v0.1.0).
+        /// </summary>
+        public const string Version = "0.1.0";
+
+        public const string Author = "Petr Mlejnek";
+        public const string Year = "2026";
+
+        /// <summary>Stránka projektu a stránka s vydanými verzemi ke stažení.</summary>
+        public const string Website = "https://github.com/PetrMlejnek/total-pc-stress-test";
+        public const string Releases = Website + "/releases";
+
         /// <summary>Název bez mezer – pro složku s nastavením a protokoly.</summary>
         public const string Id = "TotalPcStressTest";
 
+        public const string NameVersion = Name + " " + Version;
+
         public static string Title
         {
-            get { return Name + L.T(" – zátěžový test procesoru a paměti pro stolní počítače i notebooky", " – CPU & RAM stress test for desktops and laptops"); }
+            get { return NameVersion + L.T(" – zátěžový test procesoru a paměti pro stolní počítače i notebooky", " – CPU & RAM stress test for desktops and laptops"); }
         }
 
         /// <summary>Složka s nastavením a protokoly. Vývojový přepínač --datadir ji přesměruje jinam.</summary>

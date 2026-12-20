@@ -33,6 +33,8 @@ namespace TotalPcStressTest
         TabControl tabs;
         TextBox txtLog;
         System.Windows.Forms.Timer uiTimer;
+        readonly ToolTip tip = new ToolTip();
+        readonly bool isAdmin = IsElevated();     // program práva správce nepotřebuje, ale může s nimi být spuštěn
         Font statusFont, statusBoldFont;
         readonly List<int> durations = new List<int>();
 
@@ -263,8 +265,8 @@ namespace TotalPcStressTest
 
         void BuildUi()
         {
-            TableLayoutPanel root = NewTable(1, 6);
-            root.Padding = new Padding(S(10), S(8), S(10), S(8));
+            TableLayoutPanel root = NewTable(1, 7);
+            root.Padding = new Padding(S(10), S(8), S(10), S(4));
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(38)));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -272,6 +274,7 @@ namespace TotalPcStressTest
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(96)));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(136)));
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, S(26)));
             Controls.Add(root);
             rootTable = root;
 
@@ -427,6 +430,77 @@ namespace TotalPcStressTest
             about.Text = AboutText();
             about.TabStop = false;
             tpAbout.Controls.Add(about);
+
+            // --- patička: verze, autor a odkazy na stránku projektu
+            TableLayoutPanel foot = NewTable(2, 1);
+            foot.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            foot.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            foot.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));
+            foot.Margin = new Padding(0, S(4), 0, 0);
+            // Levý text vyplní zbytek řádku: na úzkém okně se zkrátí on (s výpustkou), odkazy zůstanou celé.
+            Label version = NewLine(Theme.Muted);
+            version.Text = App.NameVersion + "   ·   © " + App.Year + " " + App.Author + "   ·   " +
+                           L.T("svobodný software (licence MIT), bez záruky", "free software (MIT license), no warranty");
+            FlowLayoutPanel links = new FlowLayoutPanel();
+            links.AutoSize = true;
+            links.WrapContents = false;
+            links.Margin = Padding.Empty;
+            links.Anchor = AnchorStyles.Right;
+            links.Controls.Add(NewLink(L.T("Aktualizace ke stažení", "Download updates"), App.Releases));
+            links.Controls.Add(NewLink(L.T("Web projektu (GitHub)", "Project page (GitHub)"), App.Website));
+            foot.Controls.Add(version, 0, 0);
+            foot.Controls.Add(links, 1, 0);
+            root.Controls.Add(foot, 0, 6);
+        }
+
+        LinkLabel NewLink(string text, string url)
+        {
+            LinkLabel l = new LinkLabel();
+            l.Text = text;
+            l.AutoSize = true;
+            l.Anchor = AnchorStyles.Left;
+            l.Margin = new Padding(S(16), 0, 0, 0);
+            l.LinkColor = Theme.Accent;
+            l.ActiveLinkColor = Theme.Accent;
+            l.LinkBehavior = LinkBehavior.HoverUnderline;
+            l.LinkClicked += delegate { OpenUrl(url); };
+            tip.SetToolTip(l, url);
+            return l;
+        }
+
+        static bool IsElevated()
+        {
+            try
+            {
+                using (System.Security.Principal.WindowsIdentity id = System.Security.Principal.WindowsIdentity.GetCurrent())
+                    return new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+            }
+            catch (Exception) { return false; }
+        }
+
+        /// <summary>
+        /// Otevře adresu ve výchozím prohlížeči. Program sám se k internetu nepřipojuje, jen předá adresu Windows.
+        /// Kdyby běžel s právy správce, prohlížeč spuštěný přímo z něj by je zdědil. Odkaz pak otevře Průzkumník:
+        /// požadavek převezme jeho už běžící proces s právy přihlášeného uživatele.
+        /// </summary>
+        void OpenUrl(string url)
+        {
+            try
+            {
+                ProcessStartInfo psi = isAdmin
+                    ? new ProcessStartInfo("explorer.exe", "\"" + url + "\"")
+                    : new ProcessStartInfo(url);
+                psi.UseShellExecute = !isAdmin;
+                Process.Start(psi);
+            }
+            catch (Exception)
+            {
+                string copied = "";
+                try { Clipboard.SetText(url); copied = L.T("\n\nAdresa je zkopírovaná do schránky.", "\n\nThe address has been copied to the clipboard."); }
+                catch (Exception) { }
+                MessageBox.Show(this, L.T("Odkaz se nepodařilo otevřít:\n", "The link could not be opened:\n") + url + copied,
+                                App.Name, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         Panel ChartPanel(Label header, ChartControl chart, Padding margin, string legend)
@@ -668,7 +742,7 @@ namespace TotalPcStressTest
 
         void LogStartup()
         {
-            Log(App.Name + "  ·  " + DateTime.Now.ToString(L.DateTimeFormat));
+            Log(App.NameVersion + "  ·  " + DateTime.Now.ToString(L.DateTimeFormat));
             Log(L.T("Procesor: ", "Processor: ") + SysInfo.CpuSummary);
             Log(L.T("Paměť: ", "Memory: ") + Fmt.Mem(SysInfo.InstalledBytes) + L.T(" instalováno, ", " installed, ") + Fmt.Mem(SysInfo.VisibleBytes) + L.T(" dostupno pro Windows", " usable by Windows"));
             Log(L.T("Systém: ", "System: ") + SysInfo.OsName);
@@ -1117,7 +1191,7 @@ namespace TotalPcStressTest
             {
                 // Protokol na disku je samostatný soubor, proto do něj patří i údaje o počítači.
                 StringBuilder head = new StringBuilder();
-                head.AppendLine(App.Name + L.T(" – protokol testu", " – test log"));
+                head.AppendLine(App.NameVersion + L.T(" – protokol testu", " – test log"));
                 Report.AppendSystem(head);
                 runLog.Line(head.ToString().TrimEnd());
             }

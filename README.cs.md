@@ -39,6 +39,8 @@ Nástroj funguje na obojím. Na notebooku:
 
 Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x, který je součástí Windows, takže se nic neinstaluje. Na procesoru bez AVX program část zátěže s AVX vynechá a napíše to.
 
+Na spodním řádku okna je vidět verze programu a autor. Odkaz **Aktualizace ke stažení** tam otevře v prohlížeči stránku Releases. Aktualizaci provedete tak, že stáhnete novější `TotalPcStressTest.exe` a starý soubor jím nahradíte; nastavení jazyka i protokoly zůstanou. Program sám se k internetu nikdy nepřipojuje: nekontroluje aktualizace a nic nikam neposílá. Verze je také uvedena na začátku každé uložené zprávy a každého protokolu.
+
 ## Jak počítač otestovat
 
 1. Uložte si práci a zavřete ostatní programy.
@@ -130,6 +132,7 @@ Jde o ranou verzi. Všechno se zatím ověřovalo na jednom stolním počítači
 | Zastavit | Trvalo 0,3 s při 1 GB testované paměti. S velkým množstvím paměti neměřeno. |
 | Notebooky: upozornění na baterii, zobrazení poklesu frekvence | Jen simulováno na stolním počítači, na skutečném notebooku neověřeno |
 | Malé obrazovky (1366×768, 1280×720, 1024×768) a měřítko zobrazení 125 až 175 % | Jen simulováno menším oknem a většími písmy, ne na skutečných obrazovkách |
+| Odkazy na spodním řádku okna (aktualizace, web projektu) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Teplota z tepelné zóny ACPI | Neověřeno: zkušební počítač žádnou nemá |
 | Událost WHEA, která se objeví během testu | Neověřeno: žádná nenastala |
 | Procesory Intel, hybridní jádra P a E, více než 64 vláken | Zatím neověřeno |

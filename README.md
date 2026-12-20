@@ -39,6 +39,8 @@ The tool works on both. On a laptop:
 
 Requirements: 64-bit Windows 10 or 11. The program uses .NET Framework 4.x, which is part of Windows, so there is nothing to install. On a processor without AVX the program leaves the AVX part of the load out and says so.
 
+The bottom line of the window shows the program's version and author. **Download updates** there opens the Releases page in your browser. To update, download the newer `TotalPcStressTest.exe` and replace the old file; your language setting and the logs are kept. The program itself never connects to the internet: it does not check for updates and sends nothing anywhere. The version is also written at the top of every saved report and of every log.
+
 ## How to test a computer
 
 1. Save your work and close other programs.
@@ -130,6 +132,7 @@ This is an early version. All checks so far were made on one desktop PC (AMD Ryz
 | Stop | Took 0.3 s with 1 GB under test. Not measured with a large amount of memory. |
 | Laptops: battery notice, display of frequency drops | Only simulated on a desktop, not checked on a real laptop |
 | Small screens (1366×768, 1280×720, 1024×768) and display scaling of 125 to 175 % | Only simulated with a smaller window and larger fonts, not on real displays |
+| Links in the bottom line of the window (updates, project page) | Appearance checked. Opening them in a browser has not been tried yet. |
 | Temperature from an ACPI thermal zone | Not checked: the test PC has none |
 | A WHEA event appearing during a test | Not checked: none occurred |
 | Intel processors, hybrid P and E cores, more than 64 threads | Not checked yet |

@@ -294,7 +294,7 @@ namespace TotalPcStressTest
         public static string Build(RunSummary r, string log)
         {
             StringBuilder sb = new StringBuilder();
-            sb.AppendLine(App.Name + L.T(" – zpráva", " – report"));
+            sb.AppendLine(App.NameVersion + L.T(" – zpráva", " – report"));
             sb.AppendLine(L.T("Vytvořeno: ", "Created: ") + DateTime.Now.ToString(L.DateTimeFormat));
             sb.AppendLine();
             string head = L.T("Počítač", "Computer");

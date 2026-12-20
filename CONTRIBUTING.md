@@ -67,7 +67,8 @@ The AVX loop is not written in C#, because the compiler that ships with Windows 
 ## Texts and languages
 
 - Every text the user sees is written as a pair: `L.T("česky", "English")`. Always provide both.
-- The program name lives in one place: `App.Name` in `src/Lang.cs`.
+- The program name lives in one place: `App.Name` in `src/Lang.cs`. The version (`App.Version`), the author and the project's addresses are next to it. The version is shown in the window title, in the bottom line of the window, at the top of reports and logs, and in the file's properties. Raise it in the commit that prepares a release, and tag the release `v` plus that number, for example `v0.1.0`.
+- The program must never connect to the internet by itself: no automatic update check, no telemetry. The two links in the bottom line only hand an address to the default browser when the user clicks them.
 - Texts must be honest about what a result means. A passed test raises confidence, it does not prove stability, and the texts say so.
 - Existing code comments are in Czech. New comments may be in English or Czech.
 - Adding a third language would need a change to how `L.T` works. Please open an issue to discuss it first.
