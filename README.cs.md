@@ -132,7 +132,7 @@ Jde o ranou verzi. Všechno se zatím ověřovalo na jednom stolním počítači
 | Zastavit | Trvalo 0,3 s při 1 GB testované paměti. S velkým množstvím paměti neměřeno. |
 | Notebooky: upozornění na baterii, zobrazení poklesu frekvence | Jen simulováno na stolním počítači, na skutečném notebooku neověřeno |
 | Malé obrazovky (1366×768, 1280×720, 1024×768) a měřítko zobrazení 125 až 175 % | Jen simulováno menším oknem a většími písmy, ne na skutečných obrazovkách |
-| Odkazy na spodním řádku okna (aktualizace, web projektu) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
+| Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Teplota z tepelné zóny ACPI | Neověřeno: zkušební počítač žádnou nemá |
 | Událost WHEA, která se objeví během testu | Neověřeno: žádná nenastala |
 | Procesory Intel, hybridní jádra P a E, více než 64 vláken | Zatím neověřeno |
@@ -149,6 +149,10 @@ Hlášení chyb, nápady i pull requesty jsou vítané. Nejdřív si prosím př
 Nástroj chce být jednoduchou první kontrolou. Tester paměti spouštěný mimo Windows nenahrazuje.
 
 Sesterský nástroj pro disky je [Total Disk Test](https://github.com/PetrMlejnek/total-disk-test).
+
+## Podpořit autora
+
+Program je zdarma a zdarma zůstane: nic v něm není zamčené a sám o peníze nikdy nežádá. Pokud vám pomohl, můžete autorovi poděkovat dobrovolným příspěvkem na [ko-fi.com/petrmlejnek](https://ko-fi.com/petrmlejnek). Stejný odkaz, **Podpořit autora**, je na spodním řádku okna. Příspěvek je poděkování; nezakládá nárok na podporu ani na záruku.
 
 ## Licence
 

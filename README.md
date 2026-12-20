@@ -132,7 +132,7 @@ This is an early version. All checks so far were made on one desktop PC (AMD Ryz
 | Stop | Took 0.3 s with 1 GB under test. Not measured with a large amount of memory. |
 | Laptops: battery notice, display of frequency drops | Only simulated on a desktop, not checked on a real laptop |
 | Small screens (1366×768, 1280×720, 1024×768) and display scaling of 125 to 175 % | Only simulated with a smaller window and larger fonts, not on real displays |
-| Links in the bottom line of the window (updates, project page) | Appearance checked. Opening them in a browser has not been tried yet. |
+| Links in the bottom line of the window (updates, project page, support) | Appearance checked. Opening them in a browser has not been tried yet. |
 | Temperature from an ACPI thermal zone | Not checked: the test PC has none |
 | A WHEA event appearing during a test | Not checked: none occurred |
 | Intel processors, hybrid P and E cores, more than 64 threads | Not checked yet |
@@ -149,6 +149,10 @@ Bug reports, ideas and pull requests are welcome. Please read [CONTRIBUTING.md](
 The tool aims to be a simple first check. It does not replace a bootable memory tester.
 
 Its sister tool for disks is [Total Disk Test](https://github.com/PetrMlejnek/total-disk-test).
+
+## Supporting the author
+
+The program is free and stays free: nothing is locked and it never asks for money by itself. If it helped you, you can thank its author with a voluntary contribution at [ko-fi.com/petrmlejnek](https://ko-fi.com/petrmlejnek). The same link, **Support the author**, is in the bottom line of the window. A contribution is a thank-you; it does not buy support or a warranty.
 
 ## License
 

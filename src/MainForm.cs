@@ -448,6 +448,8 @@ namespace TotalPcStressTest
             links.Anchor = AnchorStyles.Right;
             links.Controls.Add(NewLink(L.T("Aktualizace ke stažení", "Download updates"), App.Releases));
             links.Controls.Add(NewLink(L.T("Web projektu (GitHub)", "Project page (GitHub)"), App.Website));
+            // Dobrovolný příspěvek: jen obyčejný odkaz. Program na něj nikdy sám neupozorňuje a nic se za něj neodemyká.
+            if (App.Donate.Length > 0) links.Controls.Add(NewLink(L.T("Podpořit autora", "Support the author"), App.Donate));
             foot.Controls.Add(version, 0, 0);
             foot.Controls.Add(links, 1, 0);
             root.Controls.Add(foot, 0, 6);

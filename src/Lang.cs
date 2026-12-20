@@ -33,6 +33,12 @@ namespace TotalPcStressTest
         public const string Website = "https://github.com/PetrMlejnek/total-pc-stress-test";
         public const string Releases = Website + "/releases";
 
+        /// <summary>
+        /// Stránka pro dobrovolný příspěvek autorovi. Je společná pro všechny autorovy projekty.
+        /// Kdyby byla prázdná, odkaz „Podpořit autora“ se v okně neukáže.
+        /// </summary>
+        public const string Donate = "https://ko-fi.com/petrmlejnek";
+
         /// <summary>Název bez mezer – pro složku s nastavením a protokoly.</summary>
         public const string Id = "TotalPcStressTest";
 
