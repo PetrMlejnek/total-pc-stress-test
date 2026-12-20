@@ -54,6 +54,7 @@ Other ground rules:
 | `src/RunLog.cs` | The log on disk and the marker that reveals a test that did not finish |
 | `src/Native.cs` | Windows API declarations, number formatting, colours and fonts |
 | `src/Lang.cs` | Program name and language handling |
+| `app.ico` | The program's icon, see [Icon](#icon) |
 
 ## The known results in `Kernels.cs`
 
@@ -120,6 +121,10 @@ Development options:
 | `--dialogshot <file.png>` | Saves a screenshot of the dialog shown before a test, and exits |
 | `--exit`, `--exitdone` | Closes the program after the screenshot, or when the test finishes |
 | `--switchlang` | Switches the language after the delay, to test switching |
+
+## Icon
+
+`app.ico` is the program's icon: the maintainer's mark in green on a transparent background. `build.cmd` puts it into the exe, and the window takes it from there, so it is stored only once. The file is the same one as in [Total Disk Test](https://github.com/PetrMlejnek/total-disk-test), where the tool that draws it lives (`tools/MakeIcon.cs`, run with `tools\make-icon.cmd`); to change the icon, make it there and copy the file here. The mark is based on the maintainer's trademark and is not covered by the MIT license, see [TRADEMARK.md](TRADEMARK.md). Please do not change it in a pull request.
 
 ## Checklist for a pull request
 

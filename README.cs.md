@@ -157,3 +157,5 @@ Program je zdarma a zdarma zůstane: nic v něm není zamčené a sám o peníze
 ## Licence
 
 [MIT](LICENSE). Program je poskytován bez jakékoli záruky. Používáte ho na vlastní riziko: test počítač silně zatíží a nestabilní počítač při něm může spadnout a přijít o neuloženou práci.
+
+Na ikonu programu se licence nevztahuje. Znak na ní vychází z ochranné známky Petra Mlejnka a nesmí se používat nikde jinde. Podrobnosti jsou v souboru [TRADEMARK.md](TRADEMARK.md).

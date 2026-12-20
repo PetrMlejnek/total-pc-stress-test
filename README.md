@@ -157,3 +157,5 @@ The program is free and stays free: nothing is locked and it never asks for mone
 ## License
 
 [MIT](LICENSE). The software is provided without warranty of any kind. You use it at your own risk: the test loads the computer heavily, and an unstable computer may crash during it and lose unsaved work.
+
+The license does not cover the program's icon. The mark it shows is based on a trademark of Petr Mlejnek and may not be used anywhere else. Details are in [TRADEMARK.md](TRADEMARK.md).

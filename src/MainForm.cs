@@ -174,6 +174,12 @@ namespace TotalPcStressTest
 
         int S(int px) { return (int)Math.Round(px * k); }
 
+        protected override void CreateHandle()
+        {
+            base.CreateHandle();
+            AppIcon.Apply(Handle);       // ikona programu místo výchozí ikony Windows Forms
+        }
+
         // ------------------------------------------------------------------ sestavení okna
 
         TableLayoutPanel NewTable(int cols, int rows)

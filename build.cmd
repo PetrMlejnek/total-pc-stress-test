@@ -7,7 +7,7 @@ if not exist "%CSC%" (
   exit /b 1
 )
 "%CSC%" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /unsafe /warn:3 ^
-  /out:"%~dp0TotalPcStressTest.exe" /win32manifest:"%~dp0app.manifest" ^
+  /out:"%~dp0TotalPcStressTest.exe" /win32manifest:"%~dp0app.manifest" /win32icon:"%~dp0app.ico" ^
   /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Management.dll ^
   "%~dp0src\*.cs"
 if errorlevel 1 exit /b 1
