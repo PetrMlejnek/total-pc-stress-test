@@ -1,0 +1,8 @@
+# Build output
+*.exe
+*.pdb
+
+# Test data folders, logs and saved reports
+testdata/
+*.log
+Total PC Stress Test - *.txt
