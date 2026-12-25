@@ -581,6 +581,10 @@ msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   writ
 msgstr "メモリテスト: {0} (搭載量の {1} %)   ·   完了パス {2}   ·   書き込み・検証済み {3}   ·   エラー {4}"
 
 #: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr "CPU の周波数: Windows のパフォーマンス カウンターから取得できなかったため、Windows の電源情報の値を使用しています。周波数の変化が反映されないことがあります。"
+
+#: MainForm.OnUiTick
 msgid "Memory modules: "
 msgstr "メモリモジュール: "
 

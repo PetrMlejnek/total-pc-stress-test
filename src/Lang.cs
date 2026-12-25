@@ -27,7 +27,7 @@ namespace TotalPcStressTest
         /// značku „v“ + toto číslo (například v1.0.0). Poslední číslo roste při malých změnách, prostřední
         /// při větších, první při přepracování programu.
         /// </summary>
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         public const string Author = "Petr Mlejnek";
         public const string Year = "2026";

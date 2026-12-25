@@ -223,7 +223,7 @@ namespace TotalPcStressTest
                         File.AppendAllText(u.LogPath, DateTime.Now.ToString("HH:mm:ss") + "  " + DateTime.Now.ToString(L.DateTimeFormat) + ": " +
                             string.Format(L.T("při dalším spuštění programu zjištěno, že tento test neskončil řádně. Poslední známka běhu: {0}.",
                                               "at the next program start this test was found not to have finished properly. Last sign of life: {0}."), u.LastAlive.ToString(L.DateTimeFormat)) + " " +
-                            (u.Rebooted ? L.T("Windows od té doby startoval znovu.", "Windows has started again since then.") : L.T("Windows od té doby znovu nestartoval.", "Windows has not restarted since then.")) + "\r\n", new UTF8Encoding(false));
+                            (u.Rebooted ? L.T("Windows od té doby startovala znovu.", "Windows has started again since then.") : L.T("Windows od té doby znovu nestartovala.", "Windows has not restarted since then.")) + "\r\n", new UTF8Encoding(false));
                 }
                 catch (Exception) { }
                 return u;

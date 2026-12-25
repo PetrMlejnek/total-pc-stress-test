@@ -581,6 +581,10 @@ msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   writ
 msgstr "Test pamäte: {0} ({1} % nainštalovanej)   ·   úplných prechodov {2}   ·   zapísané a overené {3}   ·   chýb {4}"
 
 #: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr "Frekvencia procesora: počítadlo výkonu Windows ju neposkytlo, údaj sa preto berie z informácií Windows o napájaní. Zmeny frekvencie v ňom nemusia byť viditeľné."
+
+#: MainForm.OnUiTick
 msgid "Memory modules: "
 msgstr "Pamäťové moduly: "
 

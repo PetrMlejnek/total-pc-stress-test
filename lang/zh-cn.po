@@ -581,6 +581,10 @@ msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   writ
 msgstr "内存测试: {0} (占已安装的 {1} %)   ·   完整轮数 {2}   ·   已写入并校验 {3}   ·   错误 {4}"
 
 #: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr "处理器频率：Windows 性能计数器未提供该值，因此数值取自 Windows 电源信息。其中可能看不到频率变化。"
+
+#: MainForm.OnUiTick
 msgid "Memory modules: "
 msgstr "内存条: "
 

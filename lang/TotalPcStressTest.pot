@@ -374,7 +374,7 @@ msgstr ""
 msgid "Temperature"
 msgstr ""
 
-#. cs: Windows ji neposkytuje
+#. cs: Windows ji neposkytují
 #: MainForm.FitReport MainForm.ShowSample
 msgid "not provided by Windows"
 msgstr ""
@@ -484,7 +484,7 @@ msgstr ""
 msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
 msgstr ""
 
-#. cs: Test paměti: program zabere volnou paměť, zamkne ji, aby ji Windows neodložil na disk, a pořád dokola do ní zapisuje vzory (náhodná data, samé nuly a jedničky, šachovnici, kráčející bit, adresu jako data) a čte je zpět. U každé chyby zapíše adresu, co zapsal a co přečetl.
+#. cs: Test paměti: program zabere volnou paměť, zamkne ji, aby ji Windows neodložila na disk, a pořád dokola do ní zapisuje vzory (náhodná data, samé nuly a jedničky, šachovnici, kráčející bit, adresu jako data) a čte je zpět. U každé chyby zapíše adresu, co zapsal a co přečetl.
 #: MainForm.AboutText
 msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
 msgstr ""
@@ -494,7 +494,7 @@ msgstr ""
 msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
 msgstr ""
 
-#. cs: Po celou dobu sleduje, jestli Windows nezaznamenal hardwarovou chybu (události WHEA-Logger v systémovém protokolu).
+#. cs: Po celou dobu sleduje, jestli Windows nezaznamenala hardwarovou chybu (události WHEA-Logger v systémovém protokolu).
 #: MainForm.AboutText
 msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
 msgstr ""
@@ -509,7 +509,7 @@ msgstr ""
 msgid "WHAT THE PROGRAM CANNOT DO"
 msgstr ""
 
-#. cs: Paměť, kterou právě používá Windows a spuštěné programy, otestovat nejde. Program proto prověří jen volnou část a před spuštěním ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o vadném modulu použijte tester spouštěný z USB mimo Windows (například MemTest86 nebo Memtest86+) – ten vidí paměť celou.
+#. cs: Paměť, kterou právě používají Windows a spuštěné programy, otestovat nejde. Program proto prověří jen volnou část a před spuštěním ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o vadném modulu použijte tester spouštěný z USB mimo Windows (například MemTest86 nebo Memtest86+) – ten vidí paměť celou.
 #: MainForm.AboutText
 msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
 msgstr ""
@@ -519,7 +519,7 @@ msgstr ""
 msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
 msgstr ""
 
-#. cs: Teplotu jader procesoru Windows bez zvláštního ovladače neposkytuje. Program ukáže jen teplotu z tepelné zóny ACPI, pokud ji počítač má; na stolních počítačích většinou chybí. Teploty sledujte programem od výrobce desky nebo procesoru.
+#. cs: Teplotu jader procesoru Windows bez zvláštního ovladače neposkytují. Program ukáže jen teplotu z tepelné zóny ACPI, pokud ji počítač má; na stolních počítačích většinou chybí. Teploty sledujte programem od výrobce desky nebo procesoru.
 #: MainForm.AboutText
 msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
 msgstr ""
@@ -619,7 +619,7 @@ msgstr ""
 msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
 msgstr ""
 
-#. cs: Windows si zapsal: 
+#. cs: Windows si zapsala: 
 #: MainForm.UnfinishedText MainForm.ReportUnfinished
 msgid "Windows logged: "
 msgstr ""
@@ -634,7 +634,7 @@ msgstr ""
 msgid "Log of that test: "
 msgstr ""
 
-#. cs: Windows se od té doby nerestartoval: program byl ukončen násilím nebo sám spadl, počítač běžel dál.
+#. cs: Windows se od té doby nerestartovala: program byl ukončen násilím nebo sám spadl, počítač běžel dál.
 #: MainForm.RebootText
 msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
 msgstr ""
@@ -644,22 +644,22 @@ msgstr ""
 msgid "The test ran on battery, though – a drained battery may also be the cause."
 msgstr ""
 
-#. cs: Windows od té doby startoval znovu a zapsal si neočekávané vypnutí nebo pád systému: počítač během testu nejspíš zamrzl, sám se restartoval nebo přišel o napájení. To je známka, že není stabilní.
+#. cs: Windows od té doby startovala znovu a zapsala si neočekávané vypnutí nebo pád systému: počítač během testu nejspíš zamrzl, sám se restartoval nebo přišel o napájení. To je známka, že není stabilní.
 #: MainForm.RebootText
 msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
 msgstr ""
 
-#. cs: Windows od té doby startoval znovu; co si o tom zapsal, se právě zjišťuje.
+#. cs: Windows od té doby startovala znovu; co si o tom zapsala, se právě zjišťuje.
 #: MainForm.RebootText
 msgid "Windows has started again since then; what it logged about that is being looked up."
 msgstr ""
 
-#. cs: Windows od té doby startoval znovu. Protokol událostí Windows se nepodařilo přečíst, takže nejde poznat, jestli byl počítač vypnut řádně, nebo během testu zamrzl či spadl – to druhé by znamenalo, že není stabilní.
+#. cs: Windows od té doby startovala znovu. Protokol událostí Windows se nepodařilo přečíst, takže nejde poznat, jestli byl počítač vypnut řádně, nebo během testu zamrzl či spadl – to druhé by znamenalo, že není stabilní.
 #: MainForm.RebootText
 msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
 msgstr ""
 
-#. cs: Windows od té doby startoval znovu, ale neočekávané vypnutí ani pád systému si nezapsal: program byl nejspíš ukončen a počítač potom vypnut nebo restartován řádně. O stabilitě počítače to samo nic neříká.
+#. cs: Windows od té doby startovala znovu, ale neočekávané vypnutí ani pád systému si nezapsala: program byl nejspíš ukončen a počítač potom vypnut nebo restartován řádně. O stabilitě počítače to samo nic neříká.
 #: MainForm.RebootText
 msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
 msgstr ""
@@ -724,6 +724,11 @@ msgstr ""
 msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
 msgstr ""
 
+#. cs: Frekvence procesoru: čítač výkonu Windows ji nesdělil, údaj se proto bere z informací Windows o napájení. Změny frekvence v něm nemusí být vidět.
+#: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr ""
+
 #. cs: Paměťové moduly: 
 #: MainForm.OnUiTick
 msgid "Memory modules: "
@@ -785,7 +790,7 @@ msgid "CPU load: {0} %"
 msgstr ""
 
 #. cs: frekvence {0}
-#: MainForm.ShowSample
+#: MainForm.ShowSample RunSummary.get_FrequencyNote
 msgid "frequency {0}"
 msgstr ""
 
@@ -1014,7 +1019,7 @@ msgstr ""
 msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
 msgstr ""
 
-#. cs: Windows přidělil méně paměti, než bylo požadováno
+#. cs: Windows přidělila méně paměti, než bylo požadováno
 #: MainForm.LogRunNotes
 msgid "Windows provided less memory than requested"
 msgstr ""
@@ -1029,7 +1034,7 @@ msgstr ""
 msgid "Part of the memory could not be locked"
 msgstr ""
 
-#. cs: Windows ji může během testu odložit na disk; test pak poběží pomaleji a zatíží i disk.
+#. cs: Windows ji mohou během testu odložit na disk; test pak poběží pomaleji a zatíží i disk.
 #: MainForm.LogRunNotes
 msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
 msgstr ""
@@ -1059,7 +1064,7 @@ msgstr ""
 msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
 msgstr ""
 
-#. cs: ⚠ Windows zaznamenal hardwarové chyby (WHEA): {0}
+#. cs: ⚠ Windows zaznamenala hardwarové chyby (WHEA): {0}
 #: MainForm.UpdateRunDisplay
 msgid "⚠ Windows logged hardware errors (WHEA): {0}"
 msgstr ""
@@ -1179,7 +1184,7 @@ msgstr ""
 msgid "temperature at most {0} °C"
 msgstr ""
 
-#. cs: teplotu Windows neposkytuje
+#. cs: teplotu Windows neposkytují
 #: MainForm.Finish
 msgid "temperature not provided by Windows"
 msgstr ""
@@ -1219,7 +1224,7 @@ msgstr ""
 msgid "The program was closed during the test."
 msgstr ""
 
-#. cs: Windows se vypíná nebo odhlašuje uživatele – test byl ukončen.
+#. cs: Windows se vypínají nebo odhlašují uživatele – test byl ukončen.
 #: MainForm.OnClosing
 msgid "Windows is shutting down or signing the user out – the test was ended."
 msgstr ""
@@ -1229,12 +1234,12 @@ msgstr ""
 msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
 msgstr ""
 
-#. cs: Windows za posledních 30 dní nezaznamenal žádnou hardwarovou chybu (WHEA).
+#. cs: Windows za posledních 30 dní nezaznamenala žádnou hardwarovou chybu (WHEA).
 #: MainForm.LogStartup
 msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
 msgstr ""
 
-#. cs: Pozor: Windows za posledních 30 dní zaznamenal hardwarové chyby (WHEA): {0}, poslední {1}.
+#. cs: Pozor: Windows za posledních 30 dní zaznamenala hardwarové chyby (WHEA): {0}, poslední {1}.
 #: MainForm.LogStartup
 msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
 msgstr ""
@@ -1349,7 +1354,7 @@ msgstr ""
 msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
 msgstr ""
 
-#. cs: Windows během testu zapsal, že firmware počítače omezuje rychlost procesoru (záznamů: {0}) – typicky kvůli přehřívání nebo slabému napájení.
+#. cs: Windows během testu zapsala, že firmware počítače omezuje rychlost procesoru (záznamů: {0}) – typicky kvůli přehřívání nebo slabému napájení.
 #: RunSummary.get_HeatNotes
 msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
 msgstr ""
@@ -1359,12 +1364,12 @@ msgstr ""
 msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
 msgstr ""
 
-#. cs: Windows hlásil limit výkonu procesoru až {0} % jmenovitého; pod 100 % byl asi {1} s.
+#. cs: Windows hlásila limit výkonu procesoru až {0} % jmenovitého; pod 100 % byl asi {1} s.
 #: RunSummary.get_LimitText
 msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
 msgstr ""
 
-#. cs: Windows po celý test hlásil limit výkonu procesoru 100 %.
+#. cs: Windows po celý test hlásila limit výkonu procesoru 100 %.
 #: RunSummary.get_LimitText
 msgid "Windows reported a processor performance limit of 100 % for the whole test."
 msgstr ""
@@ -1379,7 +1384,7 @@ msgstr ""
 msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
 msgstr ""
 
-#. cs: Část testované paměti ({0}) se nepodařilo zamknout v RAM, takže ji Windows mohl během testu odkládat na disk – test paměti byl slabší, než má být.
+#. cs: Část testované paměti ({0}) se nepodařilo zamknout v RAM, takže ji Windows mohla během testu odkládat na disk – test paměti byl slabší, než má být.
 #: RunSummary.get_Conditions
 msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
 msgstr ""
@@ -1474,7 +1479,7 @@ msgstr ""
 msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
 msgstr ""
 
-#. cs: Zbylých {0} % instalované paměti test neprověřil: používá je Windows a ostatní programy nebo zůstala volná jako rezerva.
+#. cs: Zbylých {0} % instalované paměti test neprověřil: používají je Windows a ostatní programy nebo zůstala volná jako rezerva.
 #: RunSummary.get_NotCovered
 msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
 msgstr ""
@@ -1509,7 +1514,7 @@ msgstr ""
 msgid "✖  The test ended with a program error: "
 msgstr ""
 
-#. cs: ✖  Test paměti se nepodařilo spustit: Windows nepřidělil žádnou paměť
+#. cs: ✖  Test paměti se nepodařilo spustit: Windows nepřidělila žádnou paměť
 #: RunSummary.get_Headline
 msgid "✖  The memory test could not start: Windows did not provide any memory"
 msgstr ""
@@ -1534,7 +1539,7 @@ msgstr ""
 msgid "✖  The test found errors – {0}. The computer is not stable."
 msgstr ""
 
-#. cs: ⚠  Výpočty vyšly správně, ale Windows během testu zaznamenal hardwarové chyby (WHEA): {0}.
+#. cs: ⚠  Výpočty vyšly správně, ale Windows během testu zaznamenala hardwarové chyby (WHEA): {0}.
 #: RunSummary.get_Headline
 msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
 msgstr ""
@@ -1799,7 +1804,7 @@ msgstr ""
 msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
 msgstr ""
 
-#. cs: Windows ji bez ovladače neposkytuje
+#. cs: Windows ji bez ovladače neposkytují
 #: Report.Build
 msgid "Windows does not provide it without a driver"
 msgstr ""
@@ -1849,12 +1854,12 @@ msgstr ""
 msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
 msgstr ""
 
-#. cs: Windows od té doby znovu nestartoval.
+#. cs: Windows od té doby znovu nestartovala.
 #: RunLog.CheckUnfinished
 msgid "Windows has not restarted since then."
 msgstr ""
 
-#. cs: Windows od té doby startoval znovu.
+#. cs: Windows od té doby startovala znovu.
 #: RunLog.CheckUnfinished
 msgid "Windows has started again since then."
 msgstr ""

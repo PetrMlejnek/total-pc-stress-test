@@ -581,6 +581,10 @@ msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   writ
 msgstr "Тест ОЗУ: {0} ({1} % установленного)   ·   полных проходов {2}   ·   записано и проверено {3}   ·   ошибок {4}"
 
 #: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr "Частота процессора: счётчик производительности Windows её не сообщил, поэтому значение берётся из сведений Windows об электропитании. Изменения частоты в нём могут быть не видны."
+
+#: MainForm.OnUiTick
 msgid "Memory modules: "
 msgstr "Модули памяти: "
 

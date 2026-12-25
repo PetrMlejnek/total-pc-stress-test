@@ -204,6 +204,16 @@ namespace TotalPcStressTest
         [DllImport("pdh.dll")]
         public static extern uint PdhCollectQueryData(IntPtr query);
 
+        /// <summary>
+        /// Informace Windows o napájení. Úroveň ProcessorInformation vrací pro každý logický procesor záznam
+        /// PROCESSOR_POWER_INFORMATION: šest čísel po 4 bajtech (Number, MaxMhz, CurrentMhz, MhzLimit,
+        /// MaxIdleState, CurrentIdleState). Vrací 0, když se zdařilo.
+        /// </summary>
+        [DllImport("powrprof.dll")]
+        public static extern uint CallNtPowerInformation(int informationLevel, IntPtr inputBuffer, uint inputLength, IntPtr outputBuffer, uint outputLength);
+
+        public const int ProcessorInformation = 11;
+
         [DllImport("pdh.dll")]
         public static extern uint PdhGetFormattedCounterValue(IntPtr counter, uint format, out uint type, out PDH_FMT_COUNTERVALUE value);
 

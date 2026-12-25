@@ -27,6 +27,8 @@ namespace TotalPcStressTest
         public bool NoAvx;            // --noavx: nepoužít zátěž AVX
         public bool StopOnError;      // --stoponerror: zapnout volbu „Zastavit při první chybě“
         public bool OldCounters;      // --oldcounters: nepoužít čítače, které Windows 7 nemá (zkouška chování na starých Windows)
+        public int NoFreqCounter;     // --nofreqcounter missing|zero: čítač frekvence se neotevře, nebo dává nulu (zkouška náhradního zdroje frekvence)
+        public int FreqGapAfter = 6;  // --nofreqcounter gap [N]: čítač přestane frekvenci dávat N sekund po začátku testu (zkouška výpadku čítače)
         public int WorkW, WorkH;      // --workarea ŠxV: tvářit se, že pracovní plocha obrazovky má tuto velikost (zkouška malých obrazovek)
         public float Zoom = 1f;       // --zoom 1.5: napodobit zvětšené zobrazení Windows (měřítko 150 %)
         public bool SimBattery;       // --simbattery: tvářit se, že počítač běží na baterii
@@ -61,6 +63,14 @@ namespace TotalPcStressTest
                     case "--noavx": o.NoAvx = true; break;
                     case "--stoponerror": o.StopOnError = true; break;
                     case "--oldcounters": o.OldCounters = true; break;
+                    case "--nofreqcounter":
+                        if (next == "gap")
+                        {
+                            o.NoFreqCounter = 3; i++;
+                            if (i + 1 < a.Length && int.TryParse(a[i + 1], out n)) { o.FreqGapAfter = n; i++; }
+                        }
+                        else { o.NoFreqCounter = next == "zero" ? 2 : 1; if (next == "zero" || next == "missing") i++; }
+                        break;
                     case "--simbattery": o.SimBattery = true; break;
                     case "--simthrottle": if (int.TryParse(next, out n)) o.SimThrottle = n; i++; break;
                     case "--zoom":
@@ -159,6 +169,8 @@ namespace TotalPcStressTest
             Theme.Zoom = opt.Zoom;
             Power.Simulate = opt.SimBattery;
             SystemMonitor.OldCounters = opt.OldCounters;
+            SystemMonitor.NoFreqCounter = opt.NoFreqCounter;
+            SystemMonitor.FreqGapAfter = opt.FreqGapAfter;
             SysInfo.Init();
             Kernels.Init(opt.NoAvx);
 
@@ -242,7 +254,7 @@ namespace TotalPcStressTest
                                                  "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."),
                                              MinPerfLimit.ToString("0"), LimitSeconds));
                 if (FirmwareLimitEvents > 0)
-                    s = Add(s, string.Format(L.T("Windows během testu zapsal, že firmware počítače omezuje rychlost procesoru (záznamů: {0}) – typicky kvůli přehřívání nebo slabému napájení.",
+                    s = Add(s, string.Format(L.T("Windows během testu zapsala, že firmware počítače omezuje rychlost procesoru (záznamů: {0}) – typicky kvůli přehřívání nebo slabému napájení.",
                                                  "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."),
                                              FirmwareLimitEvents));
                 if (RanHot)
@@ -260,10 +272,10 @@ namespace TotalPcStressTest
             {
                 string s = "";
                 if (PerfLimited)
-                    s = string.Format(L.T("Windows hlásil limit výkonu procesoru až {0} % jmenovitého; pod 100 % byl asi {1} s.", "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."),
+                    s = string.Format(L.T("Windows hlásila limit výkonu procesoru až {0} % jmenovitého; pod 100 % byl asi {1} s.", "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."),
                                       MinPerfLimit.ToString("0"), LimitSeconds);
                 else if (!double.IsNaN(MinPerfLimit))
-                    s = L.T("Windows po celý test hlásil limit výkonu procesoru 100 %.", "Windows reported a processor performance limit of 100 % for the whole test.");
+                    s = L.T("Windows po celý test hlásila limit výkonu procesoru 100 %.", "Windows reported a processor performance limit of 100 % for the whole test.");
                 if (s.Length > 0 || FirmwareLimitEvents > 0)
                     s = Add(s, string.Format(L.T("Záznamy Windows o omezení rychlosti procesoru firmwarem (událost 37): {0}.", "Windows records of the firmware limiting the processor speed (event 37): {0}."), FirmwareLimitEvents));
                 return s;
@@ -296,7 +308,7 @@ namespace TotalPcStressTest
                     s = Add(s, string.Format(L.T("Počítač během testu spal ({0}); tato doba se do času testu nepočítá.", "The computer was asleep during the test ({0}); that time is not counted in the test time."),
                                              Fmt.Duration(Slept)));
                 if (RamUnlocked)
-                    s = Add(s, string.Format(L.T("Část testované paměti ({0}) se nepodařilo zamknout v RAM, takže ji Windows mohl během testu odkládat na disk – test paměti byl slabší, než má být.",
+                    s = Add(s, string.Format(L.T("Část testované paměti ({0}) se nepodařilo zamknout v RAM, takže ji Windows mohla během testu odkládat na disk – test paměti byl slabší, než má být.",
                                                  "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."),
                                              Fmt.Mem(RamBytes - RamLocked)));
                 if (OnBattery)
@@ -324,7 +336,9 @@ namespace TotalPcStressTest
             get
             {
                 if (double.IsNaN(MaxMhz)) return "";
-                return ", " + string.Format(L.T("frekvence {0} – {1}", "frequency {0} – {1}"), Fmt.Ghz(MinMhz), Fmt.Ghz(MaxMhz)) +
+                string lo = Fmt.Ghz(MinMhz), hi = Fmt.Ghz(MaxMhz);     // stejně vypsané krajní hodnoty se uvedou jednou, ne jako rozsah
+                return ", " + (lo == hi ? string.Format(L.T("frekvence {0}", "frequency {0}"), hi)
+                                        : string.Format(L.T("frekvence {0} – {1}", "frequency {0} – {1}"), lo, hi)) +
                        (FreqDropped ? " " + string.Format(L.T("(pokles na {0} % nejvyšší hodnoty)", "(fell to {0} % of the highest value)"), FreqPercent) : "");
             }
         }
@@ -389,7 +403,7 @@ namespace TotalPcStressTest
                 if (UseRam && RamBytes > 0)
                 {
                     if (RamPercent < 100)
-                        s = Add(s, string.Format(L.T("Zbylých {0} % instalované paměti test neprověřil: používá je Windows a ostatní programy nebo zůstala volná jako rezerva.",
+                        s = Add(s, string.Format(L.T("Zbylých {0} % instalované paměti test neprověřil: používají je Windows a ostatní programy nebo zůstala volná jako rezerva.",
                                                      "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."), 100 - RamPercent));
                     if (RamPasses == 0)
                         s = Add(s, L.T("Žádný průchod paměti nedoběhl celý, takže se na testované paměti nevystřídaly všechny vzory.", "No memory pass was completed, so not all patterns were applied to the tested memory."));
@@ -452,7 +466,7 @@ namespace TotalPcStressTest
                 if (Failure != null)
                     s = L.T("✖  Test skončil chybou programu: ", "✖  The test ended with a program error: ") + Failure;
                 else if (RamNotStarted && !HasErrors)
-                    s = L.T("✖  Test paměti se nepodařilo spustit: Windows nepřidělil žádnou paměť", "✖  The memory test could not start: Windows did not provide any memory") +
+                    s = L.T("✖  Test paměti se nepodařilo spustit: Windows nepřidělila žádnou paměť", "✖  The memory test could not start: Windows did not provide any memory") +
                         (RamAllocError != 0 ? " – " + Native.ErrorText(RamAllocError) : "") + ".";
                 else if (HasErrors)
                 {
@@ -462,7 +476,7 @@ namespace TotalPcStressTest
                     s = string.Format(L.T("✖  Test našel chyby – {0}. Počítač není stabilní.", "✖  The test found errors – {0}. The computer is not stable."), counts);
                 }
                 else if (WheaEvents > 0)
-                    s = string.Format(L.T("⚠  Výpočty vyšly správně, ale Windows během testu zaznamenal hardwarové chyby (WHEA): {0}.",
+                    s = string.Format(L.T("⚠  Výpočty vyšly správně, ale Windows během testu zaznamenala hardwarové chyby (WHEA): {0}.",
                                           "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."), WheaEvents);
                 else if (Completed)
                     s = string.Format(L.T("✔  V tomto testu nebyly nalezeny chyby ({0}, {1}).", "✔  No errors found in this test ({0}, {1})."), ModeName, time);
@@ -601,7 +615,7 @@ namespace TotalPcStressTest
                 if (r.HasBattery)
                     sb.AppendLine(Lbl("Napájení", "Power") + (r.OnBattery ? L.T("aspoň část testu běžela na baterii", "at least part of the test ran on battery")
                                                                         : L.T("nabíječka připojena po celý test", "charger connected for the whole test")));
-                sb.AppendLine(Lbl("Teplota", "Temperature") + (double.IsNaN(r.MaxTemp) ? L.T("Windows ji bez ovladače neposkytuje", "Windows does not provide it without a driver")
+                sb.AppendLine(Lbl("Teplota", "Temperature") + (double.IsNaN(r.MaxTemp) ? L.T("Windows ji bez ovladače neposkytují", "Windows does not provide it without a driver")
                               : string.Format(L.T("nejvýše {0} °C (tepelná zóna ACPI – nemusí to být teplota jader)", "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"), r.MaxTemp.ToString("0.0")) +
                                 (r.TempFrozen ? "; " + RunSummary.FrozenNote : "")));
                 if (r.LogPath.Length > 0) sb.AppendLine(Lbl("Protokol na disku", "Log on disk") + r.LogPath);

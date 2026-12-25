@@ -175,6 +175,7 @@ Development options. The ones used are named in the log, at program start and ag
 | `--stopafter <N>` | Presses Stop after N seconds and logs how long stopping took |
 | `--noavx` | Does not use the AVX load |
 | `--oldcounters` | Does not use the performance counters that Windows 7 lacks: the temperature and the performance limit stay unknown and the frequency is read as a share of the maximum |
+| `--nofreqcounter missing\|zero\|gap N` | Imitates a computer where Windows does not report the processor frequency through its performance counter: with `missing` the counter is not opened, with `zero` its value is ignored. The program then takes the frequency from the Windows power information and says so in the log. With `gap N` the counter works at first and stops giving a value N seconds after the start of a test (6 if no number is given): the program keeps the last measured frequency for about 5 seconds and shows it as unknown after that |
 | `--simbattery` | Pretends the computer runs on battery |
 | `--simthrottle <N>` | After N seconds of a test imitates an overheated, throttled processor: the frequency and the performance limit read 60 %, the temperature reads above 90 °C and one firmware-limit record (event 37) is made up |
 | `--workarea <W>x<H>` | Pretends the screen's work area has this size, to try small screens |

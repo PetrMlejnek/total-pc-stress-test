@@ -51,6 +51,7 @@ namespace TotalPcStressTest
         double topMhz = double.NaN;         // nejvyšší frekvence naměřená od spuštění programu
         bool onBattery;                     // počítač právě běží na baterii
         bool modulesLogged;
+        bool freqNoteLogged;                // v tomto testu už je zapsáno, odkud se bere frekvence procesoru (během testu se okno znovu nestaví)
         readonly SafeQueue<string> notes = new SafeQueue<string>();
 
         // nastavení testu paměti
@@ -685,7 +686,7 @@ namespace TotalPcStressTest
                 new string[] { wait, L.T("frekvence neznámá", "frequency unknown"), Fmt.Ghz(4650) + " · " + Fmt.Threads(128) });
             CheckTile(problems, ref count, tileRam, L.T("Paměť RAM obsazena", "RAM in use"), null, new string[] { wait });
             CheckTile(problems, ref count, tileTemp, L.T("Teplota", "Temperature"), null,
-                new string[] { wait, L.T("Windows ji neposkytuje", "not provided by Windows"), L.T("tepelná zóna ACPI", "ACPI thermal zone") });
+                new string[] { wait, L.T("Windows ji neposkytují", "not provided by Windows"), L.T("tepelná zóna ACPI", "ACPI thermal zone") });
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("language " + L.Code + ", window " + Width + "x" + Height + ", tab " + tabs.SelectedIndex + ", checked " + count + " controls: " +
                           (problems.Count == 0 ? "FITS" : "DOES NOT FIT (" + problems.Count + ")"));
@@ -962,21 +963,21 @@ namespace TotalPcStressTest
                          "WHAT THE PROGRAM DOES") + nl);
             s.Append(dot + L.T("Test procesoru: každé vlákno procesoru pořád dokola počítá úlohy, jejichž správný výsledek je předem známý, a každý výsledek kontroluje. Špatný výsledek znamená, že procesor – nebo jeho napájení, chlazení či nastavení v BIOSu – nepracuje spolehlivě. Zátěž používá instrukce AVX, celá čísla, plovoucí čárku i velké bloky dat a každé vlákno je připoutané ke svému jádru, takže program pozná, které jádro počítalo špatně.",
                                "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly.") + nl);
-            s.Append(dot + L.T("Test paměti: program zabere volnou paměť, zamkne ji, aby ji Windows neodložil na disk, a pořád dokola do ní zapisuje vzory (náhodná data, samé nuly a jedničky, šachovnici, kráčející bit, adresu jako data) a čte je zpět. U každé chyby zapíše adresu, co zapsal a co přečetl.",
+            s.Append(dot + L.T("Test paměti: program zabere volnou paměť, zamkne ji, aby ji Windows neodložila na disk, a pořád dokola do ní zapisuje vzory (náhodná data, samé nuly a jedničky, šachovnici, kráčející bit, adresu jako data) a čte je zpět. U každé chyby zapíše adresu, co zapsal a co přečetl.",
                                "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read.") + nl);
             s.Append(dot + L.T("Lehká zátěž (jedna z voleb zátěže procesoru): vlákna procesoru počítají jedno po druhém a mezi nimi jsou pauzy, kdy nepočítá nic. Počítač, který je nestabilní jen při lehké, měnící se zátěži – typicky po snížení napětí procesoru –, plnou zátěží často projde a chybu ukáže až tady. Tato zátěž procesor nezahřeje a plnou zátěž nenahrazuje.",
                                "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load.") + nl);
-            s.Append(dot + L.T("Po celou dobu sleduje, jestli Windows nezaznamenal hardwarovou chybu (události WHEA-Logger v systémovém protokolu).",
+            s.Append(dot + L.T("Po celou dobu sleduje, jestli Windows nezaznamenala hardwarovou chybu (události WHEA-Logger v systémovém protokolu).",
                                "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log).") + nl);
             s.Append(dot + L.T("Sleduje také, jestli Windows nebo firmware počítače neomezují výkon procesoru (limit výkonu, záznam Kernel-Processor-Power 37) a jestli tepelná zóna nehlásí vysokou teplotu. Není to chyba, jen poznámka k výsledku: zátěž byla menší, nebo je potřeba zkontrolovat chlazení.",
                                "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check.") + nl + nl);
             s.Append(L.T("CO PROGRAM NEUMÍ",
                          "WHAT THE PROGRAM CANNOT DO") + nl);
-            s.Append(dot + L.T("Paměť, kterou právě používá Windows a spuštěné programy, otestovat nejde. Program proto prověří jen volnou část a před spuštěním ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o vadném modulu použijte tester spouštěný z USB mimo Windows (například MemTest86 nebo Memtest86+) – ten vidí paměť celou.",
+            s.Append(dot + L.T("Paměť, kterou právě používají Windows a spuštěné programy, otestovat nejde. Program proto prověří jen volnou část a před spuštěním ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o vadném modulu použijte tester spouštěný z USB mimo Windows (například MemTest86 nebo Memtest86+) – ten vidí paměť celou.",
                                "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory.") + nl);
             s.Append(dot + L.T("Adresa chyby paměti je adresa uvnitř tohoto programu. Na kterém modulu chyba leží, se z Windows bez ovladače zjistit nedá – testujte moduly po jednom.",
                                "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time.") + nl);
-            s.Append(dot + L.T("Teplotu jader procesoru Windows bez zvláštního ovladače neposkytuje. Program ukáže jen teplotu z tepelné zóny ACPI, pokud ji počítač má; na stolních počítačích většinou chybí. Teploty sledujte programem od výrobce desky nebo procesoru.",
+            s.Append(dot + L.T("Teplotu jader procesoru Windows bez zvláštního ovladače neposkytují. Program ukáže jen teplotu z tepelné zóny ACPI, pokud ji počítač má; na stolních počítačích většinou chybí. Teploty sledujte programem od výrobce desky nebo procesoru.",
                                "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker.") + nl);
             s.Append(dot + L.T("Zátěž nepoužívá instrukce AVX-512.",
                                "The load does not use AVX-512 instructions.") + nl);
@@ -1046,8 +1047,8 @@ namespace TotalPcStressTest
                     foreach (EventNote n in all) if (n.IsHardwareError) list.Add(n);      // informační záznamy WHEA chyby nejsou
                 }
                 if (list == null) notes.Enqueue(L.T("Protokol událostí Windows se nepodařilo přečíst – hardwarové chyby (WHEA) nebude možné sledovat.", "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."));
-                else if (list.Count == 0) notes.Enqueue(L.T("Windows za posledních 30 dní nezaznamenal žádnou hardwarovou chybu (WHEA).", "Windows has logged no hardware error (WHEA) in the last 30 days."));
-                else notes.Enqueue(string.Format(L.T("Pozor: Windows za posledních 30 dní zaznamenal hardwarové chyby (WHEA): {0}, poslední {1}.",
+                else if (list.Count == 0) notes.Enqueue(L.T("Windows za posledních 30 dní nezaznamenala žádnou hardwarovou chybu (WHEA).", "Windows has logged no hardware error (WHEA) in the last 30 days."));
+                else notes.Enqueue(string.Format(L.T("Pozor: Windows za posledních 30 dní zaznamenala hardwarové chyby (WHEA): {0}, poslední {1}.",
                                                      "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."),
                                                  list.Count, list[list.Count - 1].Time.ToString(L.DateTimeFormat)));
             });
@@ -1068,7 +1069,7 @@ namespace TotalPcStressTest
                 {
                     u.EventsFailed = list == null;
                     u.Events = list ?? new List<EventNote>();
-                    foreach (EventNote n in u.Events) Log("   " + L.T("Windows si zapsal: ", "Windows logged: ") + n.Describe());
+                    foreach (EventNote n in u.Events) Log("   " + L.T("Windows si zapsala: ", "Windows logged: ") + n.Describe());
                     if (u.Rebooted) Log("   " + RebootText(u));       // teprve podle záznamů Windows jde říct, co nový start znamená
                     UpdateBanner();
                 });
@@ -1092,7 +1093,7 @@ namespace TotalPcStressTest
                 foreach (EventNote n in u.Events)
                 {
                     if (shown++ >= 3) break;
-                    s.Append("\r\n" + L.T("Windows si zapsal: ", "Windows logged: ") + n.Describe());
+                    s.Append("\r\n" + L.T("Windows si zapsala: ", "Windows logged: ") + n.Describe());
                 }
                 if (u.Events.Count > 3) s.Append("\r\n" + L.T("… a další záznamy, viz protokol.", "… and more records, see the log."));
             }
@@ -1108,18 +1109,18 @@ namespace TotalPcStressTest
         static string RebootText(UnfinishedRun u)
         {
             if (!u.Rebooted)
-                return L.T("Windows se od té doby nerestartoval: program byl ukončen násilím nebo sám spadl, počítač běžel dál.",
+                return L.T("Windows se od té doby nerestartovala: program byl ukončen násilím nebo sám spadl, počítač běžel dál.",
                            "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running.");
             string battery = u.OnBattery ? " " + L.T("Test ale běžel na baterii – příčinou může být i vybitá baterie.", "The test ran on battery, though – a drained battery may also be the cause.") : "";
             if (u.CrashLogged)
-                return L.T("Windows od té doby startoval znovu a zapsal si neočekávané vypnutí nebo pád systému: počítač během testu nejspíš zamrzl, sám se restartoval nebo přišel o napájení. To je známka, že není stabilní.",
+                return L.T("Windows od té doby startovala znovu a zapsala si neočekávané vypnutí nebo pád systému: počítač během testu nejspíš zamrzl, sám se restartoval nebo přišel o napájení. To je známka, že není stabilní.",
                            "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable.") + battery;
             if (u.Events == null)
-                return L.T("Windows od té doby startoval znovu; co si o tom zapsal, se právě zjišťuje.", "Windows has started again since then; what it logged about that is being looked up.");
+                return L.T("Windows od té doby startovala znovu; co si o tom zapsala, se právě zjišťuje.", "Windows has started again since then; what it logged about that is being looked up.");
             if (u.EventsFailed)
-                return L.T("Windows od té doby startoval znovu. Protokol událostí Windows se nepodařilo přečíst, takže nejde poznat, jestli byl počítač vypnut řádně, nebo během testu zamrzl či spadl – to druhé by znamenalo, že není stabilní.",
+                return L.T("Windows od té doby startovala znovu. Protokol událostí Windows se nepodařilo přečíst, takže nejde poznat, jestli byl počítač vypnut řádně, nebo během testu zamrzl či spadl – to druhé by znamenalo, že není stabilní.",
                            "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable.") + battery;
-            return L.T("Windows od té doby startoval znovu, ale neočekávané vypnutí ani pád systému si nezapsal: program byl nejspíš ukončen a počítač potom vypnut nebo restartován řádně. O stabilitě počítače to samo nic neříká.",
+            return L.T("Windows od té doby startovala znovu, ale neočekávané vypnutí ani pád systému si nezapsala: program byl nejspíš ukončen a počítač potom vypnut nebo restartován řádně. O stabilitě počítače to samo nic neříká.",
                        "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer.");
         }
 
@@ -1344,6 +1345,12 @@ namespace TotalPcStressTest
 
             string note;
             while (notes.TryDequeue(out note)) Log(note);
+            if (runLog != null && !freqNoteLogged && monitor.MhzFromPowerInfo)
+            {
+                freqNoteLogged = true;
+                Log(L.T("Frekvence procesoru: čítač výkonu Windows ji nesdělil, údaj se proto bere z informací Windows o napájení. Změny frekvence v něm nemusí být vidět.",
+                        "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."));
+            }
             if (!modulesLogged && SysInfo.Modules != null)
             {
                 modulesLogged = true;
@@ -1526,7 +1533,7 @@ namespace TotalPcStressTest
             string cpuHead = string.Format(L.T("Vytížení procesoru: {0} %", "CPU load: {0} %"), s.Total.ToString("0"));
             string freq = haveMhz ? "   ·   " + string.Format(L.T("frekvence {0}", "frequency {0}"), Fmt.Ghz(s.Mhz)) : "";
             string detail = !haveMhz ? "" : dropped ? "  ▼ " + string.Format(L.T("{0} % nejvyšší v tomto testu", "{0} % of the highest in this test"), dropPct)
-                                                    : " " + string.Format(L.T("(jmenovitá {0})", "(nominal {0})"), Fmt.Ghz(SysInfo.NominalMhz));
+                                                    : SysInfo.NominalMhz > 0 ? " " + string.Format(L.T("(jmenovitá {0})", "(nominal {0})"), Fmt.Ghz(SysInfo.NominalMhz)) : "";
             string brief = haveMhz && dropped ? "  ▼ " + string.Format(L.T("{0} % maxima", "{0} % of peak"), dropPct) : "";
             string limit = running && limitLow && !double.IsNaN(s.PerfLimit)
                 ? "   ·   " + string.Format(L.T("limit výkonu {0} %", "performance limit {0} %"), s.PerfLimit.ToString("0")) : "";
@@ -1551,7 +1558,7 @@ namespace TotalPcStressTest
                            : string.Format(L.T("volných {0} z {1}", "free {0} of {1}"), Fmt.Mem(s.MemAvail), Fmt.Mem(s.MemTotal)) + "\n" + Fmt.Mem(s.MemAvail) + " / " + Fmt.Mem(s.MemTotal),
                 Theme.Ram, Theme.Text);
             if (double.IsNaN(s.TempC))
-                tileTemp.Set(L.T("Teplota", "Temperature"), "—", L.T("Windows ji neposkytuje", "not provided by Windows"), Theme.Gray, Theme.Muted);
+                tileTemp.Set(L.T("Teplota", "Temperature"), "—", L.T("Windows ji neposkytují", "not provided by Windows"), Theme.Gray, Theme.Muted);
             else
                 tileTemp.Set(L.T("Teplota", "Temperature"), s.TempC.ToString("0") + " °C", L.T("tepelná zóna ACPI", "ACPI thermal zone"), Theme.Hot, Theme.Text);
         }
@@ -1615,6 +1622,8 @@ namespace TotalPcStressTest
             runStarted = DateTime.Now;
             runStartedUtc = runStarted.ToUniversalTime();
             runLog = RunLog.Start(mode, onBattery);
+            freqNoteLogged = false;
+            SystemMonitor.TestStarted();
             runLogPath = runLog.LogPath;
             if (txtLog.TextLength > 0) txtLog.AppendText("\r\n");
             if (runLog.Problem == null)
@@ -1919,13 +1928,13 @@ namespace TotalPcStressTest
                     Log(string.Format(L.T("Paměť přidělena: {0}, z toho zamknuto v RAM {1} (trvalo to {2} s)", "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"),
                                       Fmt.Mem(got), Fmt.Mem(locked), runClock.Elapsed.TotalSeconds.ToString("0.0")));
                     if (got < rt.RequestedBytes)
-                        Log("   " + L.T("Windows přidělil méně paměti, než bylo požadováno", "Windows provided less memory than requested") + (rt.AllocError != 0 ? " – " + Native.ErrorText(rt.AllocError) : "") + "." +
+                        Log("   " + L.T("Windows přidělila méně paměti, než bylo požadováno", "Windows provided less memory than requested") + (rt.AllocError != 0 ? " – " + Native.ErrorText(rt.AllocError) : "") + "." +
                             (IntPtr.Size == 4 ? " " + L.T("Program běží jako 32bitový a víc se do jeho adresního prostoru nevešlo; testuje se to, co přiděleno bylo.",
                                                           "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested.") : ""));
                     if (locked < got)
                         Log("   " + L.T("Část paměti se nepodařilo zamknout", "Part of the memory could not be locked") +
                             (rt.LockError != 0 ? " – " + Native.ErrorText(rt.LockError) : rt.QuotaError != 0 ? " – " + Native.ErrorText(rt.QuotaError) : "") +
-                            ". " + L.T("Windows ji může během testu odložit na disk; test pak poběží pomaleji a zatíží i disk.", "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."));
+                            ". " + L.T("Windows ji mohou během testu odložit na disk; test pak poběží pomaleji a zatíží i disk.", "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."));
                 }
             }
             CpuTest ct = cpu;
@@ -1960,7 +1969,7 @@ namespace TotalPcStressTest
                 if (bad)
                     SetStatus(RunHeadline(elapsed) + "   ·   " + string.Format(L.T("✖ NALEZENY CHYBY – procesor: {0}, paměť: {1}", "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"), cpuErrors.ToString("N0"), ramErrors.ToString("N0")), Theme.Bad, true);
                 else if (wheaCount > 0)
-                    SetStatus(RunHeadline(elapsed) + "   ·   " + string.Format(L.T("⚠ Windows zaznamenal hardwarové chyby (WHEA): {0}", "⚠ Windows logged hardware errors (WHEA): {0}"), wheaCount), Theme.Warn, true);
+                    SetStatus(RunHeadline(elapsed) + "   ·   " + string.Format(L.T("⚠ Windows zaznamenala hardwarové chyby (WHEA): {0}", "⚠ Windows logged hardware errors (WHEA): {0}"), wheaCount), Theme.Warn, true);
                 else
                     SetStatus(RunHeadline(elapsed) + "   ·   " + L.T("zatím bez chyb", "no errors so far"), Theme.Text, true);
             }
@@ -2127,7 +2136,7 @@ namespace TotalPcStressTest
                                           Fmt.Mem(r.RamBytes), r.RamPasses, Fmt.Mem(r.RamSwept), r.RamErrors.ToString("N0")) +
                     (r.RamErrors > 0 ? " – " + string.Format(L.T("lišící se bity: {0}", "differing bits: {0}"), Report.BitList(r.RamBadBits)) : ""));
             Log("   " + string.Format(L.T("Vytížení procesoru průměrně {0} %", "Average CPU load {0} %"), r.AvgLoad.ToString("0")) + r.FrequencyNote + ", " +
-                (double.IsNaN(r.MaxTemp) ? L.T("teplotu Windows neposkytuje", "temperature not provided by Windows")
+                (double.IsNaN(r.MaxTemp) ? L.T("teplotu Windows neposkytují", "temperature not provided by Windows")
                     : string.Format(L.T("teplota nejvýše {0} °C", "temperature at most {0} °C"), r.MaxTemp.ToString("0.0")) + (r.TempFrozen ? " (" + RunSummary.FrozenNote + ")" : "")) +
                 ", " + string.Format(L.T("události WHEA: {0}", "WHEA events: {0}"), r.WheaEvents));
             if (r.LimitText.Length > 0) Log("   " + r.LimitText);
@@ -2234,7 +2243,7 @@ namespace TotalPcStressTest
                 opt.DoneShot = null;
                 opt.ExitWhenDone = false;
                 Log(e.CloseReason == CloseReason.WindowsShutDown
-                    ? L.T("Windows se vypíná nebo odhlašuje uživatele – test byl ukončen.", "Windows is shutting down or signing the user out – the test was ended.")
+                    ? L.T("Windows se vypínají nebo odhlašují uživatele – test byl ukončen.", "Windows is shutting down or signing the user out – the test was ended.")
                     : L.T("Program byl zavřen během testu.", "The program was closed during the test."));
                 Finish();
             }

@@ -92,12 +92,46 @@ namespace TotalPcStressTest
         /// </summary>
         public static bool OldCounters;
 
+        /// <summary>
+        /// Vývojový přepínač --nofreqcounter: napodobí počítač, kde Windows frekvenci čítačem nesdělí, aby šlo
+        /// vyzkoušet náhradní zdroj. 1 = čítač frekvence se vůbec neotevře, 2 = čítač dává nulu,
+        /// 3 = čítač přestane frekvenci dávat FreqGapAfter sekund po začátku testu (zkouška výpadku čítače).
+        /// </summary>
+        public static int NoFreqCounter;
+        public static int FreqGapAfter;
+        static volatile int gapStartTick;
+        static volatile bool gapArmed;
+
+        /// <summary>Začátek testu: od něj se počítá výpadek napodobený přepínačem --nofreqcounter gap.</summary>
+        public static void TestStarted()
+        {
+            if (NoFreqCounter != 3) return;
+            gapStartTick = Environment.TickCount;
+            gapArmed = true;
+        }
+
+        static bool InGap { get { return gapArmed && unchecked(Environment.TickCount - gapStartTick) >= FreqGapAfter * 1000; } }
+
+        /// <summary>Jak dlouho se přes výpadek zdroje frekvence drží poslední známá hodnota (milisekundy).</summary>
+        const int MhzHoldMs = 5500;
+
+        /// <summary>Frekvence se bere z informací Windows o napájení, protože ji čítač výkonu nesdělil.</summary>
+        public bool MhzFromPowerInfo { get { return mhzFromPower; } }
+
+        // Společné pro celý běh programu: po přepnutí vzhledu nebo jazyka vzniká nové okno i nové sledování
+        // a to nemá znovu čekat, než se ukáže, že čítač frekvenci nedává.
+        static volatile bool mhzFromPower;
+        static bool mhzFromCounter;     // čítač už frekvenci aspoň jednou dal; náhradní zdroj se pak nepoužije
+        static int mhzMisses;           // kolik měření čítač frekvenci nedal, než se přešlo na náhradní zdroj
+
         volatile bool stop;
         volatile Sample latest;
         Thread thread;
         long[] prevIdle, prevTotal;
         IntPtr query, perfCounter, tempCounter, limitCounter;
         bool tempInTenths;
+        double heldMhz = double.NaN;    // poslední změřená frekvence a kdy byla změřena (Environment.TickCount)
+        int heldMhzTick;
 
         public Sample Latest { get { return latest; } }
 
@@ -120,7 +154,8 @@ namespace TotalPcStressTest
                 if (Native.PdhOpenQuery(null, IntPtr.Zero, out query) != 0) { query = IntPtr.Zero; return; }
                 // Frekvence: čítač výkonu v procentech jmenovité frekvence (vidí i turbo) mají Windows 8 a novější.
                 // Windows 7 znají jen podíl nejvyšší frekvence – z něj je vidět aspoň to, že procesor zpomalil.
-                if (OldCounters || Native.PdhAddEnglishCounter(query, @"\Processor Information(_Total)\% Processor Performance", IntPtr.Zero, out perfCounter) != 0)
+                if (NoFreqCounter == 1) perfCounter = IntPtr.Zero;
+                else if (OldCounters || Native.PdhAddEnglishCounter(query, @"\Processor Information(_Total)\% Processor Performance", IntPtr.Zero, out perfCounter) != 0)
                 {
                     if (Native.PdhAddEnglishCounter(query, @"\Processor Information(_Total)\% of Maximum Frequency", IntPtr.Zero, out perfCounter) != 0) perfCounter = IntPtr.Zero;
                 }
@@ -215,6 +250,66 @@ namespace TotalPcStressTest
 
         void ReadCounters(Sample s)
         {
+            ReadPdhCounters(s);
+            // Frekvence: na některých počítačích ji čítač výkonu nedá – buď ho nejde otevřít, nebo vrací nulu,
+            // protože Windows frekvenci procesoru neřídí (viděno na Pentiu D ve Windows 7). Tam se vezme
+            // z informací Windows o napájení. Oba zdroje se nemíchají: jakmile čítač jednou hodnotu dal,
+            // náhradní zdroj se už nepoužije, jinak by rozdíl mezi zdroji vypadal jako pokles frekvence.
+            if (!double.IsNaN(s.Mhz)) { mhzFromCounter = true; mhzFromPower = false; }
+            else if (!mhzFromCounter)
+            {
+                if (perfCounter != IntPtr.Zero && query != IntPtr.Zero && mhzMisses < 2) mhzMisses++;     // první měření čítače bývá prázdné
+                else
+                {
+                    double mhz = PowerInfoMhz();
+                    if (mhz > 0) { s.Mhz = mhz; mhzFromPower = true; }
+                }
+            }
+            // Krátký výpadek: když zdroj pár měření po sobě hodnotu nedá (viděno u čítače těsně po zamknutí
+            // velké paměti), podrží se poslední změřená hodnota, nejdéle MhzHoldMs. Delší výpadek zůstane „neznámý“.
+            int now = Environment.TickCount;
+            if (!double.IsNaN(s.Mhz)) { heldMhz = s.Mhz; heldMhzTick = now; }
+            else if (!double.IsNaN(heldMhz) && unchecked(now - heldMhzTick) <= MhzHoldMs) s.Mhz = heldMhz;
+        }
+
+        /// <summary>
+        /// Frekvence procesoru podle informací Windows o napájení, průměr logických procesorů; 0, když není znát.
+        /// Tuhle službu mají Windows od verze XP a na čítačích výkonu nezávisí. Turbo v ní vidět není, a kde
+        /// Windows frekvenci procesoru neřídí, vrací stále jmenovitou frekvenci.
+        /// </summary>
+        static double PowerInfoMhz()
+        {
+            const int PowerRecord = 24, CurrentMhzOffset = 8;
+            try
+            {
+                // Windows chtějí místo pro záznam každého logického procesoru; větší místo nevadí, menší odmítnou.
+                // Kdyby procesorů bylo víc, než program vidí (víc skupin procesorů), zkusí se to podruhé s rezervou.
+                int[] sizes = { Math.Max(SysInfo.Cpus.Length, Environment.ProcessorCount), 2048 };
+                foreach (int n in sizes)
+                {
+                    IntPtr buf = Marshal.AllocHGlobal(n * PowerRecord);
+                    try
+                    {
+                        for (int i = 0; i < n * PowerRecord; i += 4) Marshal.WriteInt32(buf, i, 0);     // co Windows nevyplní, zůstane nula
+                        if (Native.CallNtPowerInformation(Native.ProcessorInformation, IntPtr.Zero, 0, buf, (uint)(n * PowerRecord)) != 0) continue;
+                        double sum = 0;
+                        int count = 0;
+                        for (int i = 0; i < n; i++)
+                        {
+                            long mhz = (uint)Marshal.ReadInt32(buf, i * PowerRecord + CurrentMhzOffset);
+                            if (mhz > 0 && mhz < 100000) { sum += mhz; count++; }
+                        }
+                        return count > 0 ? sum / count : 0;
+                    }
+                    finally { Marshal.FreeHGlobal(buf); }
+                }
+                return 0;
+            }
+            catch (Exception) { return 0; }
+        }
+
+        void ReadPdhCounters(Sample s)
+        {
             if (query == IntPtr.Zero) return;
             try
             {
@@ -223,7 +318,7 @@ namespace TotalPcStressTest
                 {
                     uint type;
                     Native.PDH_FMT_COUNTERVALUE v;
-                    if (Native.PdhGetFormattedCounterValue(perfCounter, Native.PDH_FMT_DOUBLE | Native.PDH_FMT_NOCAP100, out type, out v) == 0 && ValidStatus(v.CStatus) && v.DoubleValue > 0)
+                    if (Native.PdhGetFormattedCounterValue(perfCounter, Native.PDH_FMT_DOUBLE | Native.PDH_FMT_NOCAP100, out type, out v) == 0 && ValidStatus(v.CStatus) && v.DoubleValue > 0 && NoFreqCounter != 2 && !InGap)
                         s.Mhz = SysInfo.NominalMhz * v.DoubleValue / 100.0;
                 }
                 if (limitCounter != IntPtr.Zero)

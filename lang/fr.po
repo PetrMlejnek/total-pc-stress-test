@@ -581,6 +581,10 @@ msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   writ
 msgstr "Test RAM : {0} ({1} % de la RAM installée)   ·   passes complètes {2}   ·   écrit et vérifié {3}   ·   erreurs {4}"
 
 #: MainForm.OnUiTick
+msgid "Processor frequency: the Windows performance counter did not provide it, so the figure comes from the Windows power information. Changes in frequency may not show in it."
+msgstr "Fréquence du processeur : le compteur de performances de Windows ne l'a pas fournie, la valeur provient donc des informations d'alimentation de Windows. Les changements de fréquence peuvent ne pas y apparaître."
+
+#: MainForm.OnUiTick
 msgid "Memory modules: "
 msgstr "Modules de mémoire : "
 
