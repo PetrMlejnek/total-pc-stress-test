@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -18,7 +17,11 @@ namespace TotalPcStressTest
         public ulong Expected, Actual;
         public ulong Reread;        // co buňka vrátila při druhém čtení hned poté
         public bool Injected;       // uměle vložená chyba (vývojový přepínač)
+        public string Line;         // řádek protokolu, pokud už byl zapsán na disk
     }
+
+    /// <summary>Volá se z vlákna testu hned, jak chybu najde.</summary>
+    internal delegate void RamErrorHandler(RamError e);
 
     /// <summary>
     /// Test paměti RAM. Zabere zadané množství paměti, zamkne ji, aby ji Windows neodložil na disk,
@@ -54,8 +57,11 @@ namespace TotalPcStressTest
 
         public readonly long RequestedBytes;
         public readonly int ThreadCount;
-        public readonly ConcurrentQueue<RamError> NewErrors = new ConcurrentQueue<RamError>();
+        public readonly SafeQueue<RamError> NewErrors = new SafeQueue<RamError>();
         public int InjectAfterMs = -1;      // vývojový přepínač: po této době změnit jeden bit v jedné buňce
+
+        /// <summary>Zápis chyby do protokolu na disku přímo z vlákna testu, viz CpuTest.OnError.</summary>
+        public RamErrorHandler OnError;
 
         long allocatedBytes, lockedBytes, errorCount;
         long badBits;
@@ -106,7 +112,11 @@ namespace TotalPcStressTest
             get
             {
                 long min = long.MaxValue;
-                foreach (Worker w in workers) min = Math.Min(min, Interlocked.Read(ref w.Passes));
+                foreach (Worker w in workers)
+                {
+                    if (w.Ready && w.Bytes == 0) continue;      // vlákno, na které paměť nezbyla, nic netestuje
+                    min = Math.Min(min, Interlocked.Read(ref w.Passes));
+                }
                 return min == long.MaxValue ? 0 : min;
             }
         }
@@ -117,12 +127,15 @@ namespace TotalPcStressTest
             get
             {
                 double sum = 0;
+                int count = 0;
                 foreach (Worker w in workers)
                 {
+                    if (w.Ready && w.Bytes == 0) continue;      // vlákno, na které paměť nezbyla, nic netestuje
                     double part = w.Bytes > 0 ? Math.Min(1.0, Interlocked.Read(ref w.SweepBytes) / (double)w.Bytes) : 0;
                     sum += Interlocked.Read(ref w.Passes) + (w.Sweep + part) / SweepsPerPass;
+                    count++;
                 }
-                return sum / workers.Length;
+                return count > 0 ? sum / count : 0;
             }
         }
 
@@ -141,9 +154,18 @@ namespace TotalPcStressTest
             IntPtr proc = Native.GetCurrentProcess();
             uint flags;
             haveOld = Native.GetProcessWorkingSetSizeEx(proc, out oldMin, out oldMax, out flags);
-            ulong min = (ulong)RequestedBytes + (ulong)(96 * Fmt.MB), max = (ulong)RequestedBytes + (ulong)(1024 * Fmt.MB);
-            if (!Native.SetProcessWorkingSetSizeEx(proc, (UIntPtr)min, (UIntPtr)max, Native.QUOTA_LIMITS_HARDWS_MIN_DISABLE | Native.QUOTA_LIMITS_HARDWS_MAX_DISABLE))
-                QuotaError = Marshal.GetLastWin32Error();
+            // Horní mez nesmí být větší, než kolik Windows dovolí (na počítači s málo paměti je to málo),
+            // jinak by volání selhalo celé a paměť by zůstala nezamčená. Proto se zkouší postupně menší.
+            ulong min = (ulong)RequestedBytes + (ulong)(96 * Fmt.MB);
+            uint mode = Native.QUOTA_LIMITS_HARDWS_MIN_DISABLE | Native.QUOTA_LIMITS_HARDWS_MAX_DISABLE;
+            long[] extra = { 928 * Fmt.MB, 256 * Fmt.MB, 4 * Fmt.MB };
+            int quota = 0;
+            foreach (long e in extra)
+            {
+                quota = SetWorkingSet(proc, min, min + (ulong)e, mode);
+                if (quota == 0) break;
+            }
+            QuotaError = quota;
 
             clock.Start();
             running = ThreadCount;
@@ -151,11 +173,40 @@ namespace TotalPcStressTest
             {
                 Worker worker = w;
                 Thread t = new Thread(delegate() { Run(worker); });
+                L.Apply(t);
                 t.IsBackground = true;
                 t.Name = "Test paměti " + w.Index;
                 t.Priority = ThreadPriority.BelowNormal;
-                t.Start();
+                try { t.Start(); }
+                catch (Exception ex)
+                {
+                    // Vlákno se nepodařilo spustit (typicky nedostatek paměti): test skončí chybou programu.
+                    Failure = ex.Message;
+                    w.Ready = true;
+                    Interlocked.Increment(ref readyCount);
+                    WorkerEnded();
+                }
             }
+        }
+
+        /// <summary>Vlákno testu skončilo; po posledním se procesu vrátí původní meze pracovní sady.</summary>
+        void WorkerEnded()
+        {
+            if (Interlocked.Decrement(ref running) == 0 && haveOld)
+                Native.SetProcessWorkingSetSizeEx(Native.GetCurrentProcess(), oldMin, oldMax, Native.QUOTA_LIMITS_HARDWS_MIN_DISABLE | Native.QUOTA_LIMITS_HARDWS_MAX_DISABLE);
+        }
+
+        /// <summary>
+        /// Nastaví, kolik paměti smí proces trvale držet. Vrací 0, nebo kód chyby Windows.
+        /// V 32bitovém procesu se velikost musí vejít do 32 bitů.
+        /// </summary>
+        static int SetWorkingSet(IntPtr proc, ulong min, ulong max, uint mode)
+        {
+            const int InvalidParameter = 87;
+            if (IntPtr.Size == 4 && max > 0xFFFF0000UL) return InvalidParameter;
+            if (Native.SetProcessWorkingSetSizeEx(proc, (UIntPtr)min, (UIntPtr)max, mode)) return 0;
+            int code = Marshal.GetLastWin32Error();
+            return code != 0 ? code : InvalidParameter;
         }
 
         public void Stop() { stop = true; }
@@ -185,8 +236,7 @@ namespace TotalPcStressTest
             {
                 foreach (IntPtr p in w.Chunks) Native.VirtualFree(p, UIntPtr.Zero, Native.MEM_RELEASE);
                 if (w.ScratchMem != IntPtr.Zero) Native.VirtualFree(w.ScratchMem, UIntPtr.Zero, Native.MEM_RELEASE);
-                if (Interlocked.Decrement(ref running) == 0 && haveOld)
-                    Native.SetProcessWorkingSetSizeEx(Native.GetCurrentProcess(), oldMin, oldMax, Native.QUOTA_LIMITS_HARDWS_MIN_DISABLE | Native.QUOTA_LIMITS_HARDWS_MAX_DISABLE);
+                WorkerEnded();
             }
         }
 
@@ -312,7 +362,7 @@ namespace TotalPcStressTest
                     long b = down ? blocks - 1 - bi : bi;
                     ulong* p = start + b * BlockWords;
                     if (perBlock) Generate(s, pat, param, inverted, firstWord + b * BlockWords, p);
-                    if (op == Op.Fill) Buffer.MemoryCopy(s, p, BlockBytes, BlockBytes);
+                    if (op == Op.Fill) Native.CopyMemory(p, s, (UIntPtr)BlockBytes);
                     else if (op == Op.Verify) VerifyBlock(w, pass, name, p, s);
                     else if (down) VerifyInvertDown(w, pass, name, p, s);
                     else VerifyInvertUp(w, pass, name, p, s);
@@ -368,6 +418,12 @@ namespace TotalPcStressTest
             e.Address = (ulong)address; e.Expected = expected; e.Actual = actual;
             e.Reread = *address;
             e.Injected = injected && (ulong)address == injectedAddress;
+            RamErrorHandler h = OnError;
+            if (h != null)
+            {
+                try { h(e); }
+                catch (Exception) { }
+            }
             NewErrors.Enqueue(e);
         }
 

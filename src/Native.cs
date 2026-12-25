@@ -11,6 +11,7 @@ namespace TotalPcStressTest
         public const uint MEM_COMMIT = 0x1000;
         public const uint MEM_RESERVE = 0x2000;
         public const uint MEM_RELEASE = 0x8000;
+        public const uint PAGE_NOACCESS = 0x01;
         public const uint PAGE_READWRITE = 0x04;
         public const uint PAGE_EXECUTE_READ = 0x20;
 
@@ -82,6 +83,31 @@ namespace TotalPcStressTest
         [return: MarshalAs(UnmanagedType.Bool)]
         public static extern bool FlushInstructionCache(IntPtr hProcess, IntPtr lpBaseAddress, UIntPtr dwSize);
 
+        /// <summary>Zkopíruje blok paměti. Náhrada za Buffer.MemoryCopy, které .NET Framework 3.5 (varianta pro Windows 7) nemá.</summary>
+        [DllImport("kernel32.dll", EntryPoint = "RtlMoveMemory"), System.Security.SuppressUnmanagedCodeSecurity]
+        public static extern unsafe void CopyMemory(void* destination, void* source, UIntPtr length);
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool FlushFileBuffers(Microsoft.Win32.SafeHandles.SafeFileHandle hFile);
+
+        /// <summary>
+        /// Zapíše obsah souboru až na disk, aby řádek protokolu přežil i zamrznutí počítače.
+        /// Náhrada za FileStream.Flush(true), které .NET Framework 3.5 nemá.
+        /// </summary>
+        public static void FlushToDisk(System.IO.FileStream file)
+        {
+            file.Flush();
+            FlushFileBuffers(file.SafeFileHandle);
+        }
+
+        /// <summary>Vynuluje stopky a znovu je spustí. Náhrada za Stopwatch.Restart, které .NET Framework 3.5 nemá.</summary>
+        public static void Restart(System.Diagnostics.Stopwatch sw)
+        {
+            sw.Reset();
+            sw.Start();
+        }
+
         // ---- procesory a vlákna
 
         [DllImport("kernel32.dll")]
@@ -110,6 +136,53 @@ namespace TotalPcStressTest
 
         [DllImport("kernel32.dll")]
         public static extern ulong GetTickCount64();
+
+        [DllImport("kernel32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        static extern bool QueryUnbiasedInterruptTime(out ulong unbiasedTime);
+
+        /// <summary>
+        /// Čas od startu Windows v milisekundách, do kterého se nepočítá doba, kdy počítač spal nebo byl
+        /// hibernovaný. Když ho Windows neposkytují, vrací −1.
+        /// </summary>
+        public static long AwakeMilliseconds()
+        {
+            try
+            {
+                ulong t;
+                return QueryUnbiasedInterruptTime(out t) ? (long)(t / 10000) : -1;
+            }
+            catch (EntryPointNotFoundException) { return -1; }
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        public static extern bool GetProcessAffinityMask(IntPtr hProcess, out UIntPtr processAffinityMask, out UIntPtr systemAffinityMask);
+
+        public const int PROCESSOR_ARCHITECTURE_INTEL = 0;      // x86
+        public const int PROCESSOR_ARCHITECTURE_AMD64 = 9;      // x64
+
+        [StructLayout(LayoutKind.Sequential)]
+        struct SYSTEM_INFO
+        {
+            public ushort wProcessorArchitecture, wReserved;
+            public uint dwPageSize;
+            public IntPtr lpMinimumApplicationAddress, lpMaximumApplicationAddress;
+            public UIntPtr dwActiveProcessorMask;
+            public uint dwNumberOfProcessors, dwProcessorType, dwAllocationGranularity;
+            public ushort wProcessorLevel, wProcessorRevision;
+        }
+
+        [DllImport("kernel32.dll")]
+        static extern void GetSystemInfo(out SYSTEM_INFO info);
+
+        /// <summary>Pro jaký procesor tento proces běží (jak to vidí sám proces): 0 = x86, 9 = x64, jiné = něco jiného.</summary>
+        public static int ProcessArchitecture()
+        {
+            SYSTEM_INFO si;
+            GetSystemInfo(out si);
+            return si.wProcessorArchitecture;
+        }
 
         [DllImport("kernel32.dll")]
         public static extern uint SetThreadExecutionState(uint esFlags);
@@ -156,7 +229,7 @@ namespace TotalPcStressTest
 
         public static string ErrorText(int code)
         {
-            return new Win32Exception(code).Message + L.T(" (kód ", " (code ") + code + ")";
+            return new Win32Exception(code).Message + " " + string.Format(L.T("(kód {0})", "(code {0})"), code);
         }
 
         public static MEMORYSTATUSEX MemoryStatus()
@@ -165,6 +238,30 @@ namespace TotalPcStressTest
             m.dwLength = (uint)Marshal.SizeOf(typeof(MEMORYSTATUSEX));
             GlobalMemoryStatusEx(ref m);
             return m;
+        }
+    }
+
+    /// <summary>
+    /// Fronta, do které smí zapisovat i z ní číst více vláken najednou. Náhrada za ConcurrentQueue,
+    /// kterou .NET Framework 3.5 (varianta pro Windows 7) nemá.
+    /// </summary>
+    internal sealed class SafeQueue<T>
+    {
+        readonly System.Collections.Generic.Queue<T> items = new System.Collections.Generic.Queue<T>();
+
+        public void Enqueue(T item)
+        {
+            lock (items) items.Enqueue(item);
+        }
+
+        public bool TryDequeue(out T item)
+        {
+            lock (items)
+            {
+                if (items.Count == 0) { item = default(T); return false; }
+                item = items.Dequeue();
+                return true;
+            }
         }
     }
 
@@ -228,51 +325,23 @@ namespace TotalPcStressTest
             return (mhz / 1000.0).ToString("0.00") + " GHz";
         }
 
-        /// <summary>Počet vláken se správným tvarem slova (1 vlákno, 2 vlákna, 5 vláken).</summary>
+        /// <summary>
+        /// Počet vláken se správným tvarem slova (1 vlákno, 2 vlákna, 5 vláken). Který tvar patří ke kterému počtu,
+        /// určuje L.ByCount podle jazyka; tvar pro několik kusů má jen část jazyků (viz L.Few).
+        /// </summary>
         public static string Threads(int n)
         {
-            return n + " " + (L.Czech ? (n == 1 ? "vlákno" : n >= 2 && n <= 4 ? "vlákna" : "vláken") : (n == 1 ? "thread" : "threads"));
+            return n + " " + L.ByCount(n, L.T("vlákno", "thread"), L.Few(L.T("vláken", "threads"), "vlákna", "threads (form for 2 to 4, if the language has one)"), L.T("vláken", "threads"));
         }
 
         public static string Cores(int n)
         {
-            return n + " " + (L.Czech ? (n == 1 ? "jádro" : n >= 2 && n <= 4 ? "jádra" : "jader") : (n == 1 ? "core" : "cores"));
+            return n + " " + L.ByCount(n, L.T("jádro", "core"), L.Few(L.T("jader", "cores"), "jádra", "cores (form for 2 to 4, if the language has one)"), L.T("jader", "cores"));
         }
 
         public static string Hex(ulong v)
         {
             return "0x" + v.ToString("X16");
         }
-    }
-
-    /// <summary>Barvy rozhraní.</summary>
-    internal static class Theme
-    {
-        /// <summary>Vývojový přepínač --zoom: napodobí zvětšené zobrazení Windows (1,25; 1,5…). Běžně 1.</summary>
-        public static float Zoom = 1f;
-
-        /// <summary>Písmo dané velikosti v bodech; všechna písma programu vznikají tady.</summary>
-        public static Font NewFont(string family, float points)
-        {
-            return new Font(family, points * Zoom);
-        }
-
-        public static readonly Color Back = Color.FromArgb(243, 245, 248);
-        public static readonly Color Card = Color.White;
-        public static readonly Color Border = Color.FromArgb(208, 214, 221);
-        public static readonly Color Grid = Color.FromArgb(232, 235, 239);
-        public static readonly Color Text = Color.FromArgb(32, 36, 42);
-        public static readonly Color Muted = Color.FromArgb(100, 108, 119);
-        public static readonly Color Good = Color.FromArgb(43, 150, 64);
-        public static readonly Color Warn = Color.FromArgb(214, 143, 0);
-        public static readonly Color Bad = Color.FromArgb(208, 44, 45);
-        public static readonly Color Gray = Color.FromArgb(134, 142, 150);
-        public static readonly Color Accent = Color.FromArgb(28, 126, 214);
-        public static readonly Color Ram = Color.FromArgb(132, 72, 196);
-        public static readonly Color Hot = Color.FromArgb(232, 89, 12);
-        public static readonly Color BannerBack = Color.FromArgb(255, 243, 205);
-        public static readonly Color BannerText = Color.FromArgb(102, 77, 3);
-        public static readonly Color BannerBadBack = Color.FromArgb(255, 221, 221);
-        public static readonly Color BannerBadText = Color.FromArgb(120, 20, 20);
     }
 }

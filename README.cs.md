@@ -6,20 +6,22 @@ Malý nástroj pro Windows, který zatíží procesor a paměť stolního počí
 
 ![Total PC Stress Test během společného testu procesoru a paměti](docs/screenshot-stress-test.png)
 
-*Snímek je z anglického rozhraní, program umí i češtinu. Jde o krátkou ukázku, která zatěžuje 3 z 12 vláken procesoru a 1 GB paměti. Ve výchozím nastavení test zatíží všechna vlákna a téměř všechnu volnou paměť.*
+*Snímek je z anglického rozhraní, program umí i češtinu a dalších dvanáct jazyků. Jde o krátkou ukázku, která zatěžuje 3 z 12 vláken procesoru a 1 GB paměti. Ve výchozím nastavení test zatíží všechna vlákna a téměř všechnu volnou paměť.*
 
-Hodí se po osazení nové nebo použité paměti či procesoru, po zapnutí XMP/EXPO nebo přetaktování a tehdy, když počítač bez zjevné příčiny zamrzá nebo se restartuje. Je to jeden malý program, nic se neinstaluje a nepotřebuje oprávnění správce. Rozhraní je česky a anglicky.
+Hodí se po osazení nové nebo použité paměti či procesoru, po zapnutí XMP/EXPO nebo přetaktování a tehdy, když počítač bez zjevné příčiny zamrzá nebo se restartuje. Je to jeden malý program, nic se neinstaluje a nepotřebuje oprávnění správce. Rozhraní je ve 14 jazycích, viz [Jazyk](#jazyk).
 
-> **Než test spustíte, uložte si rozdělanou práci.** Nestabilní počítač může během testu zamrznout nebo se restartovat a neuložená práce v ostatních programech by se ztratila. Test také zahřeje procesor, jak nejvíc dokáže, proto se ujistěte, že funguje chlazení.
+> **Než test spustíte, uložte si rozdělanou práci.** Nestabilní počítač může během testu zamrznout nebo se restartovat a neuložená práce v ostatních programech by se ztratila. Test také procesor silně zahřeje, proto se ujistěte, že funguje chlazení. Program nemá tepelnou pojistku: test při přehřátí sám nezastaví a na mnoha počítačích teplotu ani nedokáže přečíst. Ochrana před přehřátím zůstává na procesoru a BIOSu, které procesor zpomalí nebo počítač vypnou.
 
 ## Co dělá
 
-- **Test procesoru**: každé vlákno procesoru pořád dokola počítá úlohy, jejichž správný výsledek je předem známý, a každý výsledek se kontroluje. Každé vlákno testu je připoutané ke svému logickému procesoru, takže se chyba hlásí u konkrétního jádra. Zátěž spojuje výpočty AVX v plovoucí čárce, celočíselné výpočty a skalární plovoucí čárku na malých datech, které nejvíc hřejí, s prací na velkých blocích dat, která prověří procesor, řadič paměti a RAM dohromady.
-- **Test paměti**: zabere volnou paměť, zamkne ji, aby ji Windows neodložil na disk, a na několika vláknech do ní pořád dokola zapisuje vzory a čte je zpět: náhodná data, samé nuly a samé jedničky, šachovnici, kráčející bit a adresu jako data. Jeden průchod je 27 přejezdů paměti. U každé chyby ohlásí adresu, zapsanou hodnotu a přečtenou hodnotu.
-- **Tři režimy**: procesor i paměť zároveň, jen procesor, nebo jen paměť. Vyberete jeden, zvolíte dobu (10 minut až 8 hodin, nebo do zastavení) a stisknete **Spustit test**. **Zastavit** test během okamžiku ukončí.
+- **Test procesoru**: každé vlákno procesoru pořád dokola počítá úlohy, jejichž správný výsledek je předem známý, a každý výsledek se kontroluje. Každé vlákno testu je připoutané ke svému logickému procesoru, takže se špatný výpočet hlásí u konkrétního jádra. Zátěž spojuje výpočty AVX v plovoucí čárce, celočíselné výpočty a skalární plovoucí čárku na malých datech, které nejvíc hřejí, s prací na velkých blocích dat, která prověří procesor, řadič paměti a RAM dohromady. Chyba ve velkých datech se hlásí zvlášť, protože ji může způsobit jádro, řadič paměti i sama paměť RAM.
+- **Test paměti**: zabere volnou paměť, požádá Windows o její zamknutí, aby ji neodkládal na disk, a na několika vláknech do ní pořád dokola zapisuje vzory a čte je zpět: náhodná data, samé nuly a samé jedničky, šachovnici, kráčející bit a adresu jako data. Jeden průchod je 27 přejezdů paměti. U každé chyby ohlásí adresu, zapsanou hodnotu a přečtenou hodnotu. Když Windows část paměti zamknout nedovolí, protokol i výsledek uvedou, že byl test paměti slabší.
+- **Tři režimy**: procesor i paměť zároveň, jen procesor, nebo jen paměť. Vyberete jeden, zvolíte dobu (10 minut až 8 hodin, nebo do zastavení) a stisknete **Spustit test**. **Zastavit** test předčasně ukončí.
+- **Lehká zátěž**, jedna z voleb zátěže procesoru: vlákna procesoru počítají jedno po druhém a mezi nimi jsou pauzy, kdy nepočítá nic. Počítač, který je nestabilní jen při lehké, měnící se zátěži, typicky po snížení napětí procesoru, plnou zátěží často projde a chybu ukáže až tady. Kontrolují se stejné výpočty a chyby se hlásí stejně. Tato zátěž procesor nezahřeje a plnou zátěž nenahrazuje; běží bez testu paměti.
 - **Grafy** jako ve Správci úloh: celkové vytížení procesoru, vytížení každého vlákna procesoru a obsazení paměti, vždy s procenty. Frekvence procesoru je vidět jako číslo a jako druhá čára v grafu procesoru.
-- **Hardwarové chyby, které během testu zaznamená Windows** (události WHEA-Logger), se počítají a zapisují do protokolu.
-- **Protokol se ukládá na disk řádek po řádku.** Když počítač uprostřed testu zamrzne nebo se restartuje, program při dalším spuštění oznámí, že minulý test neskončil, a kdy se přerušil.
+- **Hardwarové chyby, které během testu zaznamená Windows** (události WHEA-Logger), se počítají a zapisují do protokolu i s poznámkou, kdo je hlásí, pokud to z čísla události plyne: procesor, paměť, nebo sběrnice PCI Express. Záznamy, které jsou jen informační, se nepočítají.
+- **Poznámky o teple a škrcení.** Během testu program sleduje, co Windows řekne bez ovladače: limit výkonu procesoru (čítač „% Performance Limit“; starší Windows, například Windows 7, ho mít nemusí), záznamy Windows o tom, že firmware počítače omezuje rychlost procesoru (Kernel-Processor-Power, událost 37), a tepelnou zónu, která hlásí 90 °C nebo víc. Nic z toho není chyba a verdikt to nemění. Je to poznámka k výsledku: zátěž byla menší, než má být, nebo je potřeba zkontrolovat chlazení. Kde Windows údaj neposkytuje, poznámka se vynechá.
+- **Protokol se ukládá na disk řádek po řádku.** Chyba se na disk zapíše ve chvíli, kdy ji test najde, takže zůstane zachována, i když počítač hned potom zamrzne. Když počítač uprostřed testu zamrzne nebo se restartuje, program při dalším spuštění oznámí, že minulý test neskončil, a kdy se přerušil.
 - **Teplota**, ale jen když ji Windows poskytuje bez ovladače (tepelná zóna ACPI). Hodně počítačů ji neposkytuje, zvlášť stolních, a program to pak napíše.
 
 ## Stolní počítače i notebooky
@@ -27,19 +29,42 @@ Hodí se po osazení nové nebo použité paměti či procesoru, po zapnutí XMP
 Nástroj funguje na obojím. Na notebooku:
 
 - **Připojte nabíječku.** Na baterii procesor nejede naplno, takže test je mírnější, a baterie se rychle vybije. Program na běh z baterie upozorní, zopakuje to v okně před spuštěním testu, zapíše do protokolu a zmíní ve výsledku.
+- **Spánek.** Program během testu žádá Windows, aby počítač sám neuspával. Když počítač přesto usne, například po zavření víka, doba spánku se do času testu nepočítá a protokol i výsledek to uvedou.
 - **Pokles frekvence je běžný.** Notebook při plné zátěži obvykle sníží frekvenci procesoru, aby udržel teplotu a příkon v mezích. Není to chyba, ale zátěž je pak menší. Program pokles ukáže nad grafem procesoru, na dlaždici procesoru a jako oranžovou čáru v grafu, zapíše ho do protokolu a zmíní ve výsledku.
 - **Malé obrazovky.** V nízkém okně, například na obrazovce 1366×768 nebo při zvětšeném zobrazení, se oba velké grafy zmenší nebo skryjí, aby se vešly grafy jednotlivých vláken.
 - Položte notebook na pevnou podložku, aby měl volné větrací otvory.
 
 ## Stažení a spuštění
 
-1. Stáhněte `TotalPcStressTest.exe` ze stránky [Releases](https://github.com/PetrMlejnek/total-pc-stress-test/releases). Pokud tam zatím žádné vydání není, sestavte si program sami, viz [Sestavení ze zdrojového kódu](#sestavení-ze-zdrojového-kódu).
+1. Ze stránky [Releases](https://github.com/PetrMlejnek/total-pc-stress-test/releases) stáhněte soubor pro své Windows: `TotalPcStressTest.exe` pro Windows 10 a 11, `TotalPcStressTest-Win7.exe` pro Windows 7.
 2. Spusťte ho. Oprávnění správce není potřeba.
 3. Zvolte, co testovat a jak dlouho, a stiskněte **Spustit test**.
 
-Požadavky: 64bitové Windows 10 nebo 11. Program používá .NET Framework 4.x, který je součástí Windows, takže se nic neinstaluje. Na procesoru bez AVX program část zátěže s AVX vynechá a napíše to.
+Soubory nejsou digitálně podepsané. Windows proto může při spuštění staženého souboru ukázat varování filtru Microsoft Defender SmartScreen, že jde o nerozpoznanou aplikaci; program pak spustíte volbami **Další informace** a **Přesto spustit**. Smart App Control (Inteligentní řízení aplikací) ve Windows 11 může tam, kde je zapnuté, nepodepsaný program zablokovat úplně a varovat může i antivirový program. Pokud stažený soubor spouštět nechcete, sestavte si program ze zdrojového kódu, viz [Sestavení ze zdrojového kódu](#sestavení-ze-zdrojového-kódu).
 
-Na spodním řádku okna je vidět verze programu a autor. Odkaz **Aktualizace ke stažení** tam otevře v prohlížeči stránku Releases. Aktualizaci provedete tak, že stáhnete novější `TotalPcStressTest.exe` a starý soubor jím nahradíte; nastavení jazyka i protokoly zůstanou. Program sám se k internetu nikdy nepřipojuje: nekontroluje aktualizace a nic nikam neposílá. Verze je také uvedena na začátku každé uložené zprávy a každého protokolu.
+Požadavky: Windows 7 nebo novější, 64bitové i 32bitové. Se správným souborem se nic neinstaluje: každý soubor používá .NET Framework, který jeho Windows už mají. Soubory jsou dva a každý slouží 64bitovým i 32bitovým Windows:
+
+- `TotalPcStressTest.exe` pro Windows 10 a 11. Používá .NET Framework 4.x.
+- `TotalPcStressTest-Win7.exe` pro Windows 7. Je to tentýž program sestavený pro .NET Framework 3.5, který mají Windows 7 v sobě, takže má běžet i na čerstvě nainstalovaných Windows 7 bez aktualizací a bez připojení k internetu.
+
+`TotalPcStressTest.exe` by měl běžet i na Windows 7, ale až po instalaci .NET Frameworku 4.8. Soubor pro Windows 7 zase běží na Windows 10 a 11 jen tam, kde je zapnutá volitelná funkce Windows „.NET Framework 3.5“; jinde Windows nabídne její instalaci. Soubor pro Windows 7 běžel na jednom skutečném počítači s 32bitovými Windows 7. `TotalPcStressTest.exe` zatím na Windows 7 ani na 32bitových Windows vyzkoušen nebyl; viz [Stav projektu](#stav-projektu).
+
+Na procesoru bez AVX program část zátěže s AVX vynechá a napíše to.
+
+### Na 32bitových Windows a na Windows 7
+
+Na 32bitových Windows běží program jako 32bitový. Dělá stejné testy a kontroluje stejné výsledky, s těmito omezeními:
+
+- **Najednou otestuje nejvýš asi 1 GB paměti**, ať je jí v počítači kolik chce. 32bitový program má pro sebe i pro testovanou paměť jen 2 GB adres. Program si změří, kolik se vejde, víc nenabídne a pod nastavením paměti to napíše. Na vývojovém počítači vyšel strop mezi 1,0 a 1,2 GB.
+- **Zátěž je lehčí.** Výpočty s 64bitovými čísly dělá 32bitový program po několika krocích. Při zkouškách přenesl test paměti za sekundu třetinu až polovinu toho, co 64bitový program, a část testu procesoru s velkými daty zhruba šestinu až čtvrtinu. Část s AVX pracuje s 8 registry najednou místo 16.
+- Nalezená chyba je stejně spolehlivá jako na 64bitových Windows: očekávané výsledky jsou tytéž a vyšly na bit stejně.
+
+Windows 7 programu nabízejí méně než novější Windows:
+
+- **Bez teploty.** Windows 7 nemají čítač tepelných zón, takže dlaždice Teplota píše, že ji Windows neposkytuje.
+- **Frekvence bez turba, nebo žádná.** Windows 7 sdělí jen to, na kolik procent své nejvyšší frekvence procesor běží, takže program ukáže nejvýš jmenovitou frekvenci. Pokles frekvence je vidět i tak. Na jediném dosud vyzkoušeném počítači s Windows 7 (Pentium D) program frekvenci od Windows nedostal a ukazoval ji jako neznámou.
+
+Na spodním řádku okna je vidět verze programu a autor. Odkaz **Aktualizace ke stažení** tam otevře v prohlížeči stránku Releases. Aktualizaci provedete tak, že stáhnete novější soubor a starý jím nahradíte; nastavení i protokoly zůstanou. Program sám se k internetu nikdy nepřipojuje: nekontroluje aktualizace a nic nikam neposílá. Verze je také uvedena na začátku každé uložené zprávy a každého protokolu.
 
 ## Jak počítač otestovat
 
@@ -53,25 +78,28 @@ Nastavení na záložce **Test**:
 
 | Nastavení | Co dělá |
 |---|---|
-| **Zátěž procesoru** | *Střídavě* (doporučeno) střídá 20 sekund největšího zahřátí a 10 sekund velkých dat. Zbylé dvě volby pouštějí jen jedno z toho. |
+| **Zátěž procesoru** | *Střídavě* (doporučeno) střídá 20 sekund největšího zahřátí a 10 sekund velkých dat. Další dvě volby pouštějí jen jedno z toho. *Lehká zátěž* nechá počítat vždy jen jedno vlákno, s pauzami: práce 0,15 až 3 sekundy, pak pauza 0,1 až 0,75 sekundy, pak další vlákno. Její volba přepne test na **Jen procesor**. |
 | **Zatížit vláken** | Ve výchozím stavu všechna. Menší počet zatíží nejdřív po jednom vlákně na každém jádře. |
+| **Zastavit při první chybě** | Ve výchozím stavu vypnuto. Když je zapnuto, test skončí hned, jak najde první chybu procesoru nebo paměti, a výsledek to uvede. Hodí se při ladění nastavení. |
 | **Testovat paměti** | Ve výchozím stavu všechna volná paměť bez rezervy a program ukáže, kolik procent instalované paměti to je. Můžete zadat jiné množství. **Maximum** vrátí výchozí hodnotu. |
 
-Rezerva zůstane volná, aby Windows a ostatní programy během testu nepřestaly reagovat. Je to 5 % paměti, nejméně 1 GB a nejvíce 4 GB (512 MB u počítačů se 4 GB paměti nebo méně).
+Rezerva se nechává volná, aby měly Windows a ostatní programy během testu z čeho brát; záruka, že budou reagovat, to není. Je to 5 % paměti, nejméně 1 GB a nejvíce 4 GB (512 MB u počítačů se 4 GB paměti nebo méně). Na počítači s 1 nebo 2 GB paměti proto zbude k testu jen malá část.
+
+Kvůli rezervě zůstává graf paměti i dlaždice **Paměť RAM obsazena** během testu pod 100 %. Ukazují, kolik paměti je obsazeno v celém počítači, ne jak moc test pracuje: testovaná část se zapisuje a ověřuje celá, stále dokola.
 
 ## Jak číst výsledek
 
 | Výsledek | Co znamená |
 |---|---|
-| **Chyby** | Nalezená chyba je spolehlivý nález: bezchybný počítač tyto výpočty a zápisy do paměti zvládne vždy. Počítač není stabilní. Vypněte v BIOSu XMP/EXPO a přetaktování, zkontrolujte chlazení a usazení modulů a paměťové moduly otestujte po jednom. |
-| **Bez chyb** | Počítač v tomto testu pracoval správně. Zvyšuje to jistotu, ale stabilitu to nedokazuje. Čím déle test běží, tím víc vypovídá. |
-| **Pozor** | Výpočty vyšly správně, ale Windows během testu zaznamenal hardwarové chyby (WHEA). Procesor nebo paměť je zachytily a opravily. Je to známka, že počítač pracuje na hraně. |
-| **Zastaveno** | Předčasně zastavený test nic nezaručuje. |
-| **Selhal** | Test paměti se nepodařilo spustit, protože Windows nepřidělil paměť, nebo selhal sám program. O počítači to nic neříká. |
+| **Chyby** | Nalezená chyba je spolehlivý nález: bezchybný počítač tyto výpočty a zápisy do paměti zvládne vždy. Počítač není stabilní. Vypněte v BIOSu XMP/EXPO a přetaktování, zkontrolujte chlazení a usazení modulů a paměťové moduly otestujte po jednom. Chybu ve velkých datech testu procesoru může způsobit procesor, řadič paměti i paměť RAM. |
+| **Bez chyb** | Verdikt zní „V tomto testu nebyly nalezeny chyby“ a řádek pod ním uvádí rozsah, jaký test opravdu měl: jak dlouho běžel, kolik vláken procesoru zatížil a jakou zátěží a kolik paměti prověřil. V tomto rozsahu počítač pracoval správně. Zvyšuje to jistotu, ale stabilitu to nedokazuje, a test kratší než asi hodinu ve výsledku sám říká, že je na důkaz příliš krátký. Výsledek také vyjmenuje, co test nepokryl: paměť, kterou používá Windows, nezatížená vlákna, část, která se netestovala vůbec. Čím déle test běží, tím víc vypovídá. Výsledek také uvede, když byl test slabší, než má být: na baterii, při snížené frekvenci procesoru, s pamětí, kterou se nepodařilo zamknout, nebo když počítač během testu spal. |
+| **Pozor** | Výpočty vyšly správně, ale Windows během testu zaznamenal hardwarové chyby (WHEA). Hardware je zachytil sám a zpravidla i opravil. Hlásit je může procesor nebo paměť, ale také sběrnice PCI Express či zařízení na ní; protokol to u každého záznamu uvádí. Chyby procesoru nebo paměti jsou známka, že počítač pracuje na hraně. |
+| **Zastaveno** | Test byl zastaven dřív, než uplynula jeho doba, a do té chvíle chybu nenašel. Vypovídá méně než test, který doběhl. |
+| **Selhal** | Test paměti se nepodařilo spustit, protože Windows nepřidělil paměť, nebo selhal sám program. Nejspíš to není závada počítače, i když program může selhat i kvůli nestabilnímu počítači. |
 
 Protokol uvádí každou chybu. U procesoru vlákno a jádro, očekávanou hodnotu a hodnotu, která vyšla. U paměti adresu, zapsanou hodnotu, přečtenou hodnotu a bity, které se liší. Podrobně se vypíše prvních 50 chyb procesoru na každém vlákně a prvních 200 chyb paměti, další se jen počítají.
 
-Když počítač během testu zamrzne, restartuje se nebo ukáže modrou obrazovku, je to také výsledek: stabilní není. Program při dalším spuštění oznámí, že minulý test neskončil, kdy začal, kdy naposledy dal známku běhu a co si o tom zapsal Windows (neočekávané vypnutí, modrá obrazovka).
+Když počítač během testu zamrzne, restartuje se nebo ukáže modrou obrazovku, je to také výsledek: stabilní není. Program při dalším spuštění oznámí, že minulý test neskončil, kdy začal, kdy naposledy dal známku běhu a co si o tom zapsal Windows (neočekávané vypnutí, modrá obrazovka). Upozornění je červené a píše, že počítač není stabilní, jen když si Windows zapsal neočekávané vypnutí nebo pád systému. Samotný nový start Windows to neukazuje: program mohl být ukončen a počítač potom řádně vypnut.
 
 ![Okno po testu, který našel chyby](docs/screenshot-errors.png)
 
@@ -80,6 +108,7 @@ Když počítač během testu zamrzne, restartuje se nebo ukáže modrou obrazov
 ## Co test pod Windows nemůže dokázat
 
 - **Paměť, kterou právě používá Windows a spuštěné programy, otestovat nejde.** Program prověří jen volnou část a ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o paměťovém modulu použijte tester, který se spouští z USB mimo Windows, například MemTest86 nebo Memtest86+. Ten vidí paměť celou.
+- **Na 32bitových Windows se najednou otestuje nejvýš asi 1 GB**, viz [Na 32bitových Windows a na Windows 7](#na-32bitových-windows-a-na-windows-7).
 - **Test bez chyb není důkaz.** Některé závady se projeví až po hodinách, při určité teplotě nebo při zátěži, kterou žádný test nenapodobí.
 - **Adresa chyby paměti je adresa uvnitř programu.** Na kterém modulu chyba leží, Windows bez ovladače neprozradí. Testujte moduly po jednom.
 - **Teploty jader nejsou programu bez ovladače dostupné.** Sledujte je programem od výrobce základní desky, notebooku nebo procesoru.
@@ -88,7 +117,17 @@ Když počítač během testu zamrzne, restartuje se nebo ukáže modrou obrazov
 
 ## Jazyk
 
-Přepínač jazyka je vpravo nahoře. Při prvním spuštění se program řídí jazykem Windows: čeština pro češtinu a slovenštinu, jinak angličtina. Volba se ukládá.
+Přepínač jazyka je vpravo nahoře. Program je v češtině, angličtině, němčině, španělštině, francouzštině, italštině, nizozemštině, polštině, brazilské portugalštině, ruštině, slovenštině, ukrajinštině, zjednodušené čínštině a japonštině. Při prvním spuštění se řídí jazykem Windows; když pro něj překlad nemá, použije angličtinu. Volba se ukládá do `%LOCALAPPDATA%\TotalPcStressTest\settings.ini`.
+
+Češtinu a angličtinu psal autor. Ostatní jazyky jsou strojové překlady, které zatím žádný rodilý mluvčí nekontroloval, opravy jsou proto vítané: viz [CONTRIBUTING.md](CONTRIBUTING.md#translations). Text, který v překladu chybí, se ukáže anglicky.
+
+Protokol i uložená zpráva jsou v jazyce, na který je program přepnutý.
+
+## Světlý a tmavý vzhled
+
+Tlačítkem s napůl vyplněným kolečkem vpravo nahoře, vedle přepínače jazyka, přepnete mezi světlým a tmavým oknem. V jeho nabídce jsou volby **Podle systému**, **Světlý** a **Tmavý**. Dokud si nevyberete, řídí se program nastavením Windows (Windows 10 a 11; starší systémy začínají světle). Volba se ukládá do téhož souboru `settings.ini`. Během testu vzhled změnit nejde.
+
+Tmavé záhlaví okna a tmavé posuvníky potřebují Windows 10 verze 1809 nebo novější; ve starších Windows zůstávají tyto dvě části světlé, protože tam jejich tmavá podoba není. Všechno ostatní v okně je tmavé i tam.
 
 ## Soubory, které program zapisuje
 
@@ -96,7 +135,7 @@ Všechno je ve složce `%LOCALAPPDATA%\TotalPcStressTest`:
 
 | Soubor | Obsah |
 |---|---|
-| `settings.ini` | Zvolený jazyk |
+| `settings.ini` | Zvolený jazyk a vzhled |
 | `logs\` | Jeden protokol pro každý test, pojmenovaný podle data a času spuštění |
 | `running.state` | Existuje jen po dobu testu. Podle něj program při dalším spuštění pozná test, který neskončil. |
 
@@ -104,7 +143,8 @@ Všechno je ve složce `%LOCALAPPDATA%\TotalPcStressTest`:
 
 | Parametr | Co dělá |
 |---|---|
-| `--lang en` nebo `--lang cs` | Použije pro toto spuštění daný jazyk. |
+| `--lang <kód>` | Použije pro toto spuštění daný jazyk, například `--lang de`. |
+| `--theme light`, `--theme dark` | Použije pro toto spuštění daný vzhled. |
 
 Další parametry slouží k vývoji a zkoušení. Jsou popsány v [CONTRIBUTING.md](CONTRIBUTING.md) (anglicky).
 
@@ -116,27 +156,38 @@ Nejsou potřeba žádné vývojové nástroje. Sestavení používá kompilátor
 build.cmd
 ```
 
-Vedle skriptu vznikne `TotalPcStressTest.exe`.
+Vedle skriptu vznikne `TotalPcStressTest.exe`, a pokud má počítač soubory .NET Frameworku 3.5 (funkce Windows „.NET Framework 3.5“), také `TotalPcStressTest-Win7.exe`; bez nich se druhý soubor přeskočí.
 
 ## Stav projektu
 
-Jde o ranou verzi. Všechno se zatím ověřovalo na jednom stolním počítači (AMD Ryzen 5 5600X, 32 GB DDR4, Windows 11) krátkými běhy: nejvýš 20 sekund, nejvýš polovina vláken procesoru a nejvýš 1 GB paměti. Co je ověřeno a co ne:
+Verze 1.0.0 je první vydání. Téměř všechno se ověřovalo na jednom stolním počítači (AMD Ryzen 5 5600X, 32 GB DDR4, 64bitové Windows 11) krátkými běhy: nejvýš 20 sekund, nejvýš polovina vláken procesoru a nejvýš asi 1 GB paměti. Dne 25. 12. 2026 běžel soubor pro Windows 7 také na starém počítači s 32bitovými Windows 7 (Pentium D 3,40 GHz, 1,5 GB paměti, obrazovka 1024×768), a to v posledním sestavení před touto verzí. Co je ověřeno a co ne:
 
 | Oblast | Stav |
 |---|---|
 | Test procesoru, test paměti a oba zároveň | Ověřeno krátkými běhy na jednom počítači |
-| Plná zátěž všech vláken a běhy v řádu minut až hodin | Zatím neověřeno |
+| Oba soubory, `TotalPcStressTest.exe` a `TotalPcStressTest-Win7.exe` | Oba ověřeny na tomto počítači, kde běží jako 64bitové programy: kontrolní výpočet při spuštění, desetisekundový test procesoru i paměti bez chyb a běh s vloženými chybami, které každý z nich našel |
+| Běh jako 32bitový program | Ověřeno jen na 32bitových zkušebních sestaveních obou souborů na 64bitových Windows 11: tytéž tři zkoušky prošly a všechny výsledky výpočtů vyšly na bit stejně. Na skutečných 32bitových Windows běžel jen soubor pro Windows 7, na jednom počítači (viz další řádek). |
+| Windows 7 | `TotalPcStressTest-Win7.exe` běžel na jednom počítači s Windows 7 Professional SP1 32bit (Pentium D, 1,5 GB paměti, obrazovka 1024×768): okno se na obrazovku vejde a test procesoru i paměti s oběma vlákny a 552 MB paměti, ručně zastavený po 1 minutě 13 sekundách, nenašel žádnou chybu (2 úplné průchody paměti). Dlaždice Teplota psala, že ji Windows neposkytuje, a frekvence byla uvedena jako neznámá. `TotalPcStressTest.exe` na Windows 7 vyzkoušen nebyl. |
+| Strop paměti 32bitového programu | Na zkušebních sestaveních vyšel 1,0 až 1,2 GB a toto množství se skutečně podařilo přidělit a otestovat. Na skutečných 32bitových Windows může vyjít jinak. |
+| Staré procesory (Pentium 4 a D, Core 2, Athlon 64) a počítače s 1 až 2 GB paměti | Zatím jeden počítač: Pentium D s 1,5 GB paměti z řádku o Windows 7, kde test obsáhl 36 % instalované paměti. Ostatní neověřeno. |
+| Plná zátěž všech vláken a běhy v řádu minut až hodin | Všechna vlákna byla zatížena jen na počítači s Windows 7 (2 vlákna, 1 minuta 13 sekund). Běhy v řádu mnoha minut až hodin zatím neověřeny. |
 | Test téměř veškeré volné paměti (mnoho GB) včetně jejího zamknutí | Zatím neověřeno |
 | Odhalení a hlášení chyb | Ověřeno na záměrně vložených chybách (jeden špatný výsledek, jeden změněný bit v paměti), ne na skutečně nestabilním počítači |
-| Hlášení testu, který neskončil | Ověřeno násilným ukončením programu uprostřed testu. Případ „počítač se restartoval“ je ověřen jen podvrženým souborem se značkou, ne skutečným pádem. |
+| Hlášení testu, který neskončil | Ověřeno násilným ukončením programu uprostřed testu. Případ „počítač se restartoval“ je ověřen jen podvrženým souborem se značkou, ne skutečným pádem: s časem, po kterém si Windows zapsal neočekávané vypnutí, bylo upozornění červené. Restart bez takového záznamu se na zkušebním počítači vyzkoušet nedal. |
 | Zastavit | Trvalo 0,3 s při 1 GB testované paměti. S velkým množstvím paměti neměřeno. |
+| Program omezený jen na některá vlákna procesoru (afinita procesu) | Ověřeno spuštěním programu omezeného na 2 z 12 vláken: test zatížil jen tato 2 a protokol to uvedl |
+| Uspání počítače během testu | Zatím neověřeno |
+| Zrušené vypínání Windows během testu a zpráva o neočekávané chybě programu | Zatím neověřeno |
+| Lehká zátěž (jedno vlákno po druhém s pauzami) | Ověřeno na jednom počítači: vybraná vlákna se střídala po jednom a průměrné vytížení procesoru zůstalo zhruba na úrovni jediného vlákna. Vloženou chybu našla ve všech čtyřech kombinacích souboru a 32/64 bitů. Na počítači, který je při lehké zátěži opravdu nestabilní, vyzkoušena není, takže není dokázáno, že takovou závadu zachytí. |
+| Poznámky o teple a škrcení | Limit výkonu se na zkušebním počítači četl a ve všech bězích zůstal na 100 %. Nižší limit, vysoká teplota a záznam o omezení firmwarem (událost 37) byly jen napodobeny přepínačem; zkušební počítač nemá tepelnou zónu ani žádný takový záznam. Vynechání poznámky tam, kde čítač chybí, je ověřeno přepínačem, ne ve Windows 7. |
+| Zastavit při první chybě | Ověřeno s vloženou chybou ve všech čtyřech kombinacích: dvacetisekundový test skončil po 3 sekundách |
 | Notebooky: upozornění na baterii, zobrazení poklesu frekvence | Jen simulováno na stolním počítači, na skutečném notebooku neověřeno |
-| Malé obrazovky (1366×768, 1280×720, 1024×768) a měřítko zobrazení 125 až 175 % | Jen simulováno menším oknem a většími písmy, ne na skutečných obrazovkách |
+| Malé obrazovky (1366×768, 1280×720, 1024×768) a měřítko zobrazení 125 až 175 % | Simulováno menším oknem a většími písmy; na skutečné obrazovce vidět jen při 1024×768 (počítač s Windows 7), kam se okno vejde. Při šířce 1024 bodů a měřítku 125 % je vše dosažitelné, ale texty na dlaždicích jsou zkrácené. |
 | Odkazy na spodním řádku okna (aktualizace, web projektu, podpora autora) | Ověřen vzhled. Otevření v prohlížeči zatím vyzkoušeno není. |
 | Teplota z tepelné zóny ACPI | Neověřeno: zkušební počítač žádnou nemá |
-| Událost WHEA, která se objeví během testu | Neověřeno: žádná nenastala |
-| Procesory Intel, hybridní jádra P a E, více než 64 vláken | Zatím neověřeno |
-| Procesory bez AVX | Náhradní cesta spuštěna jen přepínačem na procesoru s AVX |
+| Událost WHEA, která se objeví během testu | Neověřeno: žádná nenastala, takže ani počítání, ani poznámka o tom, kdo chybu hlásí, nebyly vidět na skutečném záznamu |
+| Procesory Intel, hybridní jádra P a E, více než 64 vláken | Jen starý Pentium D z řádku o Windows 7. Současné procesory Intel, hybridní jádra P a E a více než 64 vláken zatím neověřeny. |
+| Procesory bez AVX | Jeden skutečný procesor bez AVX: Pentium D z řádku o Windows 7, kde test proběhl bez chyb. Jinak byla náhradní cesta spuštěna přepínačem na procesoru s AVX. |
 | Windows 10 | Zatím neověřeno |
 | Antivirové programy (zátěž AVX je malý kus strojového kódu, který si program vytvoří při spuštění) | Microsoft Defender nic nehlásil. Jiné produkty neověřeny. |
 

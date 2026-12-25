@@ -1,0 +1,1521 @@
+# 日本語 translation of Total PC Stress Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"X-Native-Name: 日本語\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CoreGridControl.OnPaint
+msgid "errors: {0}"
+msgstr "エラー: {0}"
+
+#: StartConfirmDialog..ctor
+msgid "Before you start the test"
+msgstr "テストを開始する前に"
+
+#: StartConfirmDialog..ctor
+msgid "Save your work first"
+msgstr "まず作業内容を保存してください"
+
+#: StartConfirmDialog..ctor
+msgid "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs."
+msgstr "不安定なコンピューターは、テスト中にフリーズしたり、勝手に再起動したりすることがあります。その場合、ほかのプログラムで保存していない作業内容は失われます。作業内容を保存し、できればそれらのプログラムを閉じてください。"
+
+#: StartConfirmDialog..ctor
+msgid "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."
+msgstr "⚠ コンピューターはバッテリーで動作しています{0}。AC アダプターを接続してください。バッテリー駆動では CPU が最大性能で動作せず、テストによってバッテリーが急速に消耗します。"
+
+#: StartConfirmDialog..ctor
+msgid "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface."
+msgstr "テストでは CPU が最大限まで発熱します。冷却が正常に機能していることを確認してください。ノート PC は AC アダプターに接続し、硬い面の上に置いてください。"
+
+#: StartConfirmDialog..ctor
+msgid "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."
+msgstr "テストは空きメモリのほぼすべて ({0}) を使用します。テストの実行中は、Windows やほかのプログラムの応答が遅くなります。"
+
+#: StartConfirmDialog..ctor
+msgid "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off."
+msgstr "ログはテストの実行中、随時ディスクに保存されます。テスト中にコンピューターがフリーズまたは再起動した場合は、テストがいつ中断したかを、次回の起動時にプログラムがお知らせします。"
+
+#: StartConfirmDialog..ctor
+msgid "Start test"
+msgstr "テストを開始"
+
+#: StartConfirmDialog..ctor
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: CpuTest.Worker
+msgid "large data in memory"
+msgstr "メモリ上の大きなデータ"
+
+#: CpuTest.Worker
+msgid "integer"
+msgstr "整数"
+
+#: CpuTest.Worker
+msgid "floating point"
+msgstr "浮動小数点"
+
+#: Kernels.get_AvxProblem
+msgid "turned off by the --noavx switch"
+msgstr "--noavx スイッチで無効化されています"
+
+#: Kernels.get_AvxProblem
+msgid "the processor or Windows does not support AVX instructions"
+msgstr "CPU または Windows が AVX 命令に対応していません"
+
+#: Kernels.get_AvxProblem
+msgid "could not get memory for the code"
+msgstr "コード用のメモリを確保できませんでした"
+
+#: Kernels.get_AvxProblem
+msgid "the system did not allow running custom machine code"
+msgstr "システムが独自の機械語コードの実行を許可しませんでした"
+
+#: Kernels.get_AvxProblem
+msgid "the program is not running on an x86 or x64 processor"
+msgstr "プログラムが x86 または x64 以外の CPU で実行されています"
+
+#: Kernels.get_SelfTestError
+msgid "The check calculation at program start gave a wrong result"
+msgstr "プログラム起動時の検証計算で誤った結果が出ました"
+
+#: App.get_Title
+msgid " – CPU & RAM stress test for desktops and laptops"
+msgstr " – CPU・メモリのストレステスト (デスクトップ PC・ノート PC 用)"
+
+#: MainForm.DurationName
+msgid "Until stopped"
+msgstr "停止するまで"
+
+#: MainForm.DurationName
+msgid "10 minutes"
+msgstr "10 分"
+
+#: MainForm.DurationName
+msgid "30 minutes"
+msgstr "30 分"
+
+#: MainForm.DurationName
+msgid "1 hour"
+msgstr "1 時間"
+
+#: MainForm.DurationName
+msgid "3 hours"
+msgstr "3 時間"
+
+#: MainForm.DurationName
+msgid "8 hours"
+msgstr "8 時間"
+
+#: MainForm.BuildUi
+msgid "CPU and RAM"
+msgstr "CPU とメモリ"
+
+#: MainForm.BuildUi
+msgid "CPU only"
+msgstr "CPU のみ"
+
+#: MainForm.BuildUi
+msgid "RAM only"
+msgstr "メモリのみ"
+
+#: MainForm.BuildUi
+msgid "►  Start test"
+msgstr "►  テストを開始"
+
+#: MainForm.BuildUi
+msgid "■  Stop"
+msgstr "■  停止"
+
+#: MainForm.BuildUi
+msgid "What to test:"
+msgstr "テスト対象:"
+
+#: MainForm.BuildUi
+msgid "Duration:"
+msgstr "実行時間:"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "ウィンドウの外観: ライト、ダーク、またはシステムの設定に合わせる"
+
+#: MainForm.BuildUi
+msgid "Got it, hide"
+msgstr "了解、非表示"
+
+#: MainForm.BuildUi
+msgid "CPU load: measuring…"
+msgstr "CPU 使用率: 測定中…"
+
+#: MainForm.BuildUi
+msgid "RAM: measuring…"
+msgstr "メモリ: 測定中…"
+
+#: MainForm.BuildUi
+msgid "— frequency in % of peak"
+msgstr "— 周波数 (最高値に対する %)"
+
+#: MainForm.BuildUi
+msgid "Test"
+msgstr "テスト"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "ログ"
+
+#: MainForm.BuildUi
+msgid "What the test can and cannot do"
+msgstr "テストでできること・できないこと"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "フリーソフトウェア (MIT ライセンス)、無保証"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "更新版をダウンロード"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "プロジェクトページ (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "作者を支援"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nアドレスをクリップボードにコピーしました。"
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "リンクを開けませんでした:\n"
+
+#: MainForm.FitReport
+msgid "no test has run yet"
+msgstr "テストは未実行"
+
+#: MainForm.FitReport
+msgid "measuring…"
+msgstr "測定中…"
+
+#: MainForm.FitReport
+msgid "Result"
+msgstr "結果"
+
+#: MainForm.FitReport
+msgid "Ready"
+msgstr "準備完了"
+
+#: MainForm.FitReport
+msgid "Running"
+msgstr "実行中"
+
+#: MainForm.FitReport
+msgid "Errors"
+msgstr "エラー"
+
+#: MainForm.FitReport
+msgid "Failed"
+msgstr "失敗"
+
+#: MainForm.FitReport
+msgid "Caution"
+msgstr "注意"
+
+#: MainForm.FitReport
+msgid "No errors"
+msgstr "エラーなし"
+
+#: MainForm.FitReport
+msgid "Stopped"
+msgstr "停止"
+
+#: MainForm.FitReport
+msgid "the computer is not stable"
+msgstr "コンピューターは不安定"
+
+#: MainForm.FitReport
+msgid "Windows reports WHEA errors"
+msgstr "WHEA エラーの報告あり"
+
+#: MainForm.FitReport
+msgid "no errors so far"
+msgstr "これまでエラーなし"
+
+#: MainForm.FitReport
+msgid "CPU"
+msgstr "CPU"
+
+#: MainForm.FitReport
+msgid "RAM"
+msgstr "メモリ"
+
+#: MainForm.FitReport
+msgid "Test time"
+msgstr "テスト時間"
+
+#: MainForm.FitReport
+msgid "no test running"
+msgstr "実行中のテストなし"
+
+#: MainForm.FitReport
+msgid "ran to the end"
+msgstr "最後まで実行"
+
+#: MainForm.FitReport
+msgid "stopped early"
+msgstr "途中で停止"
+
+#: MainForm.FitReport
+msgid "until stopped"
+msgstr "停止するまで"
+
+#: MainForm.FitReport
+msgid "remaining {0}"
+msgstr "残り {0}"
+
+#: MainForm.FitReport
+msgid "Errors found"
+msgstr "見つかったエラー"
+
+#: MainForm.FitReport
+msgid "CPU load"
+msgstr "CPU 使用率"
+
+#: MainForm.FitReport
+msgid "frequency unknown"
+msgstr "周波数不明"
+
+#: MainForm.FitReport
+msgid "RAM in use"
+msgstr "メモリ使用率"
+
+#: MainForm.FitReport
+msgid "Temperature"
+msgstr "温度"
+
+#: MainForm.FitReport
+msgid "not provided by Windows"
+msgstr "Windows から取得不可"
+
+#: MainForm.FitReport
+msgid "ACPI thermal zone"
+msgstr "ACPI サーマルゾーン"
+
+#: MainForm.BuildTestTab
+msgid "Alternating: maximum heat and large data (recommended)"
+msgstr "交互: 最大発熱と大きなデータ (推奨)"
+
+#: MainForm.BuildTestTab
+msgid "Maximum heat – small data in the CPU cache"
+msgstr "最大発熱 – CPU キャッシュ内の小さなデータ"
+
+#: MainForm.BuildTestTab
+msgid "Large data – CPU, memory controller and RAM"
+msgstr "大きなデータ – CPU、メモリコントローラー、メモリ"
+
+#: MainForm.BuildTestTab
+msgid "Light load – one thread at a time with pauses (CPU only)"
+msgstr "軽負荷 – 1 スレッドずつ、休止あり (CPU のみ)"
+
+#: MainForm.BuildTestTab
+msgid "All ({0})"
+msgstr "すべて ({0})"
+
+#: MainForm.BuildTestTab
+msgid "No AVX: {0}."
+msgstr "AVX なし: {0}。"
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions."
+msgstr "負荷には AVX 命令を使用します。"
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions (32-bit program: lighter)."
+msgstr "負荷には AVX 命令を使用します (32 ビット版プログラム: 負荷は軽め)。"
+
+#: MainForm.BuildTestTab
+msgid "CPU load:"
+msgstr "CPU 負荷:"
+
+#: MainForm.BuildTestTab
+msgid "Threads to load:"
+msgstr "負荷スレッド数:"
+
+#: MainForm.BuildTestTab
+msgid "Stop at the first error"
+msgstr "最初のエラーで停止"
+
+#: MainForm.BuildTestTab
+msgid "The test ends as soon as it finds the first CPU or RAM error. Useful when tuning settings: no need to wait for the end of the test."
+msgstr "CPU またはメモリの最初のエラーが見つかった時点でテストを終了します。設定の調整時に便利です。テストの終了まで待つ必要がありません。"
+
+#: MainForm.BuildTestTab
+msgid "Maximum"
+msgstr "最大"
+
+#: MainForm.BuildTestTab
+msgid "Memory to test:"
+msgstr "テストするメモリ量:"
+
+#: MainForm.BuildTestTab
+msgid "Load of the individual processor threads (logical processors) over the last minute. A thread that computed a wrong result is marked in red."
+msgstr "直近 1 分間の CPU の各スレッド (論理プロセッサ) の使用率です。誤った結果を出したスレッドは赤で示されます。"
+
+#: MainForm.BuildLogTab
+msgid "Open the log folder"
+msgstr "ログフォルダーを開く"
+
+#: MainForm.BuildLogTab
+msgid "Save report…"
+msgstr "レポートを保存…"
+
+#: MainForm.AboutText
+msgid "The program is meant for desktops and laptops running Windows."
+msgstr "このプログラムは、Windows 搭載のデスクトップ PC およびノート PC 用です。"
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM DOES"
+msgstr "【プログラムが行うこと】"
+
+#: MainForm.AboutText
+msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
+msgstr "CPU テスト: CPU の各スレッドが、正しい結果があらかじめわかっている計算を繰り返し実行し、毎回結果を検証します。結果が誤っている場合、CPU (またはその電源供給、冷却、BIOS 設定) が確実に動作していないことを意味します。負荷には AVX 命令、整数演算、浮動小数点演算、大きなデータブロックを使用します。各スレッドはそれぞれのコアに固定されるため、どのコアが誤った計算をしたかをプログラムが特定できます。"
+
+#: MainForm.AboutText
+msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
+msgstr "メモリテスト: プログラムは空きメモリを確保し、Windows がディスクにページアウトできないようにロックしたうえで、パターン (ランダムデータ、全ビット 0 と全ビット 1、チェッカーボード、ウォーキングビット、アドレスをデータに使用) の書き込みと読み戻しを繰り返します。エラーごとに、アドレス、書き込んだ値、読み取った値を記録します。"
+
+#: MainForm.AboutText
+msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
+msgstr "軽負荷 (CPU 負荷の設定の 1 つ): CPU のスレッドが 1 つずつ順番に計算し、その合間に何も計算しない休止が入ります。軽く変動する負荷でのみ不安定になるコンピューター (典型的には CPU の電圧を下げた後) は、フル負荷には合格し、ここで初めてエラーが出ることがよくあります。この負荷は CPU を発熱させず、フル負荷の代わりにはなりません。"
+
+#: MainForm.AboutText
+msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
+msgstr "テスト中は常に、Windows がハードウェアエラー (システムのイベントログの WHEA-Logger イベント) を記録していないかを監視します。"
+
+#: MainForm.AboutText
+msgid "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check."
+msgstr "また、Windows またはコンピューターのファームウェアが CPU の性能を制限していないか (性能制限、Kernel-Processor-Power のイベント 37)、サーマルゾーンが高温を報告していないかも監視します。これらはエラーではなく、結果に添える注記です。負荷が軽くなっていたか、冷却の確認が必要であることを示します。"
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM CANNOT DO"
+msgstr "【プログラムにできないこと】"
+
+#: MainForm.AboutText
+msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
+msgstr "Windows や実行中のプログラムが現在使用しているメモリはテストできません。そのため、プログラムは空き部分のみを検査し、それが搭載メモリの何 % にあたるかを開始前に表示します。モジュールの不良を確実に判定するには、Windows の外で USB から起動するテスター (MemTest86 や Memtest86+ など) を使用してください。こうしたテスターはメモリ全体を検査できます。"
+
+#: MainForm.AboutText
+msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
+msgstr "メモリエラーのアドレスは、このプログラム内のアドレスです。エラーがどのモジュールにあるかは、ドライバーなしでは Windows 上から特定できません。モジュールを 1 枚ずつテストしてください。"
+
+#: MainForm.AboutText
+msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
+msgstr "Windows は、専用のドライバーなしでは CPU コアの温度を提供しません。プログラムが表示するのは、コンピューターに ACPI サーマルゾーンがある場合のその温度だけです。デスクトップ PC にはほとんどありません。温度は、マザーボードまたは CPU のメーカーが提供するツールで監視してください。"
+
+#: MainForm.AboutText
+msgid "The load does not use AVX-512 instructions."
+msgstr "負荷には AVX-512 命令を使用しません。"
+
+#: MainForm.AboutText
+msgid "On 32-bit Windows the program tests at most about 1 GB of memory at once – no more fits into the address space of a 32-bit program. Calculations are also slower there, so the processor load is somewhat lighter than on 64-bit Windows."
+msgstr "32 ビット版 Windows では、一度にテストできるメモリは最大で約 1 GB です。32 ビットプログラムのアドレス空間にはそれ以上収まりません。また、計算も遅くなるため、CPU 負荷は 64 ビット版 Windows よりやや軽くなります。"
+
+#: MainForm.AboutText
+msgid "LAPTOPS"
+msgstr "【ノート PC】"
+
+#: MainForm.AboutText
+msgid "Plug in the charger. On battery the processor does not run at full power, so the test is lighter, and the battery drains quickly. The program warns you when the computer runs on battery."
+msgstr "AC アダプターを接続してください。バッテリー駆動では CPU が最大性能で動作しないためテストの負荷が軽くなり、バッテリーも急速に消耗します。コンピューターがバッテリーで動作している場合は、プログラムが警告します。"
+
+#: MainForm.AboutText
+msgid "Under full load a laptop commonly lowers the processor frequency to avoid overheating. That is not an error – the program shows the drop in the chart (orange line) and writes it to the log. The load is then lighter, though."
+msgstr "ノート PC はフル負荷時、過熱を防ぐために CPU の周波数を下げることがよくあります。これはエラーではありません。プログラムは周波数の低下をグラフ (オレンジの線) に表示し、ログに記録します。ただし、その間の負荷は軽くなります。"
+
+#: MainForm.AboutText
+msgid "Put the laptop on a hard surface so that its vents stay clear."
+msgstr "通気口をふさがないよう、ノート PC は硬い面の上に置いてください。"
+
+#: MainForm.AboutText
+msgid "HOW TO READ THE RESULT"
+msgstr "【結果の見方】"
+
+#: MainForm.AboutText
+msgid "An error found is a reliable finding: a sound computer always gets these tasks right."
+msgstr "見つかったエラーは信頼できる検出結果です。正常なコンピューターは、これらの計算を必ず正しく処理します。"
+
+#: MainForm.AboutText
+msgid "A test without errors raises confidence but does not prove stability. The result therefore reads “No errors found in this test” and states the scope of the test: how long it ran, how many threads it loaded, with which load and how much memory it checked. The longer it runs, the more it tells; after replacing modules or the processor and after enabling XMP/EXPO, let it run for several hours."
+msgstr "エラーのないテストは信頼度を高めますが、安定性を証明するものではありません。そのため、結果は「このテストではエラーは見つかりませんでした」と表示され、テストの範囲 (実行した時間、負荷をかけたスレッド数、負荷の種類、検査したメモリ量) が示されます。実行時間が長いほど、結果から多くのことがわかります。モジュールや CPU の交換後、および XMP/EXPO の有効化後は、数時間実行してください。"
+
+#: MainForm.AboutText
+msgid "If the computer freezes, restarts or shows a blue screen during the test, that is a result too: it is not stable. The log is saved continuously and the program tells you at its next start when the test broke off."
+msgstr "テスト中にコンピューターがフリーズ、再起動、またはブルースクリーンを表示した場合、それも 1 つの結果です。コンピューターは安定していません。ログは随時保存されており、テストがいつ中断したかを、次回の起動時にプログラムがお知らせします。"
+
+#: MainForm.LogStartup
+msgid "Processor: "
+msgstr "CPU: "
+
+#: MainForm.LogStartup
+msgid "Memory: "
+msgstr "メモリ: "
+
+#: MainForm.LogStartup
+msgid "{0} installed, {1} usable by Windows"
+msgstr "搭載 {0}、Windows で使用可能 {1}"
+
+#: MainForm.LogStartup
+msgid "System: "
+msgstr "システム: "
+
+#: MainForm.LogStartup
+msgid "Program: "
+msgstr "プログラム: "
+
+#: MainForm.LogStartup
+msgid "AVX load: not available – {0}"
+msgstr "AVX 負荷: 利用不可 – {0}"
+
+#: MainForm.LogStartup
+msgid "AVX load: available"
+msgstr "AVX 負荷: 利用可能"
+
+#: MainForm.LogStartup
+msgid "DEVELOPMENT SWITCHES at program start: "
+msgstr "プログラム起動時の開発用スイッチ: "
+
+#: MainForm.UnfinishedText
+msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
+msgstr "前回のテスト{0}: 正常に終了しませんでした。開始: {1}、最後の動作記録: {2} – テスト開始から {3} 後。"
+
+#: MainForm.UnfinishedText
+msgid "Windows logged: "
+msgstr "Windows の記録: "
+
+#: MainForm.UnfinishedText
+msgid "… and more records, see the log."
+msgstr "… ほかにも記録があります。ログを参照してください。"
+
+#: MainForm.UnfinishedText
+msgid "Log of that test: "
+msgstr "そのテストのログ: "
+
+#: MainForm.RebootText
+msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
+msgstr "それ以降 Windows は再起動していません。プログラムが強制終了されたか、クラッシュしました。コンピューターは動作を続けていました。"
+
+#: MainForm.RebootText
+msgid "The test ran on battery, though – a drained battery may also be the cause."
+msgstr "ただし、テストはバッテリー駆動で実行されていました。バッテリー切れが原因の可能性もあります。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
+msgstr "それ以降に Windows が再び起動し、予期しないシャットダウンまたはシステムクラッシュを記録しています。テスト中にコンピューターがフリーズしたか、勝手に再起動したか、電源が切れた可能性が高いです。これは、コンピューターが安定していない兆候です。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then; what it logged about that is being looked up."
+msgstr "それ以降に Windows が再び起動しています。その際に何が記録されたかを確認しています。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
+msgstr "それ以降に Windows が再び起動しています。Windows のイベントログを読み取れなかったため、コンピューターが正常にシャットダウンされたのか、テスト中にフリーズまたはクラッシュしたのかは判断できません。後者の場合、コンピューターは安定していないことになります。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
+msgstr "それ以降に Windows が再び起動していますが、予期しないシャットダウンやシステムクラッシュは記録されていません。プログラムが終了された後、コンピューターが正常にシャットダウンまたは再起動された可能性が高いです。このこと自体からは、コンピューターの安定性については何もわかりません。"
+
+#: MainForm.UpdateBanner
+msgid "The processor computes wrongly even without load, or the program does not support this processor."
+msgstr "負荷がない状態でも CPU の計算結果が誤っているか、このプログラムがこの CPU に対応していません。"
+
+#: MainForm.UpdateBanner
+msgid "The computer is running on battery. Plug in the charger: on battery the processor does not run at full power, so the test is lighter, and the battery drains quickly."
+msgstr "コンピューターはバッテリーで動作しています。AC アダプターを接続してください。バッテリー駆動では CPU が最大性能で動作しないためテストの負荷が軽くなり、バッテリーも急速に消耗します。"
+
+#: MainForm.UpdateRamLabel
+msgid "= {0} % of the installed {1}   ·   free right now: {2}"
+msgstr "= 搭載 {1} の {0} %   ·   現在の空き: {2}"
+
+#: MainForm.UpdateRamLabel
+msgid "Caution: less than the recommended reserve of {0} will stay free. Windows and other programs may stop responding during the test."
+msgstr "注意: 空きとして残るメモリが推奨の予備 {0} を下回ります。テスト中に Windows やほかのプログラムが応答しなくなることがあります。"
+
+#: MainForm.UpdateRamLabel
+msgid "At most {0} can be tested at once: the program runs as 32-bit, with only {1} of addresses for itself and the tested memory. 64-bit Windows has no such limit."
+msgstr "一度にテストできるのは最大 {0} です。プログラムは 32 ビットで動作しており、自身とテスト対象メモリに使えるアドレスは {1} だけです。64 ビット版 Windows にはこの制限はありません。"
+
+#: MainForm.UpdateRamLabel
+msgid "A reserve of {0} stays free so that Windows and other programs keep responding during the test. Memory they are using right now cannot be tested."
+msgstr "テスト中も Windows やほかのプログラムが応答できるよう、予備として {0} を空けておきます。それらが現在使用中のメモリはテストできません。"
+
+#: MainForm.UpdateRamLabel
+msgid " Because of the reserve, memory in use stays below 100 % during the test."
+msgstr " この予備があるため、テスト中もメモリの使用率は 100 % に達しません。"
+
+#: MainForm.UpdateButtons
+msgid "The log of every test is saved as it runs to the folder: "
+msgstr "各テストのログは、実行中に随時、次のフォルダーに保存されます: "
+
+#: MainForm.UpdateButtons
+msgid "The log of this test is being saved to: "
+msgstr "このテストのログの保存先: "
+
+#: MainForm.ShowIdle
+msgid "Choose what to test and for how long, then press Start test."
+msgstr "テスト対象と実行時間を選び、「テストを開始」を押してください。"
+
+#: MainForm.SetErrorsTile
+msgid "CPU {0} · RAM {1} · WHEA {2}"
+msgstr "CPU {0} · メモリ {1} · WHEA {2}"
+
+#: MainForm.RamSummaryLine
+msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
+msgstr "メモリテスト: {0} (搭載量の {1} %)   ·   完了パス {2}   ·   書き込み・検証済み {3}   ·   エラー {4}"
+
+#: MainForm.OnUiTick
+msgid "Memory modules: "
+msgstr "メモリモジュール: "
+
+#: MainForm.CheckPower
+msgid "⚠  The computer switched to battery{0}. On battery the processor does not run at full power and the test drains it quickly – plug in the charger."
+msgstr "⚠  コンピューターがバッテリー駆動に切り替わりました{0}。バッテリー駆動では CPU が最大性能で動作せず、テストによってバッテリーが急速に消耗します。AC アダプターを接続してください。"
+
+#: MainForm.CheckPower
+msgid "The charger is connected again."
+msgstr "AC アダプターが再び接続されました。"
+
+#: MainForm.TrackFrequency
+msgid "▼  The processor frequency fell to {0}, that is to {1} % of the highest value in this test ({2}). The processor reduces its power according to temperature and power supply; this is common on laptops. It is not an error, the load is just lighter."
+msgstr "▼  CPU の周波数が {0} に低下しました。このテストの最高値 ({2}) の {1} % です。CPU は温度や電源の状況に応じて性能を下げます。ノート PC ではよくあることです。エラーではありませんが、負荷は軽くなります。"
+
+#: MainForm.TrackFrequency
+msgid "Further drops are no longer logged."
+msgstr "以降の低下はログに記録されません。"
+
+#: MainForm.TrackFrequency
+msgid "▲  The processor frequency is back at {0}."
+msgstr "▲  CPU の周波数が {0} に戻りました。"
+
+#: MainForm.TrackLimit
+msgid "▼  The processor performance is limited to {0} % of nominal (the Windows “% Performance Limit” figure). It is limited by the computer's firmware because of temperature or power supply, or by the Windows power plan. It is not an error, the load is just lighter."
+msgstr "▼  CPU の性能が定格の {0} % に制限されています (Windows の「% Performance Limit」の値)。温度や電源の状況によりコンピューターのファームウェアが制限しているか、Windows の電源プランが制限しています。エラーではありませんが、負荷は軽くなります。"
+
+#: MainForm.TrackLimit
+msgid "Further performance limits are no longer logged."
+msgstr "以降の性能制限はログに記録されません。"
+
+#: MainForm.TrackLimit
+msgid "▲  The limit on processor performance has ended."
+msgstr "▲  CPU の性能制限が解除されました。"
+
+#: MainForm.OnSample
+msgid "[made-up record]"
+msgstr "[人為的に作成した記録]"
+
+#: MainForm.OnSample
+msgid "▲  The computer's thermal zone reports {0} °C. The computer is very hot – check the cooling. The program itself does not stop the test because of temperature."
+msgstr "▲  コンピューターのサーマルゾーンが {0} °C を報告しています。コンピューターが非常に高温になっています。冷却を確認してください。プログラム自体は、温度を理由にテストを停止することはありません。"
+
+#: MainForm.ShowSample
+msgid "CPU load: {0} %"
+msgstr "CPU 使用率: {0} %"
+
+#: MainForm.ShowSample
+msgid "frequency {0}"
+msgstr "周波数 {0}"
+
+#: MainForm.ShowSample
+msgid "(nominal {0})"
+msgstr "(定格 {0})"
+
+#: MainForm.ShowSample
+msgid "{0} % of the highest in this test"
+msgstr "このテストの最高値の {0} %"
+
+#: MainForm.ShowSample
+msgid "{0} % of peak"
+msgstr "最高値の {0} %"
+
+#: MainForm.ShowSample
+msgid "performance limit {0} %"
+msgstr "性能制限 {0} %"
+
+#: MainForm.ShowSample
+msgid "RAM: in use {0} % ({1} of {2})"
+msgstr "メモリ: 使用中 {0} % ({1} / {2})"
+
+#: MainForm.ShowSample
+msgid "of which the test holds {0}"
+msgstr "うちテスト使用分 {0}"
+
+#: MainForm.ShowSample
+msgid "testing {0}"
+msgstr "テスト中 {0}"
+
+#: MainForm.ShowSample
+msgid "free {0} of {1}"
+msgstr "空き {0} / {1}"
+
+#: MainForm.StartTest
+msgid "There is not enough free memory for the memory test. Close other programs and try again."
+msgstr "メモリテストに必要な空きメモリが足りません。ほかのプログラムを閉じて、もう一度試してください。"
+
+#: MainForm.StartTest
+msgid " – test log"
+msgstr " – テストログ"
+
+#: MainForm.StartTest
+msgid "Test started: "
+msgstr "テスト開始: "
+
+#: MainForm.StartTest
+msgid "duration {0}"
+msgstr "実行時間 {0}"
+
+#: MainForm.StartTest
+msgid "Caution: the log could not be created on disk ({0}). If the computer freezes during the test, the program will not be able to tell next time."
+msgstr "注意: ログをディスクに作成できませんでした ({0})。テスト中にコンピューターがフリーズしても、次回の起動時にプログラムはそれを検出できません。"
+
+#: MainForm.StartTest
+msgid "The “Stop at the first error” option is on: the test ends right after the first CPU or RAM error."
+msgstr "「最初のエラーで停止」オプションが有効です。CPU またはメモリの最初のエラーの直後にテストを終了します。"
+
+#: MainForm.StartTest
+msgid "⚠  Windows lets this program run on only {0} of {1} processor threads (restricted process affinity). The test loads only those; the others stay untested."
+msgstr "⚠  Windows の設定により、このプログラムは CPU の {1} スレッドのうち {0} スレッドでしか実行できません (プロセスのアフィニティが制限されています)。テストはそれらのスレッドにのみ負荷をかけ、残りはテストされません。"
+
+#: MainForm.StartTest
+msgid "Power: "
+msgstr "電源: "
+
+#: MainForm.StartTest
+msgid "on battery the processor does not run at full power, the test is lighter"
+msgstr "バッテリー駆動では CPU が最大性能で動作せず、テストの負荷は軽くなります"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simbattery: the program behaves as if the computer ran on battery."
+msgstr "開発用スイッチ --simbattery: プログラムは、コンピューターがバッテリーで動作しているかのように振る舞います。"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simthrottle: after {0} s the measured processor frequency and performance limit are artificially lowered to 60 %, the temperature is set above 90 °C and one firmware-limit record is made up."
+msgstr "開発用スイッチ --simthrottle: {0} s 後に、測定された CPU の周波数と性能制限を人為的に 60 % に下げ、温度を 90 °C 超に設定し、ファームウェアによる制限の記録を 1 件人為的に作成します。"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --inject: after {0} s one calculation result and one bit in memory will be changed artificially to show that the test detects them."
+msgstr "開発用スイッチ --inject: {0} s 後に、計算結果 1 件とメモリ内の 1 ビットを人為的に書き換え、テストがそれらを検出することを確認します。"
+
+#: MainForm.StartTest
+msgid "CPU test: "
+msgstr "CPU テスト: "
+
+#: MainForm.StartTest
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#: MainForm.StartTest
+msgid "without AVX ({0})"
+msgstr "AVX なし ({0})"
+
+#: MainForm.StartTest
+msgid "with AVX instructions"
+msgstr "AVX 命令あり"
+
+#: MainForm.StartTest
+msgid "large data {0} per thread"
+msgstr "スレッドあたりの大きなデータ {0}"
+
+#: MainForm.StartTest
+msgid "RAM test: "
+msgstr "メモリテスト: "
+
+#: MainForm.StartTest
+msgid "{0} = {1} % of installed memory, {2}; free memory was {3}, reserve {4}"
+msgstr "{0} = 搭載メモリの {1} %、{2}、テスト前の空きメモリ {3}、予備 {4}"
+
+#: MainForm.StartTest
+msgid "The program runs as 32-bit: its address space ({0}) has room for at most {1} of tested memory."
+msgstr "プログラムは 32 ビットで動作しています。そのアドレス空間 ({0}) に収まるテスト対象メモリは最大 {1} です。"
+
+#: MainForm.StartWheaWatch
+msgid "Watching for Windows hardware errors (WHEA) could not be started: "
+msgstr "Windows のハードウェアエラー (WHEA) の監視を開始できませんでした: "
+
+#: MainForm.CheckSleep
+msgid "⚠  The computer was asleep during the test: {0}. That time is not counted in the test time; the test continues."
+msgstr "⚠  テスト中にコンピューターがスリープしていました: {0}。この時間はテスト時間に含まれません。テストを続行します。"
+
+#: MainForm.CpuErrorText
+msgid "[artificially injected error]"
+msgstr "[人為的に注入したエラー]"
+
+#: MainForm.CpuErrorText
+msgid "✖  ERROR IN LARGE DATA – thread on {0}: mismatches in the block: {1}, the first at position {2}: expected {3}, read {4}. The cause may be the processor core, the memory controller or the RAM itself."
+msgstr "✖  大きなデータのエラー – {0} のスレッド: ブロック内の不一致: {1}、最初の不一致は位置 {2}: 期待値 {3}、読み取り値 {4}。原因は CPU コア、メモリコントローラー、またはメモリ自体の可能性があります。"
+
+#: MainForm.CpuErrorText
+msgid "✖  CPU ERROR – {0}: the “{1}” calculation gave a wrong result – expected {2}, got {3}"
+msgstr "✖  CPU エラー – {0}: 「{1}」の計算で誤った結果が出ました – 期待値 {2}、計算結果 {3}"
+
+#: MainForm.RamErrorText
+msgid "a different value {0}"
+msgstr "別の値 {0}"
+
+#: MainForm.RamErrorText
+msgid "the same error again"
+msgstr "再び同じエラー"
+
+#: MainForm.RamErrorText
+msgid "the correct value now"
+msgstr "今度は正しい値"
+
+#: MainForm.RamErrorText
+msgid "✖  RAM ERROR – address {0}: written {1}, read {2}, differing bits: {3}; pattern “{4}”, pass {5}, thread {6}; on the second read {7}"
+msgstr "✖  メモリエラー – アドレス {0}: 書き込み値 {1}、読み取り値 {2}、相違ビット: {3}、パターン「{4}」、パス {5}、スレッド {6}、2 回目の読み取り: {7}"
+
+#: MainForm.BeginStop
+msgid "Stopping the test and releasing memory…"
+msgstr "テストを停止してメモリを解放しています…"
+
+#: MainForm.CoreName
+msgid "{0} (core {1})"
+msgstr "{0} (コア {1})"
+
+#: MainForm.DrainErrors
+msgid "Further errors of the same processor thread are no longer listed, only counted."
+msgstr "同じ CPU スレッドの以降のエラーは表示されず、件数のみ集計されます。"
+
+#: MainForm.DrainErrors
+msgid "Further memory errors are no longer listed, only counted."
+msgstr "以降のメモリエラーは表示されず、件数のみ集計されます。"
+
+#: MainForm.DrainErrors
+msgid "⚠  WINDOWS LOGGED A HARDWARE ERROR – "
+msgstr "⚠  Windows がハードウェアエラーを記録しました – "
+
+#: MainForm.DrainErrors
+msgid "▼  WINDOWS LOGGED A PROCESSOR LIMIT – "
+msgstr "▼  Windows が CPU の制限を記録しました – "
+
+#: MainForm.DrainErrors
+msgid "Further such records are no longer listed, only counted."
+msgstr "以降の同様の記録は表示されず、件数のみ集計されます。"
+
+#: MainForm.LogRunNotes
+msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
+msgstr "割り当て済みメモリ: {0}、うち物理メモリにロック {1} (所要時間 {2} s)"
+
+#: MainForm.LogRunNotes
+msgid "Windows provided less memory than requested"
+msgstr "Windows から割り当てられたメモリが要求より少なくなりました"
+
+#: MainForm.LogRunNotes
+msgid "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested."
+msgstr "プログラムは 32 ビットで動作しており、アドレス空間にこれ以上収まりませんでした。割り当てられた分をテストしています。"
+
+#: MainForm.LogRunNotes
+msgid "Part of the memory could not be locked"
+msgstr "メモリの一部をロックできませんでした"
+
+#: MainForm.LogRunNotes
+msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
+msgstr "テスト中に Windows がその部分をディスクにページアウトすることがあります。その場合、テストは遅くなり、ディスクにも負荷がかかります。"
+
+#: MainForm.LogRunNotes
+msgid "A test thread could not be pinned to its processor; an error then cannot be reliably attributed to a specific core."
+msgstr "一部のテストスレッドを担当の論理プロセッサに固定できませんでした。そのため、エラーがどのコアによるものかを確実には特定できません。"
+
+#: MainForm.LogRunNotes
+msgid "Memory for the large data could not be obtained; the thread computes only the small-data tasks."
+msgstr "大きなデータ用のメモリを確保できませんでした。このスレッドは小さなデータの計算のみを実行します。"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1}, until stopped"
+msgstr "テスト実行中 ({0}):  {1}、停止するまで"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1} of {2}"
+msgstr "テスト実行中 ({0}):  {1} / {2}"
+
+#: MainForm.UpdateRunDisplay
+msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
+msgstr "✖ エラー検出 – CPU: {0}、メモリ: {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "⚠ Windows logged hardware errors (WHEA): {0}"
+msgstr "⚠ Windows がハードウェアエラー (WHEA) を記録: {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, pause"
+msgstr "軽負荷、休止中"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, {0} is computing"
+msgstr "軽負荷、{0} が計算中"
+
+#: MainForm.UpdateRunDisplay
+msgid "maximum heat"
+msgstr "最大発熱"
+
+#: MainForm.UpdateRunDisplay
+msgid "large data"
+msgstr "大きなデータ"
+
+#: MainForm.UpdateRunDisplay
+msgid "CPU test: {0}, now {1}   ·   verified calculations {2}   ·   errors {3}"
+msgstr "CPU テスト: {0}、現在 {1}   ·   検証済みの計算 {2}   ·   エラー {3}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: taking memory… {0} of {1}"
+msgstr "メモリテスト: メモリを確保中… {0} / {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: {0} ({1} % of installed)   ·   pass {2}, step {3}: {4}   ·   written and verified {5}   ·   {6} GB/s   ·   errors {7}"
+msgstr "メモリテスト: {0} (搭載量の {1} %)   ·   パス {2}、ステップ {3}: {4}   ·   書き込み・検証済み {5}   ·   {6} GB/s   ·   エラー {7}"
+
+#: MainForm.LogStatus
+msgid "Status after {0}:"
+msgstr "{0} 経過時点の状態:"
+
+#: MainForm.LogStatus
+msgid "CPU load {0} %"
+msgstr "CPU 使用率 {0} %"
+
+#: MainForm.LogStatus
+msgid "memory in use {0} %"
+msgstr "メモリ使用率 {0} %"
+
+#: MainForm.LogStatus
+msgid "temperature {0} °C"
+msgstr "温度 {0} °C"
+
+#: MainForm.LogStatus
+msgid "temperature not available"
+msgstr "温度は取得できません"
+
+#: MainForm.LogStatus
+msgid "CPU: verified {0} calculations, errors {1}"
+msgstr "CPU: 検証済みの計算 {0}、エラー {1}"
+
+#: MainForm.LogStatus
+msgid "RAM: pass {0}, step {1}, verified {2}, errors {3}"
+msgstr "メモリ: パス {0}、ステップ {1}、検証済み {2}、エラー {3}"
+
+#: MainForm.LogStatus
+msgid "RAM: being allocated, errors {0}"
+msgstr "メモリ: 割り当て中、エラー {0}"
+
+#: MainForm.TickRun
+msgid "The test found an error and is stopping, because the “Stop at the first error” option is on."
+msgstr "テストでエラーが見つかりました。「最初のエラーで停止」オプションが有効なため、テストを停止します。"
+
+#: MainForm.Finish
+msgid "The test has ended."
+msgstr "テストが終了しました。"
+
+#: MainForm.Finish
+msgid "CPU: calculations verified {0}, errors {1}"
+msgstr "CPU: 検証済みの計算 {0}、エラー {1}"
+
+#: MainForm.Finish
+msgid "failing threads: {0}"
+msgstr "エラーのあるスレッド: {0}"
+
+#: MainForm.Finish
+msgid "RAM: tested {0}, complete passes {1}, written and verified {2}, errors {3}"
+msgstr "メモリ: テスト済み {0}、完了パス {1}、書き込み・検証済み {2}、エラー {3}"
+
+#: MainForm.Finish
+msgid "differing bits: {0}"
+msgstr "相違ビット: {0}"
+
+#: MainForm.Finish
+msgid "Average CPU load {0} %"
+msgstr "平均 CPU 使用率 {0} %"
+
+#: MainForm.Finish
+msgid "temperature at most {0} °C"
+msgstr "最高温度 {0} °C"
+
+#: MainForm.Finish
+msgid "temperature not provided by Windows"
+msgstr "温度は Windows から取得できません"
+
+#: MainForm.Finish
+msgid "WHEA events: {0}"
+msgstr "WHEA イベント: {0}"
+
+#: MainForm.Finish
+msgid "DEVELOPMENT SWITCH --stopafter: from the Stop command to the end of the test and release of memory it took {0} ms"
+msgstr "開発用スイッチ --stopafter: 停止の指示からテストの終了およびメモリの解放までに {0} ms かかりました"
+
+#: MainForm.OpenLogFolder
+msgid "The folder could not be opened: "
+msgstr "フォルダーを開けませんでした: "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "テキスト ファイル (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "レポートを保存できませんでした: "
+
+#: MainForm.OnClosing
+msgid "A test is running. Do you really want to stop it and close the program?"
+msgstr "テストを実行中です。本当にテストを停止してプログラムを閉じますか?"
+
+#: MainForm.OnClosing
+msgid "The program was closed during the test."
+msgstr "テスト中にプログラムが閉じられました。"
+
+#: MainForm.OnClosing
+msgid "Windows is shutting down or signing the user out – the test was ended."
+msgstr "Windows がシャットダウンまたはユーザーのサインアウトを行っているため、テストを終了しました。"
+
+#: MainForm.LogStartup
+msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
+msgstr "Windows のイベントログを読み取れなかったため、ハードウェアエラー (WHEA) を監視できません。"
+
+#: MainForm.LogStartup
+msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
+msgstr "過去 30 日間、Windows はハードウェアエラー (WHEA) を記録していません。"
+
+#: MainForm.LogStartup
+msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
+msgstr "注意: 過去 30 日間に Windows がハードウェアエラー (WHEA) を記録しています: {0}、最後の記録は {1}。"
+
+#: Power.Describe
+msgid "the computer runs on battery"
+msgstr "コンピューターはバッテリー駆動中"
+
+#: Power.Describe
+msgid "charger connected"
+msgstr "AC アダプター接続中"
+
+#: Power.Describe
+msgid "(battery {0} %)"
+msgstr "(バッテリー {0} %)"
+
+#: EventNote.get_WheaSource
+msgid "reported by the processor (machine check)"
+msgstr "CPU が報告 (マシンチェック)"
+
+#: EventNote.get_WheaSource
+msgid "memory"
+msgstr "メモリ"
+
+#: EventNote.get_WheaSource
+msgid "usually the PCI Express bus or a device on it, not the processor or the memory"
+msgstr "通常は CPU やメモリではなく、PCI Express バスまたはそこに接続されたデバイス"
+
+#: EventNote.Describe
+msgid "hardware error (WHEA-Logger, event {0})"
+msgstr "ハードウェアエラー (WHEA-Logger、イベント {0})"
+
+#: EventNote.Describe
+msgid "the computer's firmware is limiting the processor speed (Kernel-Processor-Power 37)"
+msgstr "コンピューターのファームウェアが CPU の速度を制限しています (Kernel-Processor-Power 37)"
+
+#: EventNote.Describe
+msgid "the computer restarted without a clean shutdown (Kernel-Power 41)"
+msgstr "コンピューターが正常にシャットダウンされずに再起動しました (Kernel-Power 41)"
+
+#: EventNote.Describe
+msgid "system crash – blue screen (BugCheck 1001)"
+msgstr "システムクラッシュ – ブルースクリーン (BugCheck 1001)"
+
+#: EventNote.Describe
+msgid "the previous system shutdown was unexpected (EventLog 6008)"
+msgstr "前回のシステムのシャットダウンは予期されていませんでした (EventLog 6008)"
+
+#: Native.ErrorText
+msgid "(code {0})"
+msgstr "(コード {0})"
+
+#: Fmt.Threads
+msgid "thread"
+msgstr "スレッド"
+
+#: Fmt.Threads
+msgid "threads"
+msgstr "スレッド"
+
+#: Fmt.Threads
+msgid "threads (form for 2 to 4, if the language has one)"
+msgstr "スレッド"
+
+#: Fmt.Cores
+msgid "core"
+msgstr "コア"
+
+#: Fmt.Cores
+msgid "cores"
+msgstr "コア"
+
+#: Fmt.Cores
+msgid "cores (form for 2 to 4, if the language has one)"
+msgstr "コア"
+
+#: Program.Crash
+msgid "✖  PROGRAM ERROR – the program is closing: "
+msgstr "✖  プログラムエラー – プログラムを終了します: "
+
+#: Program.Crash
+msgid "An unexpected error occurred in the program and it will close."
+msgstr "プログラムで予期しないエラーが発生したため、プログラムを終了します。"
+
+#: Program.Crash
+msgid "This is most likely a fault of the program, but an unstable computer can cause it too. If a test was running, its log stays on disk and the program will report at its next start that the test did not finish."
+msgstr "プログラムの不具合である可能性が高いですが、不安定なコンピューターが原因で起こることもあります。テストの実行中だった場合、そのログはディスクに残っており、テストが終了しなかったことを、次回の起動時にプログラムが報告します。"
+
+#: RunSummary.get_HeatNotes
+msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
+msgstr "テスト中、CPU の性能が最低で定格の {0} % まで制限されました (約 {1} s)。温度や電源の状況によりコンピューターのファームウェアが制限したか、Windows の電源プランが制限したもので、その分負荷は軽くなりました。"
+
+#: RunSummary.get_HeatNotes
+msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
+msgstr "テスト中、コンピューターのファームウェアが CPU の速度を制限していることを Windows が記録しました (記録数: {0})。典型的な原因は、過熱または電源供給の不足です。"
+
+#: RunSummary.get_HeatNotes
+msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
+msgstr "コンピューターのサーマルゾーンが最高 {0} °C を報告しました。テスト中にコンピューターが非常に高温になりました。冷却を確認してください。"
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
+msgstr "Windows が報告した CPU の性能制限は、最低で定格の {0} % でした。100 % を下回っていた時間は約 {1} s です。"
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit of 100 % for the whole test."
+msgstr "Windows が報告した CPU の性能制限は、テスト全体を通じて 100 % でした。"
+
+#: RunSummary.get_LimitText
+msgid "Windows records of the firmware limiting the processor speed (event 37): {0}."
+msgstr "ファームウェアによる CPU 速度制限についての Windows の記録 (イベント 37): {0}。"
+
+#: RunSummary.get_Conditions
+msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
+msgstr "テスト中にコンピューターがスリープしていました ({0})。この時間はテスト時間に含まれません。"
+
+#: RunSummary.get_Conditions
+msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
+msgstr "テスト対象メモリの一部 ({0}) を物理メモリにロックできなかったため、テスト中に Windows がディスクにページアウトした可能性があります。メモリテストは本来より弱いものになりました。"
+
+#: RunSummary.get_Conditions
+msgid "The test ran on battery, when the processor does not run at full power – repeat it with the charger plugged in."
+msgstr "テストはバッテリー駆動で実行されました。バッテリー駆動では CPU が最大性能で動作しません。AC アダプターを接続して、もう一度テストしてください。"
+
+#: RunSummary.get_Conditions
+msgid "During the test the processor frequency fell to {0} % of its highest value: the processor reduced its power according to temperature and power supply, so the load was lighter. This is common on laptops."
+msgstr "テスト中、CPU の周波数が最高値の {0} % まで低下しました。CPU が温度や電源の状況に応じて性能を下げたため、その分負荷は軽くなりました。ノート PC ではよくあることです。"
+
+#: RunSummary.BigErrorsNote
+msgid "of these in the large data {0} (the cause may also be the RAM or the memory controller)"
+msgstr "うち大きなデータでのエラー {0} (メモリまたはメモリコントローラーが原因の可能性もあります)"
+
+#: RunSummary.get_FrequencyNote
+msgid "frequency {0} – {1}"
+msgstr "周波数 {0} – {1}"
+
+#: RunSummary.get_FrequencyNote
+msgid "(fell to {0} % of the highest value)"
+msgstr "(最高値の {0} % まで低下)"
+
+#: RunSummary.get_FrozenNote
+msgid "the value did not change during the whole test, so it is probably not a real sensor"
+msgstr "テスト中に値が一度も変化しなかったため、おそらく実際のセンサーではありません"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} (no time limit)."
+msgstr "テストは {0} 実行されました (時間制限なし)。"
+
+#: RunSummary.get_Scope
+msgid "The test ran for the whole set time of {0}."
+msgstr "テストは設定時間 {0} の最後まで実行されました。"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} of the {1} set."
+msgstr "テストは設定時間 {1} のうち {0} 実行されました。"
+
+#: RunSummary.get_Scope
+msgid "It stopped by itself right after the first error, because the “Stop at the first error” option was on."
+msgstr "「最初のエラーで停止」オプションが有効だったため、最初のエラーの直後に自動的に停止しました。"
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, without AVX instructions."
+msgstr "CPU: {1} スレッド中 {0} スレッドに負荷、負荷の種類: {2}、AVX 命令なし。"
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, with AVX instructions."
+msgstr "CPU: {1} スレッド中 {0} スレッドに負荷、負荷の種類: {2}、AVX 命令あり。"
+
+#: RunSummary.get_Scope
+msgid "Memory: {0} tested, that is {1} % of the installed memory; complete passes: {2}."
+msgstr "メモリ: {0} をテスト (搭載メモリの {1} %)、完了パス: {2}。"
+
+#: RunSummary.get_NotCovered
+msgid "The RAM was not tested."
+msgstr "メモリはテストされていません。"
+
+#: RunSummary.get_NotCovered
+msgid "The processor was not tested under load."
+msgstr "CPU は負荷をかけたテストが行われていません。"
+
+#: RunSummary.get_NotCovered
+msgid "Processor threads the test did not load: {0}."
+msgstr "テストで負荷をかけなかった CPU スレッド: {0}。"
+
+#: RunSummary.get_NotCovered
+msgid "The light load does not heat the processor or load all cores at once; test the full load separately."
+msgstr "軽負荷では CPU は発熱せず、全コアに同時に負荷がかかることもありません。フル負荷は別途テストしてください。"
+
+#: RunSummary.get_NotCovered
+msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
+msgstr "軽く変動する負荷でのみ現れる不安定さ (典型的には CPU の電圧を下げた後) は、フル負荷では見つかりません。その検出には「軽負荷」の設定を使用してください。"
+
+#: RunSummary.get_NotCovered
+msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
+msgstr "搭載メモリの残り {0} % は検査されていません。Windows やほかのプログラムが使用しているか、予備として空けてあった部分です。"
+
+#: RunSummary.get_NotCovered
+msgid "No memory pass was completed, so not all patterns were applied to the tested memory."
+msgstr "メモリのパスが 1 回も完了しなかったため、テスト対象メモリにすべてのパターンが適用されたわけではありません。"
+
+#: RunSummary.LoadName
+msgid "maximum heat – small data in the CPU cache"
+msgstr "最大発熱 – CPU キャッシュ内の小さなデータ"
+
+#: RunSummary.LoadName
+msgid "large data – CPU, memory controller and RAM"
+msgstr "大きなデータ – CPU、メモリコントローラー、メモリ"
+
+#: RunSummary.LoadName
+msgid "light – one thread at a time with pauses"
+msgstr "軽負荷 – 1 スレッドずつ、休止あり"
+
+#: RunSummary.LoadName
+msgid "alternating maximum heat and large data"
+msgstr "最大発熱と大きなデータを交互に"
+
+#: RunSummary.get_Headline
+msgid "✖  The test ended with a program error: "
+msgstr "✖  テストはプログラムエラーで終了しました: "
+
+#: RunSummary.get_Headline
+msgid "✖  The memory test could not start: Windows did not provide any memory"
+msgstr "✖  メモリテストを開始できませんでした: Windows がメモリを一切割り当てませんでした"
+
+#: RunSummary.get_Headline
+msgid "RAM: {0}"
+msgstr "メモリ: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}, RAM: {1}"
+msgstr "CPU: {0}、メモリ: {1}"
+
+#: RunSummary.get_Headline
+msgid "✖  The test found errors – {0}. The computer is not stable."
+msgstr "✖  テストでエラーが見つかりました – {0}。コンピューターは安定していません。"
+
+#: RunSummary.get_Headline
+msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
+msgstr "⚠  計算結果は正しかったものの、テスト中に Windows がハードウェアエラー (WHEA) を記録しました: {0}。"
+
+#: RunSummary.get_Headline
+msgid "✔  No errors found in this test ({0}, {1})."
+msgstr "✔  このテストではエラーは見つかりませんでした ({0}、{1})。"
+
+#: RunSummary.get_Headline
+msgid "■  Test stopped after {0}; no errors until then."
+msgstr "■  テストは {0} 経過後に停止されました。それまでにエラーは見つかっていません。"
+
+#: RunSummary.get_Headline
+msgid "The errors were injected artificially with the --inject switch."
+msgstr "これらのエラーは --inject スイッチで人為的に注入されたものです。"
+
+#: RunSummary.get_Advice
+msgid "This is most likely a fault of the program, not of the computer – but an unstable computer can also make a program fail. Details are in the log."
+msgstr "コンピューターではなくプログラムの不具合である可能性が高いですが、不安定なコンピューターが原因でプログラムが異常終了することもあります。詳細はログに記載されています。"
+
+#: RunSummary.get_Advice
+msgid "Close other programs or enter a smaller amount of memory and start the test again."
+msgstr "ほかのプログラムを閉じるか、メモリ量を小さく指定して、もう一度テストを開始してください。"
+
+#: RunSummary.get_Advice
+msgid "An error found is a reliable finding – a sound computer always gets these calculations and writes right. Try turning off XMP/EXPO and overclocking in the BIOS, check the cooling and the seating of the modules, and test the memory modules one at a time. Details are in the log."
+msgstr "見つかったエラーは信頼できる検出結果です。正常なコンピューターは、これらの計算と書き込みを必ず正しく処理します。BIOS で XMP/EXPO とオーバークロックを無効にしてみてください。また、冷却とモジュールの装着状態を確認し、メモリモジュールを 1 枚ずつテストしてください。詳細はログに記載されています。"
+
+#: RunSummary.get_Advice
+msgid "Errors in the large data ({0}) may come from the processor core, the memory controller or the RAM itself."
+msgstr "大きなデータでのエラー ({0}) は、CPU コア、メモリコントローラー、またはメモリ自体が原因の可能性があります。"
+
+#: RunSummary.get_Advice
+msgid "The hardware caught the error by itself and as a rule corrected it, so it did not show in the test results. It may be reported by the processor or the memory, but also by the PCI Express bus or a device on it – each record in the log and in the Windows Event Viewer says which. Errors of the processor or the memory are a sign that the computer runs on the edge, typically with overclocking or too low a voltage."
+msgstr "ハードウェアが自らエラーを検出し、通常は訂正もしているため、テスト結果には現れませんでした。報告元は CPU やメモリの場合もあれば、PCI Express バスやそこに接続されたデバイスの場合もあります。どれが報告したかは、ログおよび Windows のイベント ビューアーの各記録に示されています。CPU またはメモリのエラーは、コンピューターが限界ぎりぎりで動作している兆候です。典型的な原因は、オーバークロックまたは低すぎる電圧です。"
+
+#: RunSummary.get_Advice
+msgid "The test was stopped before it finished, so it tells less. For a more reliable result let it run to the end – at least an hour, and preferably several hours for new modules or after enabling XMP/EXPO."
+msgstr "テストは完了前に停止されたため、結果からわかることは少なくなります。より信頼できる結果を得るには、最後まで実行してください。少なくとも 1 時間、新しいモジュールの場合や XMP/EXPO の有効化後はできれば数時間実行してください。"
+
+#: RunSummary.get_Advice
+msgid "The computer worked correctly in this test."
+msgstr "このテストでは、コンピューターは正しく動作しました。"
+
+#: RunSummary.get_Advice
+msgid "But the test took only {0}: a test this short reveals only gross faults and does not prove stability. Let it run for at least an hour."
+msgstr "ただし、テスト時間は {0} だけでした。これほど短いテストでは重大な不具合しか見つからず、安定性の証明にはなりません。少なくとも 1 時間実行してください。"
+
+#: RunSummary.get_Advice
+msgid "But it is too short to prove stability: some faults show only after hours. Let it run for at least an hour, and for several hours with new modules or after enabling XMP/EXPO."
+msgstr "ただし、安定性を証明するには短すぎます。不具合の中には、数時間たって初めて現れるものもあります。少なくとも 1 時間、新しいモジュールの場合や XMP/EXPO の有効化後は数時間実行してください。"
+
+#: RunSummary.get_Advice
+msgid "That raises confidence but does not prove stability: some faults show only after many hours or only in situations this test does not create."
+msgstr "これは信頼度を高めますが、安定性を証明するものではありません。不具合の中には、何時間もたって初めて現れるものや、このテストでは生じない状況でのみ現れるものもあります。"
+
+#: RunSummary.get_Advice
+msgid "For a definite verdict on the memory, also use a tester that boots from USB outside Windows."
+msgstr "メモリを確実に判定するには、Windows の外で USB から起動するテスターも使用してください。"
+
+#: Report.AppendSystem
+msgid "Processor"
+msgstr "CPU"
+
+#: Report.AppendSystem
+msgid "Cores and threads"
+msgstr "コアとスレッド"
+
+#: Report.AppendSystem
+msgid "AVX load"
+msgstr "AVX 負荷"
+
+#: Report.AppendSystem
+msgid "no – {0}"
+msgstr "いいえ – {0}"
+
+#: Report.AppendSystem
+msgid "yes"
+msgstr "はい"
+
+#: Report.AppendSystem
+msgid "Memory modules"
+msgstr "メモリモジュール"
+
+#: Report.AppendSystem
+msgid "System"
+msgstr "システム"
+
+#: Report.AppendSystem
+msgid "Program"
+msgstr "プログラム"
+
+#: Report.Build
+msgid " – report"
+msgstr " – レポート"
+
+#: Report.Build
+msgid "Created: "
+msgstr "作成日時: "
+
+#: Report.Build
+msgid "Computer"
+msgstr "コンピューター"
+
+#: Report.Build
+msgid "Last test"
+msgstr "直近のテスト"
+
+#: Report.Build
+msgid "Scope of the test"
+msgstr "テストの範囲"
+
+#: Report.Build
+msgid "What it means"
+msgstr "結果の意味"
+
+#: Report.Build
+msgid "Tested"
+msgstr "テスト対象"
+
+#: Report.Build
+msgid "Started"
+msgstr "開始日時"
+
+#: Report.Build
+msgid "Duration"
+msgstr "所要時間"
+
+#: Report.Build
+msgid "{0} (no time limit)"
+msgstr "{0} (時間制限なし)"
+
+#: Report.Build
+msgid "{0} of the {1} set"
+msgstr "設定時間 {1} のうち {0}"
+
+#: Report.Build
+msgid "CPU test"
+msgstr "CPU テスト"
+
+#: Report.Build
+msgid "without AVX"
+msgstr "AVX なし"
+
+#: Report.Build
+msgid "with AVX"
+msgstr "AVX あり"
+
+#: Report.Build
+msgid "Verified calculations"
+msgstr "検証済みの計算"
+
+#: Report.Build
+msgid "CPU errors"
+msgstr "CPU エラー"
+
+#: Report.Build
+msgid "RAM test"
+msgstr "メモリテスト"
+
+#: Report.Build
+msgid "{0} = {1} % of installed memory, {2}, locked in RAM: {3}"
+msgstr "{0} = 搭載メモリの {1} %、{2}、物理メモリにロック: {3}"
+
+#: Report.Build
+msgid "Passes"
+msgstr "パス数"
+
+#: Report.Build
+msgid "{0} complete; written and verified in total {1}"
+msgstr "完了 {0}、書き込み・検証済みの合計 {1}"
+
+#: Report.Build
+msgid "RAM errors"
+msgstr "メモリエラー"
+
+#: Report.Build
+msgid "WHEA events"
+msgstr "WHEA イベント"
+
+#: Report.Build
+msgid "Computer sleep"
+msgstr "スリープ"
+
+#: Report.Build
+msgid "{0} during the test; not counted in the test time"
+msgstr "テスト中に {0} (テスト時間には含まれません)"
+
+#: Report.Build
+msgid "average {0} %"
+msgstr "平均 {0} %"
+
+#: Report.Build
+msgid "Performance limit"
+msgstr "性能制限"
+
+#: Report.Build
+msgid "Power"
+msgstr "電源"
+
+#: Report.Build
+msgid "charger connected for the whole test"
+msgstr "テスト中は常に AC アダプター接続"
+
+#: Report.Build
+msgid "at least part of the test ran on battery"
+msgstr "テストの少なくとも一部はバッテリー駆動"
+
+#: Report.Build
+msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
+msgstr "最高 {0} °C (ACPI サーマルゾーン – コア温度とは限りません)"
+
+#: Report.Build
+msgid "Windows does not provide it without a driver"
+msgstr "ドライバーなしでは Windows から取得できません"
+
+#: Report.Build
+msgid "Log on disk"
+msgstr "ディスク上のログ"
+
+#: RamTest.Pass
+msgid "random data"
+msgstr "ランダムデータ"
+
+#: RamTest.Pass
+msgid "alternating bits 01 and 10"
+msgstr "交互ビット 01 と 10"
+
+#: RamTest.Pass
+msgid "all zeros and all ones"
+msgstr "全ビット 0 と全ビット 1"
+
+#: RamTest.Pass
+msgid "checkerboard"
+msgstr "チェッカーボード"
+
+#: RamTest.Pass
+msgid "walking zero"
+msgstr "ウォーキング 0"
+
+#: RamTest.Pass
+msgid "walking one"
+msgstr "ウォーキング 1"
+
+#: RamTest.Pass
+msgid "address as data"
+msgstr "アドレスをデータに使用"
+
+#: RunLog.CheckUnfinished
+msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
+msgstr "次回のプログラム起動時に、このテストが正常に終了していなかったことが判明しました。最後の動作記録: {0}。"
+
+#: RunLog.CheckUnfinished
+msgid "Windows has not restarted since then."
+msgstr "それ以降 Windows は再起動していません。"
+
+#: RunLog.CheckUnfinished
+msgid "Windows has started again since then."
+msgstr "それ以降に Windows が再び起動しています。"
+
+#: SysInfo.get_Modules
+msgid ", set to {0} MHz"
+msgstr "、設定値 {0} MHz"
+
+#: SysInfo.get_Modules
+msgid " (module reports {0} MHz)"
+msgstr " (モジュールの報告値 {0} MHz)"
+
+#: SysInfo.Init
+msgid "unknown processor"
+msgstr "不明な CPU"
+
+#: SysInfo.get_Runtime
+msgid "32-bit process"
+msgstr "32 ビットプロセス"
+
+#: SysInfo.get_Runtime
+msgid "64-bit process"
+msgstr "64 ビットプロセス"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "システムに合わせる"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "ライト"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "ダーク"

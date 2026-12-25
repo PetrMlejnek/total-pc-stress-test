@@ -1,0 +1,1521 @@
+# Українська translation of Total PC Stress Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: uk\n"
+"X-Native-Name: Українська\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CoreGridControl.OnPaint
+msgid "errors: {0}"
+msgstr "помилок: {0}"
+
+#: StartConfirmDialog..ctor
+msgid "Before you start the test"
+msgstr "Перед початком тесту"
+
+#: StartConfirmDialog..ctor
+msgid "Save your work first"
+msgstr "Спочатку збережіть свою роботу"
+
+#: StartConfirmDialog..ctor
+msgid "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs."
+msgstr "Під час тесту нестабільний комп’ютер може зависнути або сам перезавантажитися. Незбережену роботу в інших програмах буде втрачено – збережіть її, а самі програми краще закрийте."
+
+#: StartConfirmDialog..ctor
+msgid "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."
+msgstr "⚠ Комп’ютер працює від акумулятора{0}. Під’єднайте зарядний пристрій: під час роботи від акумулятора процесор не працює на повну потужність, а тест швидко розряджає акумулятор."
+
+#: StartConfirmDialog..ctor
+msgid "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface."
+msgstr "Тест нагріває процесор до максимуму. Переконайтеся, що охолодження працює; ноутбук під’єднайте до зарядного пристрою й поставте на тверду поверхню."
+
+#: StartConfirmDialog..ctor
+msgid "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."
+msgstr "Тест займає майже всю вільну пам’ять ({0}). Під час тесту Windows та інші програми реагуватимуть повільніше."
+
+#: StartConfirmDialog..ctor
+msgid "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off."
+msgstr "Журнал зберігається на диск у процесі тесту. Якщо комп’ютер зависне або перезавантажиться, поки триває тест, під час наступного запуску програма повідомить, коли тест обірвався."
+
+#: StartConfirmDialog..ctor
+msgid "Start test"
+msgstr "Почати тест"
+
+#: StartConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: CpuTest.Worker
+msgid "large data in memory"
+msgstr "великі дані в пам’яті"
+
+#: CpuTest.Worker
+msgid "integer"
+msgstr "цілі числа"
+
+#: CpuTest.Worker
+msgid "floating point"
+msgstr "рухома кома"
+
+#: Kernels.get_AvxProblem
+msgid "turned off by the --noavx switch"
+msgstr "вимкнено ключем --noavx"
+
+#: Kernels.get_AvxProblem
+msgid "the processor or Windows does not support AVX instructions"
+msgstr "процесор або Windows не підтримує інструкцій AVX"
+
+#: Kernels.get_AvxProblem
+msgid "could not get memory for the code"
+msgstr "не вдалося отримати пам’ять для коду"
+
+#: Kernels.get_AvxProblem
+msgid "the system did not allow running custom machine code"
+msgstr "система не дозволила виконати власний машинний код"
+
+#: Kernels.get_AvxProblem
+msgid "the program is not running on an x86 or x64 processor"
+msgstr "програма працює не на процесорі x86 або x64"
+
+#: Kernels.get_SelfTestError
+msgid "The check calculation at program start gave a wrong result"
+msgstr "Контрольне обчислення під час запуску програми дало неправильний результат"
+
+#: App.get_Title
+msgid " – CPU & RAM stress test for desktops and laptops"
+msgstr " – стрес-тест процесора й пам’яті для настільних комп’ютерів і ноутбуків"
+
+#: MainForm.DurationName
+msgid "Until stopped"
+msgstr "До зупинки"
+
+#: MainForm.DurationName
+msgid "10 minutes"
+msgstr "10 хвилин"
+
+#: MainForm.DurationName
+msgid "30 minutes"
+msgstr "30 хвилин"
+
+#: MainForm.DurationName
+msgid "1 hour"
+msgstr "1 година"
+
+#: MainForm.DurationName
+msgid "3 hours"
+msgstr "3 години"
+
+#: MainForm.DurationName
+msgid "8 hours"
+msgstr "8 годин"
+
+#: MainForm.BuildUi
+msgid "CPU and RAM"
+msgstr "Процесор і пам’ять"
+
+#: MainForm.BuildUi
+msgid "CPU only"
+msgstr "Лише процесор"
+
+#: MainForm.BuildUi
+msgid "RAM only"
+msgstr "Лише пам’ять"
+
+#: MainForm.BuildUi
+msgid "►  Start test"
+msgstr "►  Почати тест"
+
+#: MainForm.BuildUi
+msgid "■  Stop"
+msgstr "■  Зупинити"
+
+#: MainForm.BuildUi
+msgid "What to test:"
+msgstr "Що тестувати:"
+
+#: MainForm.BuildUi
+msgid "Duration:"
+msgstr "Тривалість:"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Режим оформлення: світлий, темний або як у системі"
+
+#: MainForm.BuildUi
+msgid "Got it, hide"
+msgstr "Ясно, сховати"
+
+#: MainForm.BuildUi
+msgid "CPU load: measuring…"
+msgstr "Навантаження ЦП: вимірювання…"
+
+#: MainForm.BuildUi
+msgid "RAM: measuring…"
+msgstr "Пам’ять: вимірювання…"
+
+#: MainForm.BuildUi
+msgid "— frequency in % of peak"
+msgstr "— частота у % від максимуму"
+
+#: MainForm.BuildUi
+msgid "Test"
+msgstr "Тест"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Журнал"
+
+#: MainForm.BuildUi
+msgid "What the test can and cannot do"
+msgstr "Що тест уміє, а що ні"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "вільне програмне забезпечення (ліцензія MIT), без гарантії"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Завантажити оновлення"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Сторінка проєкту (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "Підтримати автора"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nАдресу скопійовано в буфер обміну."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "Не вдалося відкрити посилання:\n"
+
+#: MainForm.FitReport
+msgid "no test has run yet"
+msgstr "тест ще не запускався"
+
+#: MainForm.FitReport
+msgid "measuring…"
+msgstr "вимірювання…"
+
+#: MainForm.FitReport
+msgid "Result"
+msgstr "Результат"
+
+#: MainForm.FitReport
+msgid "Ready"
+msgstr "Готово"
+
+#: MainForm.FitReport
+msgid "Running"
+msgstr "Триває"
+
+#: MainForm.FitReport
+msgid "Errors"
+msgstr "Помилки"
+
+#: MainForm.FitReport
+msgid "Failed"
+msgstr "Збій"
+
+#: MainForm.FitReport
+msgid "Caution"
+msgstr "Увага"
+
+#: MainForm.FitReport
+msgid "No errors"
+msgstr "Без помилок"
+
+#: MainForm.FitReport
+msgid "Stopped"
+msgstr "Зупинено"
+
+#: MainForm.FitReport
+msgid "the computer is not stable"
+msgstr "комп’ютер нестабільний"
+
+#: MainForm.FitReport
+msgid "Windows reports WHEA errors"
+msgstr "Windows: помилки WHEA"
+
+#: MainForm.FitReport
+msgid "no errors so far"
+msgstr "поки що без помилок"
+
+#: MainForm.FitReport
+msgid "CPU"
+msgstr "процесор"
+
+#: MainForm.FitReport
+msgid "RAM"
+msgstr "пам’ять"
+
+#: MainForm.FitReport
+msgid "Test time"
+msgstr "Час тесту"
+
+#: MainForm.FitReport
+msgid "no test running"
+msgstr "тест не запущено"
+
+#: MainForm.FitReport
+msgid "ran to the end"
+msgstr "виконано повністю"
+
+#: MainForm.FitReport
+msgid "stopped early"
+msgstr "зупинено достроково"
+
+#: MainForm.FitReport
+msgid "until stopped"
+msgstr "до зупинки"
+
+#: MainForm.FitReport
+msgid "remaining {0}"
+msgstr "залишилося {0}"
+
+#: MainForm.FitReport
+msgid "Errors found"
+msgstr "Виявлені помилки"
+
+#: MainForm.FitReport
+msgid "CPU load"
+msgstr "Навантаження ЦП"
+
+#: MainForm.FitReport
+msgid "frequency unknown"
+msgstr "частота невідома"
+
+#: MainForm.FitReport
+msgid "RAM in use"
+msgstr "Зайнято пам’яті"
+
+#: MainForm.FitReport
+msgid "Temperature"
+msgstr "Температура"
+
+#: MainForm.FitReport
+msgid "not provided by Windows"
+msgstr "Windows її не надає"
+
+#: MainForm.FitReport
+msgid "ACPI thermal zone"
+msgstr "теплова зона ACPI"
+
+#: MainForm.BuildTestTab
+msgid "Alternating: maximum heat and large data (recommended)"
+msgstr "Почергово: макс. нагрів і великі дані (рекомендовано)"
+
+#: MainForm.BuildTestTab
+msgid "Maximum heat – small data in the CPU cache"
+msgstr "Макс. нагрів – малі дані в кеші ЦП"
+
+#: MainForm.BuildTestTab
+msgid "Large data – CPU, memory controller and RAM"
+msgstr "Великі дані – ЦП, контролер пам’яті та ОЗП"
+
+#: MainForm.BuildTestTab
+msgid "Light load – one thread at a time with pauses (CPU only)"
+msgstr "Легке навантаження – потоки по черзі з паузами (лише ЦП)"
+
+#: MainForm.BuildTestTab
+msgid "All ({0})"
+msgstr "Усі ({0})"
+
+#: MainForm.BuildTestTab
+msgid "No AVX: {0}."
+msgstr "Без AVX: {0}."
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions."
+msgstr "Навантаження використовує інструкції AVX."
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions (32-bit program: lighter)."
+msgstr "Навантаження використовує інструкції AVX (32-розрядна програма: легше)."
+
+#: MainForm.BuildTestTab
+msgid "CPU load:"
+msgstr "Вид навантаження:"
+
+#: MainForm.BuildTestTab
+msgid "Threads to load:"
+msgstr "Навантажити потоків:"
+
+#: MainForm.BuildTestTab
+msgid "Stop at the first error"
+msgstr "Зупинити на першій помилці"
+
+#: MainForm.BuildTestTab
+msgid "The test ends as soon as it finds the first CPU or RAM error. Useful when tuning settings: no need to wait for the end of the test."
+msgstr "Тест завершиться, щойно виявить першу помилку процесора або пам’яті. Це зручно під час підбору налаштувань: не потрібно чекати кінця тесту."
+
+#: MainForm.BuildTestTab
+msgid "Maximum"
+msgstr "Максимум"
+
+#: MainForm.BuildTestTab
+msgid "Memory to test:"
+msgstr "Тестувати пам’яті:"
+
+#: MainForm.BuildTestTab
+msgid "Load of the individual processor threads (logical processors) over the last minute. A thread that computed a wrong result is marked in red."
+msgstr "Навантаження окремих потоків процесора (логічних процесорів) за останню хвилину. Потік, який обчислив неправильний результат, позначається червоним."
+
+#: MainForm.BuildLogTab
+msgid "Open the log folder"
+msgstr "Відкрити папку журналів"
+
+#: MainForm.BuildLogTab
+msgid "Save report…"
+msgstr "Зберегти звіт…"
+
+#: MainForm.AboutText
+msgid "The program is meant for desktops and laptops running Windows."
+msgstr "Програму призначено для настільних комп’ютерів і ноутбуків із Windows."
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM DOES"
+msgstr "ЩО РОБИТЬ ПРОГРАМА"
+
+#: MainForm.AboutText
+msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
+msgstr "Тест процесора: кожен потік процесора безперервно розв’язує задачі, правильний результат яких відомий заздалегідь, і перевіряє кожен результат. Неправильний результат означає, що процесор – або його живлення, охолодження чи налаштування BIOS – працює ненадійно. Навантаження використовує інструкції AVX, цілі числа, рухому кому й великі блоки даних, а кожен потік прив’язано до свого ядра, тому програма може визначити, яке ядро обчислило неправильно."
+
+#: MainForm.AboutText
+msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
+msgstr "Тест пам’яті: програма займає вільну пам’ять, блокує її, щоб Windows не могла вивантажити її на диск, і безперервно записує в неї шаблони (випадкові дані, самі нулі й одиниці, шахівницю, біжучий біт, адресу як дані) та зчитує їх. Для кожної помилки програма записує адресу, а також те, що було записано і що прочитано."
+
+#: MainForm.AboutText
+msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
+msgstr "Легке навантаження (один із видів навантаження процесора): потоки процесора обчислюють по черзі, а між ними є паузи, коли не обчислює жоден. Комп’ютер, який нестабільний лише за легкого, змінного навантаження – зазвичай після зниження напруги процесора, – часто проходить повне навантаження й показує помилку лише тут. Це навантаження не нагріває процесор і не замінює повного навантаження."
+
+#: MainForm.AboutText
+msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
+msgstr "Увесь цей час програма стежить, чи не зареєструвала Windows апаратну помилку (події WHEA-Logger у журналі подій «Система»)."
+
+#: MainForm.AboutText
+msgid "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check."
+msgstr "Програма також стежить, чи не обмежують Windows або мікропрограма комп’ютера продуктивність процесора (ліміт продуктивності, запис Kernel-Processor-Power 37) і чи не повідомляє теплова зона про високу температуру. Це не помилка, а лише примітка до результату: навантаження було меншим або потрібно перевірити охолодження."
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM CANNOT DO"
+msgstr "ЧОГО ПРОГРАМА НЕ ВМІЄ"
+
+#: MainForm.AboutText
+msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
+msgstr "Пам’ять, яку зараз використовують Windows і запущені програми, протестувати неможливо. Тому програма перевіряє лише вільну частину й перед запуском показує, яку частку встановленої пам’яті вона становить. Для остаточного висновку про несправний модуль скористайтеся тестером, який завантажується з USB поза Windows (наприклад, MemTest86 або Memtest86+), – він бачить усю пам’ять."
+
+#: MainForm.AboutText
+msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
+msgstr "Адреса помилки пам’яті – це адреса всередині цієї програми. У Windows без драйвера неможливо визначити, на якому модулі сталася помилка, – тестуйте модулі по одному."
+
+#: MainForm.AboutText
+msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
+msgstr "Без спеціального драйвера Windows не надає температури ядер процесора. Програма показує лише температуру теплової зони ACPI, якщо вона є в комп’ютері; у настільних комп’ютерах її здебільшого немає. Стежте за температурою за допомогою програми від виробника материнської плати або процесора."
+
+#: MainForm.AboutText
+msgid "The load does not use AVX-512 instructions."
+msgstr "Навантаження не використовує інструкцій AVX-512."
+
+#: MainForm.AboutText
+msgid "On 32-bit Windows the program tests at most about 1 GB of memory at once – no more fits into the address space of a 32-bit program. Calculations are also slower there, so the processor load is somewhat lighter than on 64-bit Windows."
+msgstr "У 32-розрядній Windows програма тестує за раз щонайбільше близько 1 GB пам’яті – більше не вміщується в адресний простір 32-розрядної програми. Обчислення там також повільніші, тому навантаження на процесор дещо менше, ніж у 64-розрядній Windows."
+
+#: MainForm.AboutText
+msgid "LAPTOPS"
+msgstr "НОУТБУКИ"
+
+#: MainForm.AboutText
+msgid "Plug in the charger. On battery the processor does not run at full power, so the test is lighter, and the battery drains quickly. The program warns you when the computer runs on battery."
+msgstr "Під’єднайте зарядний пристрій. Під час роботи від акумулятора процесор не працює на повну потужність, тому тест слабший, а акумулятор швидко розряджається. Програма попереджає, коли комп’ютер працює від акумулятора."
+
+#: MainForm.AboutText
+msgid "Under full load a laptop commonly lowers the processor frequency to avoid overheating. That is not an error – the program shows the drop in the chart (orange line) and writes it to the log. The load is then lighter, though."
+msgstr "За повного навантаження ноутбук зазвичай знижує частоту процесора, щоб не перегрітися. Це не помилка – програма показує зниження на графіку (помаранчева лінія) і записує його в журнал. Проте навантаження тоді менше."
+
+#: MainForm.AboutText
+msgid "Put the laptop on a hard surface so that its vents stay clear."
+msgstr "Поставте ноутбук на тверду поверхню, щоб його вентиляційні отвори залишалися відкритими."
+
+#: MainForm.AboutText
+msgid "HOW TO READ THE RESULT"
+msgstr "ЯК ЧИТАТИ РЕЗУЛЬТАТ"
+
+#: MainForm.AboutText
+msgid "An error found is a reliable finding: a sound computer always gets these tasks right."
+msgstr "Виявлена помилка – достовірний результат: справний комп’ютер завжди розв’язує ці задачі правильно."
+
+#: MainForm.AboutText
+msgid "A test without errors raises confidence but does not prove stability. The result therefore reads “No errors found in this test” and states the scope of the test: how long it ran, how many threads it loaded, with which load and how much memory it checked. The longer it runs, the more it tells; after replacing modules or the processor and after enabling XMP/EXPO, let it run for several hours."
+msgstr "Тест без помилок підвищує впевненість, але не доводить стабільності. Тому результат звучить як «У цьому тесті помилок не виявлено» і містить обсяг тесту: скільки він тривав, скільки потоків навантажив, яким навантаженням і скільки пам’яті перевірив. Що довше триває тест, то показовіший результат; після заміни модулів або процесора та після ввімкнення XMP/EXPO дайте йому попрацювати кілька годин."
+
+#: MainForm.AboutText
+msgid "If the computer freezes, restarts or shows a blue screen during the test, that is a result too: it is not stable. The log is saved continuously and the program tells you at its next start when the test broke off."
+msgstr "Якщо під час тесту комп’ютер зависне, перезавантажиться або покаже синій екран, це теж результат: він нестабільний. Журнал зберігається безперервно, і під час наступного запуску програма повідомить, коли тест обірвався."
+
+#: MainForm.LogStartup
+msgid "Processor: "
+msgstr "Процесор: "
+
+#: MainForm.LogStartup
+msgid "Memory: "
+msgstr "Пам’ять: "
+
+#: MainForm.LogStartup
+msgid "{0} installed, {1} usable by Windows"
+msgstr "встановлено {0}, доступно для Windows {1}"
+
+#: MainForm.LogStartup
+msgid "System: "
+msgstr "Система: "
+
+#: MainForm.LogStartup
+msgid "Program: "
+msgstr "Програма: "
+
+#: MainForm.LogStartup
+msgid "AVX load: not available – {0}"
+msgstr "Навантаження AVX: недоступне – {0}"
+
+#: MainForm.LogStartup
+msgid "AVX load: available"
+msgstr "Навантаження AVX: доступне"
+
+#: MainForm.LogStartup
+msgid "DEVELOPMENT SWITCHES at program start: "
+msgstr "КЛЮЧІ ДЛЯ РОЗРОБКИ під час запуску програми: "
+
+#: MainForm.UnfinishedText
+msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
+msgstr "Попередній тест{0} не завершився належним чином. Розпочато {1}, остання ознака роботи {2} – після {3} тестування."
+
+#: MainForm.UnfinishedText
+msgid "Windows logged: "
+msgstr "Windows зареєструвала: "
+
+#: MainForm.UnfinishedText
+msgid "… and more records, see the log."
+msgstr "… та інші записи, див. журнал."
+
+#: MainForm.UnfinishedText
+msgid "Log of that test: "
+msgstr "Журнал того тесту: "
+
+#: MainForm.RebootText
+msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
+msgstr "Відтоді Windows не перезапускалася: програму було примусово закрито або вона аварійно завершила роботу, а комп’ютер працював далі."
+
+#: MainForm.RebootText
+msgid "The test ran on battery, though – a drained battery may also be the cause."
+msgstr "Проте під час тесту комп’ютер працював від акумулятора – причиною може бути й розряджений акумулятор."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
+msgstr "Відтоді Windows запускалася знову й зареєструвала неочікуване завершення роботи або збій системи: найімовірніше, під час тесту комп’ютер завис, сам перезавантажився або втратив живлення. Це ознака того, що він нестабільний."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then; what it logged about that is being looked up."
+msgstr "Відтоді Windows запускалася знову; що вона про це записала в журнал, зараз з’ясовується."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
+msgstr "Відтоді Windows запускалася знову. Журнал подій Windows прочитати не вдалося, тому неможливо визначити, чи комп’ютер було вимкнено належним чином, чи він завис або зазнав збою під час тесту – останнє означало б, що він нестабільний."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
+msgstr "Відтоді Windows запускалася знову, але не зареєструвала ні неочікуваного завершення роботи, ні збою системи: найімовірніше, програму було закрито, а комп’ютер потім вимкнено або перезавантажено належним чином. Саме по собі це нічого не говорить про стабільність комп’ютера."
+
+#: MainForm.UpdateBanner
+msgid "The processor computes wrongly even without load, or the program does not support this processor."
+msgstr "Процесор обчислює неправильно навіть без навантаження, або програма не підтримує цього процесора."
+
+#: MainForm.UpdateBanner
+msgid "The computer is running on battery. Plug in the charger: on battery the processor does not run at full power, so the test is lighter, and the battery drains quickly."
+msgstr "Комп’ютер працює від акумулятора. Під’єднайте зарядний пристрій: під час роботи від акумулятора процесор не працює на повну потужність, тому тест слабший, а акумулятор швидко розряджається."
+
+#: MainForm.UpdateRamLabel
+msgid "= {0} % of the installed {1}   ·   free right now: {2}"
+msgstr "= {0} % від встановлених {1}   ·   зараз вільно: {2}"
+
+#: MainForm.UpdateRamLabel
+msgid "Caution: less than the recommended reserve of {0} will stay free. Windows and other programs may stop responding during the test."
+msgstr "Увага: вільним залишиться менше, ніж рекомендований резерв {0}. Під час тесту Windows та інші програми можуть перестати відповідати."
+
+#: MainForm.UpdateRamLabel
+msgid "At most {0} can be tested at once: the program runs as 32-bit, with only {1} of addresses for itself and the tested memory. 64-bit Windows has no such limit."
+msgstr "За раз можна протестувати щонайбільше {0}: програма працює як 32-розрядна й має лише {1} адрес для себе та тестованої пам’яті. У 64-розрядній Windows такого обмеження немає."
+
+#: MainForm.UpdateRamLabel
+msgid "A reserve of {0} stays free so that Windows and other programs keep responding during the test. Memory they are using right now cannot be tested."
+msgstr "Резерв {0} залишається вільним, щоб Windows та інші програми не перестали відповідати під час тесту. Пам’ять, яку вони зараз використовують, протестувати неможливо."
+
+#: MainForm.UpdateRamLabel
+msgid " Because of the reserve, memory in use stays below 100 % during the test."
+msgstr " Через резерв зайнята пам’ять під час тесту залишається нижче 100 %."
+
+#: MainForm.UpdateButtons
+msgid "The log of every test is saved as it runs to the folder: "
+msgstr "Журнал кожного тесту зберігається під час його виконання в папці: "
+
+#: MainForm.UpdateButtons
+msgid "The log of this test is being saved to: "
+msgstr "Журнал цього тесту зберігається тут: "
+
+#: MainForm.ShowIdle
+msgid "Choose what to test and for how long, then press Start test."
+msgstr "Виберіть, що тестувати і як довго, а потім натисніть «Почати тест»."
+
+#: MainForm.SetErrorsTile
+msgid "CPU {0} · RAM {1} · WHEA {2}"
+msgstr "ЦП {0} · ОЗП {1} · WHEA {2}"
+
+#: MainForm.RamSummaryLine
+msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
+msgstr "Тест пам’яті: {0} ({1} % встановленої)   ·   повних проходів {2}   ·   записано й перевірено {3}   ·   помилок {4}"
+
+#: MainForm.OnUiTick
+msgid "Memory modules: "
+msgstr "Модулі пам’яті: "
+
+#: MainForm.CheckPower
+msgid "⚠  The computer switched to battery{0}. On battery the processor does not run at full power and the test drains it quickly – plug in the charger."
+msgstr "⚠  Комп’ютер перейшов на живлення від акумулятора{0}. Під час роботи від акумулятора процесор не працює на повну потужність, а тест швидко його розряджає – під’єднайте зарядний пристрій."
+
+#: MainForm.CheckPower
+msgid "The charger is connected again."
+msgstr "Зарядний пристрій знову під’єднано."
+
+#: MainForm.TrackFrequency
+msgid "▼  The processor frequency fell to {0}, that is to {1} % of the highest value in this test ({2}). The processor reduces its power according to temperature and power supply; this is common on laptops. It is not an error, the load is just lighter."
+msgstr "▼  Частота процесора знизилася до {0}, тобто до {1} % від найвищого значення в цьому тесті ({2}). Процесор знижує продуктивність залежно від температури та живлення; для ноутбуків це звичайне явище. Це не помилка, просто навантаження менше."
+
+#: MainForm.TrackFrequency
+msgid "Further drops are no longer logged."
+msgstr "Подальші зниження більше не записуються в журнал."
+
+#: MainForm.TrackFrequency
+msgid "▲  The processor frequency is back at {0}."
+msgstr "▲  Частота процесора повернулася до {0}."
+
+#: MainForm.TrackLimit
+msgid "▼  The processor performance is limited to {0} % of nominal (the Windows “% Performance Limit” figure). It is limited by the computer's firmware because of temperature or power supply, or by the Windows power plan. It is not an error, the load is just lighter."
+msgstr "▼  Продуктивність процесора обмежено до {0} % від номінальної (показник Windows «% Performance Limit»). Її обмежує мікропрограма комп’ютера через температуру чи живлення або план живлення Windows. Це не помилка, просто навантаження менше."
+
+#: MainForm.TrackLimit
+msgid "Further performance limits are no longer logged."
+msgstr "Подальші обмеження продуктивності більше не записуються в журнал."
+
+#: MainForm.TrackLimit
+msgid "▲  The limit on processor performance has ended."
+msgstr "▲  Обмеження продуктивності процесора припинилося."
+
+#: MainForm.OnSample
+msgid "[made-up record]"
+msgstr "[штучно вставлений запис]"
+
+#: MainForm.OnSample
+msgid "▲  The computer's thermal zone reports {0} °C. The computer is very hot – check the cooling. The program itself does not stop the test because of temperature."
+msgstr "▲  Теплова зона комп’ютера повідомляє про {0} °C. Комп’ютер дуже нагрівся – перевірте охолодження. Сама програма через температуру тест не зупиняє."
+
+#: MainForm.ShowSample
+msgid "CPU load: {0} %"
+msgstr "Навантаження ЦП: {0} %"
+
+#: MainForm.ShowSample
+msgid "frequency {0}"
+msgstr "частота {0}"
+
+#: MainForm.ShowSample
+msgid "(nominal {0})"
+msgstr "(номінальна {0})"
+
+#: MainForm.ShowSample
+msgid "{0} % of the highest in this test"
+msgstr "{0} % від найвищої в цьому тесті"
+
+#: MainForm.ShowSample
+msgid "{0} % of peak"
+msgstr "{0} % від максимуму"
+
+#: MainForm.ShowSample
+msgid "performance limit {0} %"
+msgstr "ліміт продуктивності {0} %"
+
+#: MainForm.ShowSample
+msgid "RAM: in use {0} % ({1} of {2})"
+msgstr "Пам’ять: зайнято {0} % ({1} з {2})"
+
+#: MainForm.ShowSample
+msgid "of which the test holds {0}"
+msgstr "із них тест утримує {0}"
+
+#: MainForm.ShowSample
+msgid "testing {0}"
+msgstr "у тесті {0}"
+
+#: MainForm.ShowSample
+msgid "free {0} of {1}"
+msgstr "вільно {0} з {1}"
+
+#: MainForm.StartTest
+msgid "There is not enough free memory for the memory test. Close other programs and try again."
+msgstr "Для тесту пам’яті недостатньо вільної пам’яті. Закрийте інші програми й спробуйте ще раз."
+
+#: MainForm.StartTest
+msgid " – test log"
+msgstr " – журнал тесту"
+
+#: MainForm.StartTest
+msgid "Test started: "
+msgstr "Тест розпочато: "
+
+#: MainForm.StartTest
+msgid "duration {0}"
+msgstr "тривалість {0}"
+
+#: MainForm.StartTest
+msgid "Caution: the log could not be created on disk ({0}). If the computer freezes during the test, the program will not be able to tell next time."
+msgstr "Увага: не вдалося створити журнал на диску ({0}). Якщо під час тесту комп’ютер зависне, наступного разу програма не зможе цього визначити."
+
+#: MainForm.StartTest
+msgid "The “Stop at the first error” option is on: the test ends right after the first CPU or RAM error."
+msgstr "Параметр «Зупинити на першій помилці» ввімкнено: тест завершиться одразу після першої помилки процесора або пам’яті."
+
+#: MainForm.StartTest
+msgid "⚠  Windows lets this program run on only {0} of {1} processor threads (restricted process affinity). The test loads only those; the others stay untested."
+msgstr "⚠  Windows дозволяє цій програмі використовувати лише {0} з {1} потоків процесора (обмежена спорідненість процесу). Тест навантажить лише їх; решта залишиться непротестованою."
+
+#: MainForm.StartTest
+msgid "Power: "
+msgstr "Живлення: "
+
+#: MainForm.StartTest
+msgid "on battery the processor does not run at full power, the test is lighter"
+msgstr "під час роботи від акумулятора процесор не працює на повну потужність, тест слабший"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simbattery: the program behaves as if the computer ran on battery."
+msgstr "КЛЮЧ ДЛЯ РОЗРОБКИ --simbattery: програма поводиться так, ніби комп’ютер працює від акумулятора."
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simthrottle: after {0} s the measured processor frequency and performance limit are artificially lowered to 60 %, the temperature is set above 90 °C and one firmware-limit record is made up."
+msgstr "КЛЮЧ ДЛЯ РОЗРОБКИ --simthrottle: через {0} s виміряну частоту процесора й ліміт продуктивності буде штучно знижено до 60 %, температуру буде встановлено вище 90 °C і буде вставлено один штучний запис про обмеження мікропрограмою."
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --inject: after {0} s one calculation result and one bit in memory will be changed artificially to show that the test detects them."
+msgstr "КЛЮЧ ДЛЯ РОЗРОБКИ --inject: через {0} s один результат обчислення й один біт у пам’яті буде штучно змінено, щоб показати, що тест їх виявляє."
+
+#: MainForm.StartTest
+msgid "CPU test: "
+msgstr "Тест процесора: "
+
+#: MainForm.StartTest
+msgid "{0} of {1}"
+msgstr "{0} з {1}"
+
+#: MainForm.StartTest
+msgid "without AVX ({0})"
+msgstr "без AVX ({0})"
+
+#: MainForm.StartTest
+msgid "with AVX instructions"
+msgstr "з інструкціями AVX"
+
+#: MainForm.StartTest
+msgid "large data {0} per thread"
+msgstr "великі дані {0} на потік"
+
+#: MainForm.StartTest
+msgid "RAM test: "
+msgstr "Тест пам’яті: "
+
+#: MainForm.StartTest
+msgid "{0} = {1} % of installed memory, {2}; free memory was {3}, reserve {4}"
+msgstr "{0} = {1} % встановленої пам’яті, {2}; вільної пам’яті було {3}, резерв {4}"
+
+#: MainForm.StartTest
+msgid "The program runs as 32-bit: its address space ({0}) has room for at most {1} of tested memory."
+msgstr "Програма працює як 32-розрядна: у її адресний простір ({0}) вміщується щонайбільше {1} тестованої пам’яті."
+
+#: MainForm.StartWheaWatch
+msgid "Watching for Windows hardware errors (WHEA) could not be started: "
+msgstr "Не вдалося запустити стеження за апаратними помилками Windows (WHEA): "
+
+#: MainForm.CheckSleep
+msgid "⚠  The computer was asleep during the test: {0}. That time is not counted in the test time; the test continues."
+msgstr "⚠  Під час тесту комп’ютер перебував у режимі сну: {0}. Цей час не зараховується до часу тесту; тест триває."
+
+#: MainForm.CpuErrorText
+msgid "[artificially injected error]"
+msgstr "[штучно внесена помилка]"
+
+#: MainForm.CpuErrorText
+msgid "✖  ERROR IN LARGE DATA – thread on {0}: mismatches in the block: {1}, the first at position {2}: expected {3}, read {4}. The cause may be the processor core, the memory controller or the RAM itself."
+msgstr "✖  ПОМИЛКА У ВЕЛИКИХ ДАНИХ – потік на {0}: розбіжностей у блоці: {1}, перша на позиції {2}: очікувалося {3}, прочитано {4}. Причиною може бути ядро процесора, контролер пам’яті або сама оперативна пам’ять."
+
+#: MainForm.CpuErrorText
+msgid "✖  CPU ERROR – {0}: the “{1}” calculation gave a wrong result – expected {2}, got {3}"
+msgstr "✖  ПОМИЛКА ПРОЦЕСОРА – {0}: обчислення «{1}» дало неправильний результат – очікувалося {2}, отримано {3}"
+
+#: MainForm.RamErrorText
+msgid "a different value {0}"
+msgstr "інше значення {0}"
+
+#: MainForm.RamErrorText
+msgid "the same error again"
+msgstr "знову та сама помилка"
+
+#: MainForm.RamErrorText
+msgid "the correct value now"
+msgstr "уже правильне значення"
+
+#: MainForm.RamErrorText
+msgid "✖  RAM ERROR – address {0}: written {1}, read {2}, differing bits: {3}; pattern “{4}”, pass {5}, thread {6}; on the second read {7}"
+msgstr "✖  ПОМИЛКА ПАМ’ЯТІ – адреса {0}: записано {1}, прочитано {2}, відмінні біти: {3}; шаблон «{4}», прохід {5}, потік {6}; під час другого читання: {7}"
+
+#: MainForm.BeginStop
+msgid "Stopping the test and releasing memory…"
+msgstr "Зупинення тесту та звільнення пам’яті…"
+
+#: MainForm.CoreName
+msgid "{0} (core {1})"
+msgstr "{0} (ядро {1})"
+
+#: MainForm.DrainErrors
+msgid "Further errors of the same processor thread are no longer listed, only counted."
+msgstr "Подальші помилки того самого потоку процесора більше не виводяться, а лише підраховуються."
+
+#: MainForm.DrainErrors
+msgid "Further memory errors are no longer listed, only counted."
+msgstr "Подальші помилки пам’яті більше не виводяться, а лише підраховуються."
+
+#: MainForm.DrainErrors
+msgid "⚠  WINDOWS LOGGED A HARDWARE ERROR – "
+msgstr "⚠  WINDOWS ЗАРЕЄСТРУВАЛА АПАРАТНУ ПОМИЛКУ – "
+
+#: MainForm.DrainErrors
+msgid "▼  WINDOWS LOGGED A PROCESSOR LIMIT – "
+msgstr "▼  WINDOWS ЗАРЕЄСТРУВАЛА ОБМЕЖЕННЯ ПРОЦЕСОРА – "
+
+#: MainForm.DrainErrors
+msgid "Further such records are no longer listed, only counted."
+msgstr "Подальші такі записи більше не виводяться, а лише підраховуються."
+
+#: MainForm.LogRunNotes
+msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
+msgstr "Виділено пам’яті: {0}, із них заблоковано в ОЗП {1} (тривало {2} s)"
+
+#: MainForm.LogRunNotes
+msgid "Windows provided less memory than requested"
+msgstr "Windows надала менше пам’яті, ніж було запитано"
+
+#: MainForm.LogRunNotes
+msgid "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested."
+msgstr "Програма працює як 32-розрядна, і більше в її адресний простір не вмістилося; тестується те, що було виділено."
+
+#: MainForm.LogRunNotes
+msgid "Part of the memory could not be locked"
+msgstr "Частину пам’яті не вдалося заблокувати"
+
+#: MainForm.LogRunNotes
+msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
+msgstr "Під час тесту Windows може вивантажити її на диск; тоді тест виконується повільніше й навантажує також диск."
+
+#: MainForm.LogRunNotes
+msgid "A test thread could not be pinned to its processor; an error then cannot be reliably attributed to a specific core."
+msgstr "Один із потоків тесту не вдалося прив’язати до його процесора; тоді помилку неможливо надійно віднести до конкретного ядра."
+
+#: MainForm.LogRunNotes
+msgid "Memory for the large data could not be obtained; the thread computes only the small-data tasks."
+msgstr "Не вдалося отримати пам’ять для великих даних; потік розв’язує лише задачі з малими даними."
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1}, until stopped"
+msgstr "Триває тест ({0}):  {1}, до зупинки"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1} of {2}"
+msgstr "Триває тест ({0}):  {1} з {2}"
+
+#: MainForm.UpdateRunDisplay
+msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
+msgstr "✖ ВИЯВЛЕНО ПОМИЛКИ – процесор: {0}, пам’ять: {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "⚠ Windows logged hardware errors (WHEA): {0}"
+msgstr "⚠ Windows зареєструвала апаратні помилки (WHEA): {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, pause"
+msgstr "легке навантаження, пауза"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, {0} is computing"
+msgstr "легке навантаження, обчислює {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "maximum heat"
+msgstr "максимальний нагрів"
+
+#: MainForm.UpdateRunDisplay
+msgid "large data"
+msgstr "великі дані"
+
+#: MainForm.UpdateRunDisplay
+msgid "CPU test: {0}, now {1}   ·   verified calculations {2}   ·   errors {3}"
+msgstr "Тест процесора: {0}, зараз {1}   ·   перевірених обчислень {2}   ·   помилок {3}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: taking memory… {0} of {1}"
+msgstr "Тест пам’яті: виділення пам’яті… {0} з {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: {0} ({1} % of installed)   ·   pass {2}, step {3}: {4}   ·   written and verified {5}   ·   {6} GB/s   ·   errors {7}"
+msgstr "Тест пам’яті: {0} ({1} % встановленої)   ·   прохід {2}, крок {3}: {4}   ·   записано й перевірено {5}   ·   {6} GB/s   ·   помилок {7}"
+
+#: MainForm.LogStatus
+msgid "Status after {0}:"
+msgstr "Стан через {0}:"
+
+#: MainForm.LogStatus
+msgid "CPU load {0} %"
+msgstr "навантаження ЦП {0} %"
+
+#: MainForm.LogStatus
+msgid "memory in use {0} %"
+msgstr "зайнято пам’яті {0} %"
+
+#: MainForm.LogStatus
+msgid "temperature {0} °C"
+msgstr "температура {0} °C"
+
+#: MainForm.LogStatus
+msgid "temperature not available"
+msgstr "температура недоступна"
+
+#: MainForm.LogStatus
+msgid "CPU: verified {0} calculations, errors {1}"
+msgstr "процесор: перевірено обчислень {0}, помилок {1}"
+
+#: MainForm.LogStatus
+msgid "RAM: pass {0}, step {1}, verified {2}, errors {3}"
+msgstr "пам’ять: прохід {0}, крок {1}, перевірено {2}, помилок {3}"
+
+#: MainForm.LogStatus
+msgid "RAM: being allocated, errors {0}"
+msgstr "пам’ять: виділяється, помилок {0}"
+
+#: MainForm.TickRun
+msgid "The test found an error and is stopping, because the “Stop at the first error” option is on."
+msgstr "Тест виявив помилку й зупиняється, оскільки ввімкнено параметр «Зупинити на першій помилці»."
+
+#: MainForm.Finish
+msgid "The test has ended."
+msgstr "Тест завершено."
+
+#: MainForm.Finish
+msgid "CPU: calculations verified {0}, errors {1}"
+msgstr "Процесор: перевірено обчислень {0}, помилок {1}"
+
+#: MainForm.Finish
+msgid "failing threads: {0}"
+msgstr "потоки з помилками: {0}"
+
+#: MainForm.Finish
+msgid "RAM: tested {0}, complete passes {1}, written and verified {2}, errors {3}"
+msgstr "Пам’ять: протестовано {0}, повних проходів {1}, записано й перевірено {2}, помилок {3}"
+
+#: MainForm.Finish
+msgid "differing bits: {0}"
+msgstr "відмінні біти: {0}"
+
+#: MainForm.Finish
+msgid "Average CPU load {0} %"
+msgstr "Середнє навантаження ЦП {0} %"
+
+#: MainForm.Finish
+msgid "temperature at most {0} °C"
+msgstr "температура щонайбільше {0} °C"
+
+#: MainForm.Finish
+msgid "temperature not provided by Windows"
+msgstr "температуру Windows не надає"
+
+#: MainForm.Finish
+msgid "WHEA events: {0}"
+msgstr "події WHEA: {0}"
+
+#: MainForm.Finish
+msgid "DEVELOPMENT SWITCH --stopafter: from the Stop command to the end of the test and release of memory it took {0} ms"
+msgstr "КЛЮЧ ДЛЯ РОЗРОБКИ --stopafter: від команди «Зупинити» до кінця тесту та звільнення пам’яті минуло {0} ms"
+
+#: MainForm.OpenLogFolder
+msgid "The folder could not be opened: "
+msgstr "Не вдалося відкрити папку: "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Текстовий файл (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Не вдалося зберегти звіт: "
+
+#: MainForm.OnClosing
+msgid "A test is running. Do you really want to stop it and close the program?"
+msgstr "Триває тест. Ви справді хочете зупинити його й закрити програму?"
+
+#: MainForm.OnClosing
+msgid "The program was closed during the test."
+msgstr "Програму було закрито під час тесту."
+
+#: MainForm.OnClosing
+msgid "Windows is shutting down or signing the user out – the test was ended."
+msgstr "Windows завершує роботу або сеанс користувача – тест завершено."
+
+#: MainForm.LogStartup
+msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
+msgstr "Не вдалося прочитати журнал подій Windows – стежити за апаратними помилками (WHEA) буде неможливо."
+
+#: MainForm.LogStartup
+msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
+msgstr "За останні 30 днів Windows не зареєструвала жодної апаратної помилки (WHEA)."
+
+#: MainForm.LogStartup
+msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
+msgstr "Увага: за останні 30 днів Windows зареєструвала апаратні помилки (WHEA): {0}, остання – {1}."
+
+#: Power.Describe
+msgid "the computer runs on battery"
+msgstr "комп’ютер працює від акумулятора"
+
+#: Power.Describe
+msgid "charger connected"
+msgstr "зарядний пристрій під’єднано"
+
+#: Power.Describe
+msgid "(battery {0} %)"
+msgstr "(заряд {0} %)"
+
+#: EventNote.get_WheaSource
+msgid "reported by the processor (machine check)"
+msgstr "повідомляє процесор (машинна перевірка, machine check)"
+
+#: EventNote.get_WheaSource
+msgid "memory"
+msgstr "пам’ять"
+
+#: EventNote.get_WheaSource
+msgid "usually the PCI Express bus or a device on it, not the processor or the memory"
+msgstr "зазвичай шина PCI Express або пристрій на ній, а не процесор чи пам’ять"
+
+#: EventNote.Describe
+msgid "hardware error (WHEA-Logger, event {0})"
+msgstr "апаратна помилка (WHEA-Logger, подія {0})"
+
+#: EventNote.Describe
+msgid "the computer's firmware is limiting the processor speed (Kernel-Processor-Power 37)"
+msgstr "мікропрограма комп’ютера обмежує швидкість процесора (Kernel-Processor-Power 37)"
+
+#: EventNote.Describe
+msgid "the computer restarted without a clean shutdown (Kernel-Power 41)"
+msgstr "комп’ютер перезавантажився без належного завершення роботи (Kernel-Power 41)"
+
+#: EventNote.Describe
+msgid "system crash – blue screen (BugCheck 1001)"
+msgstr "збій системи – синій екран (BugCheck 1001)"
+
+#: EventNote.Describe
+msgid "the previous system shutdown was unexpected (EventLog 6008)"
+msgstr "попереднє завершення роботи системи було неочікуваним (EventLog 6008)"
+
+#: Native.ErrorText
+msgid "(code {0})"
+msgstr "(код {0})"
+
+#: Fmt.Threads
+msgid "thread"
+msgstr "потік"
+
+#: Fmt.Threads
+msgid "threads"
+msgstr "потоків"
+
+#: Fmt.Threads
+msgid "threads (form for 2 to 4, if the language has one)"
+msgstr "потоки"
+
+#: Fmt.Cores
+msgid "core"
+msgstr "ядро"
+
+#: Fmt.Cores
+msgid "cores"
+msgstr "ядер"
+
+#: Fmt.Cores
+msgid "cores (form for 2 to 4, if the language has one)"
+msgstr "ядра"
+
+#: Program.Crash
+msgid "✖  PROGRAM ERROR – the program is closing: "
+msgstr "✖  ПОМИЛКА ПРОГРАМИ – програма завершує роботу: "
+
+#: Program.Crash
+msgid "An unexpected error occurred in the program and it will close."
+msgstr "У програмі сталася неочікувана помилка, і програму буде закрито."
+
+#: Program.Crash
+msgid "This is most likely a fault of the program, but an unstable computer can cause it too. If a test was running, its log stays on disk and the program will report at its next start that the test did not finish."
+msgstr "Найімовірніше, це помилка програми, але її може спричинити й нестабільний комп’ютер. Якщо виконувався тест, його журнал залишився на диску, і під час наступного запуску програма повідомить, що тест не завершився."
+
+#: RunSummary.get_HeatNotes
+msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
+msgstr "Під час тесту продуктивність процесора обмежувалася аж до {0} % від номінальної (приблизно {1} s): її обмежувала мікропрограма комп’ютера через температуру чи живлення або план живлення Windows, тому навантаження було меншим."
+
+#: RunSummary.get_HeatNotes
+msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
+msgstr "Під час тесту Windows зареєструвала, що мікропрограма комп’ютера обмежує швидкість процесора (записів: {0}), – зазвичай через перегрівання або слабке живлення."
+
+#: RunSummary.get_HeatNotes
+msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
+msgstr "Теплова зона комп’ютера повідомляла про температуру до {0} °C: під час тесту комп’ютер дуже нагрівся, перевірте охолодження."
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
+msgstr "Windows повідомляла про зниження ліміту продуктивності процесора до {0} % від номінальної; нижче 100 % він був приблизно {1} s."
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit of 100 % for the whole test."
+msgstr "Протягом усього тесту Windows повідомляла про ліміт продуктивності процесора 100 %."
+
+#: RunSummary.get_LimitText
+msgid "Windows records of the firmware limiting the processor speed (event 37): {0}."
+msgstr "Записи Windows про обмеження швидкості процесора мікропрограмою (подія 37): {0}."
+
+#: RunSummary.get_Conditions
+msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
+msgstr "Під час тесту комп’ютер перебував у режимі сну ({0}); цей час не зараховується до часу тесту."
+
+#: RunSummary.get_Conditions
+msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
+msgstr "Частину тестованої пам’яті ({0}) не вдалося заблокувати в ОЗП, тому під час тесту Windows могла вивантажувати її на диск – тест пам’яті був слабшим, ніж має бути."
+
+#: RunSummary.get_Conditions
+msgid "The test ran on battery, when the processor does not run at full power – repeat it with the charger plugged in."
+msgstr "Під час тесту комп’ютер працював від акумулятора, коли процесор не працює на повну потужність, – повторіть тест із під’єднаним зарядним пристроєм."
+
+#: RunSummary.get_Conditions
+msgid "During the test the processor frequency fell to {0} % of its highest value: the processor reduced its power according to temperature and power supply, so the load was lighter. This is common on laptops."
+msgstr "Під час тесту частота процесора знижувалася до {0} % від найвищого значення: процесор знижував продуктивність залежно від температури та живлення, тому навантаження було меншим. Для ноутбуків це звичайне явище."
+
+#: RunSummary.BigErrorsNote
+msgid "of these in the large data {0} (the cause may also be the RAM or the memory controller)"
+msgstr "із них у великих даних {0} (причиною може бути також оперативна пам’ять або контролер пам’яті)"
+
+#: RunSummary.get_FrequencyNote
+msgid "frequency {0} – {1}"
+msgstr "частота {0} – {1}"
+
+#: RunSummary.get_FrequencyNote
+msgid "(fell to {0} % of the highest value)"
+msgstr "(знижувалася до {0} % від найвищого значення)"
+
+#: RunSummary.get_FrozenNote
+msgid "the value did not change during the whole test, so it is probably not a real sensor"
+msgstr "значення не змінювалося протягом усього тесту, тож це, імовірно, не справжній датчик"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} (no time limit)."
+msgstr "Тест тривав {0} (без обмеження часу)."
+
+#: RunSummary.get_Scope
+msgid "The test ran for the whole set time of {0}."
+msgstr "Тест тривав увесь заданий час: {0}."
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} of the {1} set."
+msgstr "Тест тривав {0} із заданих {1}."
+
+#: RunSummary.get_Scope
+msgid "It stopped by itself right after the first error, because the “Stop at the first error” option was on."
+msgstr "Він зупинився сам одразу після першої помилки, оскільки було ввімкнено параметр «Зупинити на першій помилці»."
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, without AVX instructions."
+msgstr "Процесор: навантажено {0} з {1} потоків, навантаження: {2}, без інструкцій AVX."
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, with AVX instructions."
+msgstr "Процесор: навантажено {0} з {1} потоків, навантаження: {2}, з інструкціями AVX."
+
+#: RunSummary.get_Scope
+msgid "Memory: {0} tested, that is {1} % of the installed memory; complete passes: {2}."
+msgstr "Пам’ять: протестовано {0}, тобто {1} % встановленої пам’яті; повних проходів: {2}."
+
+#: RunSummary.get_NotCovered
+msgid "The RAM was not tested."
+msgstr "Пам’ять не тестувалася."
+
+#: RunSummary.get_NotCovered
+msgid "The processor was not tested under load."
+msgstr "Процесор під навантаженням не тестувався."
+
+#: RunSummary.get_NotCovered
+msgid "Processor threads the test did not load: {0}."
+msgstr "Потоки процесора, які тест не навантажував: {0}."
+
+#: RunSummary.get_NotCovered
+msgid "The light load does not heat the processor or load all cores at once; test the full load separately."
+msgstr "Легке навантаження не нагріває процесор і не навантажує всі ядра одночасно; повне навантаження протестуйте окремо."
+
+#: RunSummary.get_NotCovered
+msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
+msgstr "Нестабільність, яка проявляється лише за легкого, змінного навантаження (зазвичай після зниження напруги процесора), повне навантаження не виявляє – для цього призначено варіант «Легке навантаження»."
+
+#: RunSummary.get_NotCovered
+msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
+msgstr "Решту {0} % встановленої пам’яті не перевірено: її використовують Windows та інші програми або її залишено вільною як резерв."
+
+#: RunSummary.get_NotCovered
+msgid "No memory pass was completed, so not all patterns were applied to the tested memory."
+msgstr "Жоден прохід пам’яті не завершився повністю, тому до тестованої пам’яті застосовано не всі шаблони."
+
+#: RunSummary.LoadName
+msgid "maximum heat – small data in the CPU cache"
+msgstr "максимальний нагрів – малі дані в кеші процесора"
+
+#: RunSummary.LoadName
+msgid "large data – CPU, memory controller and RAM"
+msgstr "великі дані – процесор, контролер пам’яті та ОЗП"
+
+#: RunSummary.LoadName
+msgid "light – one thread at a time with pauses"
+msgstr "легке – потоки по черзі з паузами"
+
+#: RunSummary.LoadName
+msgid "alternating maximum heat and large data"
+msgstr "почергово максимальний нагрів і великі дані"
+
+#: RunSummary.get_Headline
+msgid "✖  The test ended with a program error: "
+msgstr "✖  Тест завершився помилкою програми: "
+
+#: RunSummary.get_Headline
+msgid "✖  The memory test could not start: Windows did not provide any memory"
+msgstr "✖  Не вдалося запустити тест пам’яті: Windows не надала жодної пам’яті"
+
+#: RunSummary.get_Headline
+msgid "RAM: {0}"
+msgstr "пам’ять: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}"
+msgstr "процесор: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}, RAM: {1}"
+msgstr "процесор: {0}, пам’ять: {1}"
+
+#: RunSummary.get_Headline
+msgid "✖  The test found errors – {0}. The computer is not stable."
+msgstr "✖  Тест виявив помилки – {0}. Комп’ютер нестабільний."
+
+#: RunSummary.get_Headline
+msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
+msgstr "⚠  Обчислення були правильними, але під час тесту Windows зареєструвала апаратні помилки (WHEA): {0}."
+
+#: RunSummary.get_Headline
+msgid "✔  No errors found in this test ({0}, {1})."
+msgstr "✔  У цьому тесті помилок не виявлено ({0}, {1})."
+
+#: RunSummary.get_Headline
+msgid "■  Test stopped after {0}; no errors until then."
+msgstr "■  Тест зупинено через {0}; до цього помилок не було."
+
+#: RunSummary.get_Headline
+msgid "The errors were injected artificially with the --inject switch."
+msgstr "Помилки було внесено штучно за допомогою ключа --inject."
+
+#: RunSummary.get_Advice
+msgid "This is most likely a fault of the program, not of the computer – but an unstable computer can also make a program fail. Details are in the log."
+msgstr "Найімовірніше, це помилка програми, а не комп’ютера, – але збій програми може спричинити й нестабільний комп’ютер. Подробиці наведено в журналі."
+
+#: RunSummary.get_Advice
+msgid "Close other programs or enter a smaller amount of memory and start the test again."
+msgstr "Закрийте інші програми або вкажіть менший обсяг пам’яті й почніть тест знову."
+
+#: RunSummary.get_Advice
+msgid "An error found is a reliable finding – a sound computer always gets these calculations and writes right. Try turning off XMP/EXPO and overclocking in the BIOS, check the cooling and the seating of the modules, and test the memory modules one at a time. Details are in the log."
+msgstr "Виявлена помилка – достовірний результат: справний комп’ютер завжди виконує ці обчислення й записи правильно. Спробуйте вимкнути в BIOS XMP/EXPO та розгін, перевірте охолодження й те, чи щільно вставлено модулі, і протестуйте модулі пам’яті по одному. Подробиці наведено в журналі."
+
+#: RunSummary.get_Advice
+msgid "Errors in the large data ({0}) may come from the processor core, the memory controller or the RAM itself."
+msgstr "Помилки у великих даних ({0}) може спричиняти ядро процесора, контролер пам’яті або сама оперативна пам’ять."
+
+#: RunSummary.get_Advice
+msgid "The hardware caught the error by itself and as a rule corrected it, so it did not show in the test results. It may be reported by the processor or the memory, but also by the PCI Express bus or a device on it – each record in the log and in the Windows Event Viewer says which. Errors of the processor or the memory are a sign that the computer runs on the edge, typically with overclocking or too low a voltage."
+msgstr "Обладнання саме виявило помилку і, як правило, виправило її, тому в результатах тесту вона не проявилася. Повідомляти про неї може процесор або пам’ять, а також шина PCI Express чи пристрій на ній – що саме, зазначено в кожному записі в журналі та в засобі «Перегляд подій» Windows. Помилки процесора або пам’яті – ознака того, що комп’ютер працює на межі, зазвичай у разі розгону або занадто низької напруги."
+
+#: RunSummary.get_Advice
+msgid "The test was stopped before it finished, so it tells less. For a more reliable result let it run to the end – at least an hour, and preferably several hours for new modules or after enabling XMP/EXPO."
+msgstr "Тест було зупинено до завершення, тому він менш показовий. Для надійнішого результату дайте йому дійти до кінця – принаймні годину, а для нових модулів або після ввімкнення XMP/EXPO краще кілька годин."
+
+#: RunSummary.get_Advice
+msgid "The computer worked correctly in this test."
+msgstr "У цьому тесті комп’ютер працював правильно."
+
+#: RunSummary.get_Advice
+msgid "But the test took only {0}: a test this short reveals only gross faults and does not prove stability. Let it run for at least an hour."
+msgstr "Але тест тривав лише {0}: такий короткий тест виявляє лише грубі несправності й не доводить стабільності. Дайте йому попрацювати принаймні годину."
+
+#: RunSummary.get_Advice
+msgid "But it is too short to prove stability: some faults show only after hours. Let it run for at least an hour, and for several hours with new modules or after enabling XMP/EXPO."
+msgstr "Але він надто короткий, щоб довести стабільність: деякі несправності проявляються лише через кілька годин. Дайте йому попрацювати принаймні годину, а з новими модулями або після ввімкнення XMP/EXPO – кілька годин."
+
+#: RunSummary.get_Advice
+msgid "That raises confidence but does not prove stability: some faults show only after many hours or only in situations this test does not create."
+msgstr "Це підвищує впевненість, але не доводить стабільності: деякі несправності проявляються лише через багато годин або тільки в ситуаціях, яких цей тест не створює."
+
+#: RunSummary.get_Advice
+msgid "For a definite verdict on the memory, also use a tester that boots from USB outside Windows."
+msgstr "Для остаточного висновку про пам’ять скористайтеся також тестером, який завантажується з USB поза Windows."
+
+#: Report.AppendSystem
+msgid "Processor"
+msgstr "Процесор"
+
+#: Report.AppendSystem
+msgid "Cores and threads"
+msgstr "Ядра й потоки"
+
+#: Report.AppendSystem
+msgid "AVX load"
+msgstr "Навантаження AVX"
+
+#: Report.AppendSystem
+msgid "no – {0}"
+msgstr "ні – {0}"
+
+#: Report.AppendSystem
+msgid "yes"
+msgstr "так"
+
+#: Report.AppendSystem
+msgid "Memory modules"
+msgstr "Модулі пам’яті"
+
+#: Report.AppendSystem
+msgid "System"
+msgstr "Система"
+
+#: Report.AppendSystem
+msgid "Program"
+msgstr "Програма"
+
+#: Report.Build
+msgid " – report"
+msgstr " – звіт"
+
+#: Report.Build
+msgid "Created: "
+msgstr "Створено: "
+
+#: Report.Build
+msgid "Computer"
+msgstr "Комп’ютер"
+
+#: Report.Build
+msgid "Last test"
+msgstr "Останній тест"
+
+#: Report.Build
+msgid "Scope of the test"
+msgstr "Обсяг тесту"
+
+#: Report.Build
+msgid "What it means"
+msgstr "Що це означає"
+
+#: Report.Build
+msgid "Tested"
+msgstr "Протестовано"
+
+#: Report.Build
+msgid "Started"
+msgstr "Розпочато"
+
+#: Report.Build
+msgid "Duration"
+msgstr "Тривалість"
+
+#: Report.Build
+msgid "{0} (no time limit)"
+msgstr "{0} (без обмеження часу)"
+
+#: Report.Build
+msgid "{0} of the {1} set"
+msgstr "{0} із заданих {1}"
+
+#: Report.Build
+msgid "CPU test"
+msgstr "Тест процесора"
+
+#: Report.Build
+msgid "without AVX"
+msgstr "без AVX"
+
+#: Report.Build
+msgid "with AVX"
+msgstr "з AVX"
+
+#: Report.Build
+msgid "Verified calculations"
+msgstr "Перевірені обчислення"
+
+#: Report.Build
+msgid "CPU errors"
+msgstr "Помилки процесора"
+
+#: Report.Build
+msgid "RAM test"
+msgstr "Тест пам’яті"
+
+#: Report.Build
+msgid "{0} = {1} % of installed memory, {2}, locked in RAM: {3}"
+msgstr "{0} = {1} % встановленої пам’яті, {2}, заблоковано в ОЗП: {3}"
+
+#: Report.Build
+msgid "Passes"
+msgstr "Проходи"
+
+#: Report.Build
+msgid "{0} complete; written and verified in total {1}"
+msgstr "повних: {0}; усього записано й перевірено {1}"
+
+#: Report.Build
+msgid "RAM errors"
+msgstr "Помилки пам’яті"
+
+#: Report.Build
+msgid "WHEA events"
+msgstr "Події WHEA"
+
+#: Report.Build
+msgid "Computer sleep"
+msgstr "Сон комп’ютера"
+
+#: Report.Build
+msgid "{0} during the test; not counted in the test time"
+msgstr "{0} під час тесту; до часу тесту не зараховується"
+
+#: Report.Build
+msgid "average {0} %"
+msgstr "у середньому {0} %"
+
+#: Report.Build
+msgid "Performance limit"
+msgstr "Ліміт продуктивності"
+
+#: Report.Build
+msgid "Power"
+msgstr "Живлення"
+
+#: Report.Build
+msgid "charger connected for the whole test"
+msgstr "зарядний пристрій під’єднано протягом усього тесту"
+
+#: Report.Build
+msgid "at least part of the test ran on battery"
+msgstr "принаймні частину тесту комп’ютер працював від акумулятора"
+
+#: Report.Build
+msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
+msgstr "щонайбільше {0} °C (теплова зона ACPI – не обов’язково температура ядер)"
+
+#: Report.Build
+msgid "Windows does not provide it without a driver"
+msgstr "без драйвера Windows її не надає"
+
+#: Report.Build
+msgid "Log on disk"
+msgstr "Журнал на диску"
+
+#: RamTest.Pass
+msgid "random data"
+msgstr "випадкові дані"
+
+#: RamTest.Pass
+msgid "alternating bits 01 and 10"
+msgstr "чергування бітів 01 і 10"
+
+#: RamTest.Pass
+msgid "all zeros and all ones"
+msgstr "самі нулі й самі одиниці"
+
+#: RamTest.Pass
+msgid "checkerboard"
+msgstr "шахівниця"
+
+#: RamTest.Pass
+msgid "walking zero"
+msgstr "біжучий нуль"
+
+#: RamTest.Pass
+msgid "walking one"
+msgstr "біжуча одиниця"
+
+#: RamTest.Pass
+msgid "address as data"
+msgstr "адреса як дані"
+
+#: RunLog.CheckUnfinished
+msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
+msgstr "під час наступного запуску програми виявлено, що цей тест не завершився належним чином. Остання ознака роботи: {0}."
+
+#: RunLog.CheckUnfinished
+msgid "Windows has not restarted since then."
+msgstr "Відтоді Windows не перезапускалася."
+
+#: RunLog.CheckUnfinished
+msgid "Windows has started again since then."
+msgstr "Відтоді Windows запускалася знову."
+
+#: SysInfo.get_Modules
+msgid ", set to {0} MHz"
+msgstr ", налаштовано на {0} MHz"
+
+#: SysInfo.get_Modules
+msgid " (module reports {0} MHz)"
+msgstr " (за даними модуля {0} MHz)"
+
+#: SysInfo.Init
+msgid "unknown processor"
+msgstr "невідомий процесор"
+
+#: SysInfo.get_Runtime
+msgid "32-bit process"
+msgstr "32-розрядний процес"
+
+#: SysInfo.get_Runtime
+msgid "64-bit process"
+msgstr "64-розрядний процес"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Як у системі"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Світлий"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Темний"

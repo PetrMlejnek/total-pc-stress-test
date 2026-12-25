@@ -1,0 +1,1900 @@
+# Texts of the program, extracted by tools\make-lang.cmd. Do not edit by hand.
+# To translate: copy this file to lang\<code>.po (for example lang\de.po), fill in the msgstr lines
+# and set Language and X-Native-Name in the header. See CONTRIBUTING.md, section Translations.
+msgid ""
+msgstr ""
+"Language: \n"
+"X-Native-Name: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. cs: chyby: {0}
+#: CoreGridControl.OnPaint
+msgid "errors: {0}"
+msgstr ""
+
+#. cs: Než test spustíte
+#: StartConfirmDialog..ctor
+msgid "Before you start the test"
+msgstr ""
+
+#. cs: Nejdřív si uložte rozdělanou práci
+#: StartConfirmDialog..ctor
+msgid "Save your work first"
+msgstr ""
+
+#. cs: Nestabilní počítač může během testu zamrznout nebo se sám restartovat. Neuložená práce v ostatních programech by se ztratila – uložte ji a programy raději zavřete.
+#: StartConfirmDialog..ctor
+msgid "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs."
+msgstr ""
+
+#. cs: ⚠ Počítač teď běží na baterii{0}. Připojte nabíječku: na baterii procesor nejede naplno a test baterii rychle vybije.
+#: StartConfirmDialog..ctor
+msgid "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."
+msgstr ""
+
+#. cs: Test zahřeje procesor na maximum. Ujistěte se, že chlazení funguje; notebook připojte k nabíječce a položte na pevnou podložku.
+#: StartConfirmDialog..ctor
+msgid "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface."
+msgstr ""
+
+#. cs: Test zabere téměř všechnu volnou paměť ({0}). Windows a ostatní programy budou po dobu testu reagovat pomaleji.
+#: StartConfirmDialog..ctor
+msgid "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."
+msgstr ""
+
+#. cs: Protokol se průběžně ukládá na disk. Kdyby počítač během testu zamrzl nebo se restartoval, program při příštím spuštění oznámí, kdy test skončil.
+#: StartConfirmDialog..ctor
+msgid "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off."
+msgstr ""
+
+#. cs: Spustit test
+#: StartConfirmDialog..ctor
+msgid "Start test"
+msgstr ""
+
+#. cs: Zrušit
+#: StartConfirmDialog..ctor
+msgid "Cancel"
+msgstr ""
+
+#. cs: velká data v paměti
+#: CpuTest.Worker
+msgid "large data in memory"
+msgstr ""
+
+#. cs: celá čísla
+#: CpuTest.Worker
+msgid "integer"
+msgstr ""
+
+#. cs: plovoucí čárka
+#: CpuTest.Worker
+msgid "floating point"
+msgstr ""
+
+#. cs: vypnuto přepínačem --noavx
+#: Kernels.get_AvxProblem
+msgid "turned off by the --noavx switch"
+msgstr ""
+
+#. cs: procesor nebo Windows instrukce AVX nepodporují
+#: Kernels.get_AvxProblem
+msgid "the processor or Windows does not support AVX instructions"
+msgstr ""
+
+#. cs: nepodařilo se získat paměť pro kód
+#: Kernels.get_AvxProblem
+msgid "could not get memory for the code"
+msgstr ""
+
+#. cs: systém nedovolil spustit vlastní strojový kód
+#: Kernels.get_AvxProblem
+msgid "the system did not allow running custom machine code"
+msgstr ""
+
+#. cs: program neběží na procesoru x86 nebo x64
+#: Kernels.get_AvxProblem
+msgid "the program is not running on an x86 or x64 processor"
+msgstr ""
+
+#. cs: Kontrolní výpočet při spuštění programu nevyšel správně
+#: Kernels.get_SelfTestError
+msgid "The check calculation at program start gave a wrong result"
+msgstr ""
+
+#. cs:  – zátěžový test procesoru a paměti pro stolní počítače i notebooky
+#: App.get_Title
+msgid " – CPU & RAM stress test for desktops and laptops"
+msgstr ""
+
+#. cs: Do zastavení
+#: MainForm.DurationName
+msgid "Until stopped"
+msgstr ""
+
+#. cs: 10 minut
+#: MainForm.DurationName
+msgid "10 minutes"
+msgstr ""
+
+#. cs: 30 minut
+#: MainForm.DurationName
+msgid "30 minutes"
+msgstr ""
+
+#. cs: 1 hodina
+#: MainForm.DurationName
+msgid "1 hour"
+msgstr ""
+
+#. cs: 3 hodiny
+#: MainForm.DurationName
+msgid "3 hours"
+msgstr ""
+
+#. cs: 8 hodin
+#: MainForm.DurationName
+msgid "8 hours"
+msgstr ""
+
+#. cs: Procesor i paměť
+#: MainForm.BuildUi MainForm.FitReport MainForm.StartTest MainForm.RunHeadline RunSummary.get_ModeName
+msgid "CPU and RAM"
+msgstr ""
+
+#. cs: Jen procesor
+#: MainForm.BuildUi
+msgid "CPU only"
+msgstr ""
+
+#. cs: Jen paměť RAM
+#: MainForm.BuildUi
+msgid "RAM only"
+msgstr ""
+
+#. cs: ►  Spustit test
+#: MainForm.BuildUi
+msgid "►  Start test"
+msgstr ""
+
+#. cs: ■  Zastavit
+#: MainForm.BuildUi
+msgid "■  Stop"
+msgstr ""
+
+#. cs: Co testovat:
+#: MainForm.BuildUi
+msgid "What to test:"
+msgstr ""
+
+#. cs: Doba testu:
+#: MainForm.BuildUi
+msgid "Duration:"
+msgstr ""
+
+#. cs: Vzhled okna: světlý, tmavý nebo podle systému
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr ""
+
+#. cs: Rozumím, skrýt
+#: MainForm.BuildUi
+msgid "Got it, hide"
+msgstr ""
+
+#. cs: Vytížení procesoru: měřím…
+#: MainForm.BuildUi
+msgid "CPU load: measuring…"
+msgstr ""
+
+#. cs: Paměť RAM: měřím…
+#: MainForm.BuildUi
+msgid "RAM: measuring…"
+msgstr ""
+
+#. cs: — frekvence v % maxima
+#: MainForm.BuildUi
+msgid "— frequency in % of peak"
+msgstr ""
+
+#. cs: Test
+#: MainForm.BuildUi
+msgid "Test"
+msgstr ""
+
+#. cs: Protokol
+#: MainForm.BuildUi Report.Build
+msgid "Log"
+msgstr ""
+
+#. cs: Co test umí a co ne
+#: MainForm.BuildUi
+msgid "What the test can and cannot do"
+msgstr ""
+
+#. cs: svobodný software (licence MIT), bez záruky
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr ""
+
+#. cs: Aktualizace ke stažení
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr ""
+
+#. cs: Web projektu (GitHub)
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr ""
+
+#. cs: Podpořit autora
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr ""
+
+#. cs: \n\nAdresa je zkopírovaná do schránky.
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr ""
+
+#. cs: Odkaz se nepodařilo otevřít:\n
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr ""
+
+#. cs: test ještě neběžel
+#: MainForm.FitReport MainForm.ShowIdle
+msgid "no test has run yet"
+msgstr ""
+
+#. cs: měřím…
+#: MainForm.FitReport MainForm.ShowSample
+msgid "measuring…"
+msgstr ""
+
+#. cs: Výsledek
+#: MainForm.FitReport MainForm.ShowIdle MainForm.UpdateRunDisplay Report.Build
+msgid "Result"
+msgstr ""
+
+#. cs: Připraven
+#: MainForm.FitReport MainForm.ShowIdle
+msgid "Ready"
+msgstr ""
+
+#. cs: Běží
+#: MainForm.FitReport MainForm.UpdateRunDisplay
+msgid "Running"
+msgstr ""
+
+#. cs: Chyby
+#: MainForm.FitReport MainForm.UpdateRunDisplay RunSummary.get_Word
+msgid "Errors"
+msgstr ""
+
+#. cs: Selhal
+#: MainForm.FitReport RunSummary.get_Word
+msgid "Failed"
+msgstr ""
+
+#. cs: Pozor
+#: MainForm.FitReport RunSummary.get_Word
+msgid "Caution"
+msgstr ""
+
+#. cs: Bez chyb
+#: MainForm.FitReport RunSummary.get_Word
+msgid "No errors"
+msgstr ""
+
+#. cs: Zastaveno
+#: MainForm.FitReport RunSummary.get_Word
+msgid "Stopped"
+msgstr ""
+
+#. cs: počítač není stabilní
+#: MainForm.FitReport MainForm.UpdateRunDisplay
+msgid "the computer is not stable"
+msgstr ""
+
+#. cs: Windows hlásí chyby WHEA
+#: MainForm.FitReport MainForm.UpdateRunDisplay
+msgid "Windows reports WHEA errors"
+msgstr ""
+
+#. cs: zatím bez chyb
+#: MainForm.FitReport MainForm.UpdateRunDisplay
+msgid "no errors so far"
+msgstr ""
+
+#. cs: procesor
+#: MainForm.FitReport MainForm.StartTest MainForm.RunHeadline RunSummary.get_ModeName
+msgid "CPU"
+msgstr ""
+
+#. cs: paměť RAM
+#: MainForm.FitReport MainForm.StartTest MainForm.RunHeadline RunSummary.get_ModeName Report.AppendSystem
+msgid "RAM"
+msgstr ""
+
+#. cs: Čas testu
+#: MainForm.FitReport MainForm.ShowIdle MainForm.UpdateRunDisplay
+msgid "Test time"
+msgstr ""
+
+#. cs: test neběží
+#: MainForm.FitReport MainForm.ShowIdle
+msgid "no test running"
+msgstr ""
+
+#. cs: doběhl celý
+#: MainForm.FitReport MainForm.ShowIdle
+msgid "ran to the end"
+msgstr ""
+
+#. cs: zastaven dřív
+#: MainForm.FitReport MainForm.ShowIdle
+msgid "stopped early"
+msgstr ""
+
+#. cs: do zastavení
+#: MainForm.FitReport MainForm.StartTest MainForm.UpdateRunDisplay
+msgid "until stopped"
+msgstr ""
+
+#. cs: zbývá {0}
+#: MainForm.FitReport MainForm.UpdateRunDisplay
+msgid "remaining {0}"
+msgstr ""
+
+#. cs: Nalezené chyby
+#: MainForm.FitReport MainForm.ShowIdle MainForm.SetErrorsTile
+msgid "Errors found"
+msgstr ""
+
+#. cs: Vytížení procesoru
+#: MainForm.FitReport MainForm.ShowSample Report.Build
+msgid "CPU load"
+msgstr ""
+
+#. cs: frekvence neznámá
+#: MainForm.FitReport MainForm.ShowSample
+msgid "frequency unknown"
+msgstr ""
+
+#. cs: Paměť RAM obsazena
+#: MainForm.FitReport MainForm.ShowSample
+msgid "RAM in use"
+msgstr ""
+
+#. cs: Teplota
+#: MainForm.FitReport MainForm.ShowSample Report.Build
+msgid "Temperature"
+msgstr ""
+
+#. cs: Windows ji neposkytuje
+#: MainForm.FitReport MainForm.ShowSample
+msgid "not provided by Windows"
+msgstr ""
+
+#. cs: tepelná zóna ACPI
+#: MainForm.FitReport MainForm.ShowSample
+msgid "ACPI thermal zone"
+msgstr ""
+
+#. cs: Střídavě: největší zahřátí a velká data (doporučeno)
+#: MainForm.BuildTestTab
+msgid "Alternating: maximum heat and large data (recommended)"
+msgstr ""
+
+#. cs: Největší zahřátí – malá data v mezipaměti procesoru
+#: MainForm.BuildTestTab
+msgid "Maximum heat – small data in the CPU cache"
+msgstr ""
+
+#. cs: Velká data – procesor, řadič paměti a RAM
+#: MainForm.BuildTestTab
+msgid "Large data – CPU, memory controller and RAM"
+msgstr ""
+
+#. cs: Lehká zátěž – jedno vlákno po druhém s pauzami (jen procesor)
+#: MainForm.BuildTestTab
+msgid "Light load – one thread at a time with pauses (CPU only)"
+msgstr ""
+
+#. cs: Všechna ({0})
+#: MainForm.BuildTestTab
+msgid "All ({0})"
+msgstr ""
+
+#. cs: Bez AVX: {0}.
+#: MainForm.BuildTestTab
+msgid "No AVX: {0}."
+msgstr ""
+
+#. cs: Zátěž používá instrukce AVX.
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions."
+msgstr ""
+
+#. cs: Zátěž používá instrukce AVX (32bitový program: lehčí).
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions (32-bit program: lighter)."
+msgstr ""
+
+#. cs: Zátěž procesoru:
+#: MainForm.BuildTestTab
+msgid "CPU load:"
+msgstr ""
+
+#. cs: Zatížit vláken:
+#: MainForm.BuildTestTab
+msgid "Threads to load:"
+msgstr ""
+
+#. cs: Zastavit při první chybě
+#: MainForm.BuildTestTab
+msgid "Stop at the first error"
+msgstr ""
+
+#. cs: Test skončí hned, jak najde první chybu procesoru nebo paměti. Hodí se při ladění nastavení: nemusíte čekat na konec testu.
+#: MainForm.BuildTestTab
+msgid "The test ends as soon as it finds the first CPU or RAM error. Useful when tuning settings: no need to wait for the end of the test."
+msgstr ""
+
+#. cs: Maximum
+#: MainForm.BuildTestTab
+msgid "Maximum"
+msgstr ""
+
+#. cs: Testovat paměti:
+#: MainForm.BuildTestTab
+msgid "Memory to test:"
+msgstr ""
+
+#. cs: Vytížení jednotlivých vláken procesoru (logických procesorů) za poslední minutu. Červeně se vyznačí vlákno, které spočítalo chybný výsledek.
+#: MainForm.BuildTestTab
+msgid "Load of the individual processor threads (logical processors) over the last minute. A thread that computed a wrong result is marked in red."
+msgstr ""
+
+#. cs: Otevřít složku s protokoly
+#: MainForm.BuildLogTab
+msgid "Open the log folder"
+msgstr ""
+
+#. cs: Uložit zprávu…
+#: MainForm.BuildLogTab
+msgid "Save report…"
+msgstr ""
+
+#. cs: Program je určený pro stolní počítače i notebooky s Windows.
+#: MainForm.AboutText
+msgid "The program is meant for desktops and laptops running Windows."
+msgstr ""
+
+#. cs: CO PROGRAM DĚLÁ
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM DOES"
+msgstr ""
+
+#. cs: Test procesoru: každé vlákno procesoru pořád dokola počítá úlohy, jejichž správný výsledek je předem známý, a každý výsledek kontroluje. Špatný výsledek znamená, že procesor – nebo jeho napájení, chlazení či nastavení v BIOSu – nepracuje spolehlivě. Zátěž používá instrukce AVX, celá čísla, plovoucí čárku i velké bloky dat a každé vlákno je připoutané ke svému jádru, takže program pozná, které jádro počítalo špatně.
+#: MainForm.AboutText
+msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
+msgstr ""
+
+#. cs: Test paměti: program zabere volnou paměť, zamkne ji, aby ji Windows neodložil na disk, a pořád dokola do ní zapisuje vzory (náhodná data, samé nuly a jedničky, šachovnici, kráčející bit, adresu jako data) a čte je zpět. U každé chyby zapíše adresu, co zapsal a co přečetl.
+#: MainForm.AboutText
+msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
+msgstr ""
+
+#. cs: Lehká zátěž (jedna z voleb zátěže procesoru): vlákna procesoru počítají jedno po druhém a mezi nimi jsou pauzy, kdy nepočítá nic. Počítač, který je nestabilní jen při lehké, měnící se zátěži – typicky po snížení napětí procesoru –, plnou zátěží často projde a chybu ukáže až tady. Tato zátěž procesor nezahřeje a plnou zátěž nenahrazuje.
+#: MainForm.AboutText
+msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
+msgstr ""
+
+#. cs: Po celou dobu sleduje, jestli Windows nezaznamenal hardwarovou chybu (události WHEA-Logger v systémovém protokolu).
+#: MainForm.AboutText
+msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
+msgstr ""
+
+#. cs: Sleduje také, jestli Windows nebo firmware počítače neomezují výkon procesoru (limit výkonu, záznam Kernel-Processor-Power 37) a jestli tepelná zóna nehlásí vysokou teplotu. Není to chyba, jen poznámka k výsledku: zátěž byla menší, nebo je potřeba zkontrolovat chlazení.
+#: MainForm.AboutText
+msgid "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check."
+msgstr ""
+
+#. cs: CO PROGRAM NEUMÍ
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM CANNOT DO"
+msgstr ""
+
+#. cs: Paměť, kterou právě používá Windows a spuštěné programy, otestovat nejde. Program proto prověří jen volnou část a před spuštěním ukáže, kolik procent instalované paměti to je. Pro konečný verdikt o vadném modulu použijte tester spouštěný z USB mimo Windows (například MemTest86 nebo Memtest86+) – ten vidí paměť celou.
+#: MainForm.AboutText
+msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
+msgstr ""
+
+#. cs: Adresa chyby paměti je adresa uvnitř tohoto programu. Na kterém modulu chyba leží, se z Windows bez ovladače zjistit nedá – testujte moduly po jednom.
+#: MainForm.AboutText
+msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
+msgstr ""
+
+#. cs: Teplotu jader procesoru Windows bez zvláštního ovladače neposkytuje. Program ukáže jen teplotu z tepelné zóny ACPI, pokud ji počítač má; na stolních počítačích většinou chybí. Teploty sledujte programem od výrobce desky nebo procesoru.
+#: MainForm.AboutText
+msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
+msgstr ""
+
+#. cs: Zátěž nepoužívá instrukce AVX-512.
+#: MainForm.AboutText
+msgid "The load does not use AVX-512 instructions."
+msgstr ""
+
+#. cs: V 32bitových Windows program otestuje najednou nejvýš asi 1 GB paměti – víc se do adresního prostoru 32bitového programu nevejde. Výpočty jsou tam také pomalejší, takže zátěž procesoru je o něco lehčí než v 64bitových Windows.
+#: MainForm.AboutText
+msgid "On 32-bit Windows the program tests at most about 1 GB of memory at once – no more fits into the address space of a 32-bit program. Calculations are also slower there, so the processor load is somewhat lighter than on 64-bit Windows."
+msgstr ""
+
+#. cs: NOTEBOOKY
+#: MainForm.AboutText
+msgid "LAPTOPS"
+msgstr ""
+
+#. cs: Připojte nabíječku. Na baterii procesor nejede naplno, takže test je mírnější, a baterie se rychle vybije. Program na běh z baterie upozorní.
+#: MainForm.AboutText
+msgid "Plug in the charger. On battery the processor does not run at full power, so the test is lighter, and the battery drains quickly. The program warns you when the computer runs on battery."
+msgstr ""
+
+#. cs: Notebook při plné zátěži běžně sníží frekvenci procesoru, aby se nepřehřál. Není to chyba – program pokles ukáže v grafu (oranžová čára) a zapíše do protokolu. Zátěž je pak ale menší.
+#: MainForm.AboutText
+msgid "Under full load a laptop commonly lowers the processor frequency to avoid overheating. That is not an error – the program shows the drop in the chart (orange line) and writes it to the log. The load is then lighter, though."
+msgstr ""
+
+#. cs: Položte notebook na pevnou podložku, aby měl volné větrací otvory.
+#: MainForm.AboutText
+msgid "Put the laptop on a hard surface so that its vents stay clear."
+msgstr ""
+
+#. cs: JAK ČÍST VÝSLEDEK
+#: MainForm.AboutText
+msgid "HOW TO READ THE RESULT"
+msgstr ""
+
+#. cs: Nalezená chyba je spolehlivý nález: bezchybný počítač tyto úlohy zvládne vždy.
+#: MainForm.AboutText
+msgid "An error found is a reliable finding: a sound computer always gets these tasks right."
+msgstr ""
+
+#. cs: Test bez chyb zvyšuje jistotu, ale stabilitu nedokazuje. Výsledek proto zní „V tomto testu nebyly nalezeny chyby“ a uvádí rozsah testu: jak dlouho běžel, kolik vláken zatížil, jakou zátěží a kolik paměti prověřil. Čím déle běží, tím víc vypovídá; po výměně modulů nebo procesoru a po zapnutí XMP/EXPO jej nechte běžet několik hodin.
+#: MainForm.AboutText
+msgid "A test without errors raises confidence but does not prove stability. The result therefore reads “No errors found in this test” and states the scope of the test: how long it ran, how many threads it loaded, with which load and how much memory it checked. The longer it runs, the more it tells; after replacing modules or the processor and after enabling XMP/EXPO, let it run for several hours."
+msgstr ""
+
+#. cs: Když počítač během testu zamrzne, restartuje se nebo ukáže modrou obrazovku, je to také výsledek: stabilní není. Protokol se ukládá průběžně a program při příštím spuštění oznámí, kdy test skončil.
+#: MainForm.AboutText
+msgid "If the computer freezes, restarts or shows a blue screen during the test, that is a result too: it is not stable. The log is saved continuously and the program tells you at its next start when the test broke off."
+msgstr ""
+
+#. cs: Procesor: 
+#: MainForm.LogStartup
+msgid "Processor: "
+msgstr ""
+
+#. cs: Paměť: 
+#: MainForm.LogStartup
+msgid "Memory: "
+msgstr ""
+
+#. cs: {0} instalováno, {1} dostupno pro Windows
+#: MainForm.LogStartup Report.AppendSystem
+msgid "{0} installed, {1} usable by Windows"
+msgstr ""
+
+#. cs: Systém: 
+#: MainForm.LogStartup
+msgid "System: "
+msgstr ""
+
+#. cs: Program: 
+#: MainForm.LogStartup
+msgid "Program: "
+msgstr ""
+
+#. cs: Zátěž AVX: není k dispozici – {0}
+#: MainForm.LogStartup
+msgid "AVX load: not available – {0}"
+msgstr ""
+
+#. cs: Zátěž AVX: k dispozici
+#: MainForm.LogStartup
+msgid "AVX load: available"
+msgstr ""
+
+#. cs: VÝVOJOVÉ PŘEPÍNAČE při spuštění programu: 
+#: MainForm.LogStartup MainForm.StartTest
+msgid "DEVELOPMENT SWITCHES at program start: "
+msgstr ""
+
+#. cs: Minulý test{0} neskončil řádně. Spuštěn {1}, poslední známka běhu {2} – po {3} testu.
+#: MainForm.UnfinishedText
+msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
+msgstr ""
+
+#. cs: Windows si zapsal: 
+#: MainForm.UnfinishedText MainForm.ReportUnfinished
+msgid "Windows logged: "
+msgstr ""
+
+#. cs: … a další záznamy, viz protokol.
+#: MainForm.UnfinishedText
+msgid "… and more records, see the log."
+msgstr ""
+
+#. cs: Protokol toho testu: 
+#: MainForm.UnfinishedText
+msgid "Log of that test: "
+msgstr ""
+
+#. cs: Windows se od té doby nerestartoval: program byl ukončen násilím nebo sám spadl, počítač běžel dál.
+#: MainForm.RebootText
+msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
+msgstr ""
+
+#. cs: Test ale běžel na baterii – příčinou může být i vybitá baterie.
+#: MainForm.RebootText
+msgid "The test ran on battery, though – a drained battery may also be the cause."
+msgstr ""
+
+#. cs: Windows od té doby startoval znovu a zapsal si neočekávané vypnutí nebo pád systému: počítač během testu nejspíš zamrzl, sám se restartoval nebo přišel o napájení. To je známka, že není stabilní.
+#: MainForm.RebootText
+msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
+msgstr ""
+
+#. cs: Windows od té doby startoval znovu; co si o tom zapsal, se právě zjišťuje.
+#: MainForm.RebootText
+msgid "Windows has started again since then; what it logged about that is being looked up."
+msgstr ""
+
+#. cs: Windows od té doby startoval znovu. Protokol událostí Windows se nepodařilo přečíst, takže nejde poznat, jestli byl počítač vypnut řádně, nebo během testu zamrzl či spadl – to druhé by znamenalo, že není stabilní.
+#: MainForm.RebootText
+msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
+msgstr ""
+
+#. cs: Windows od té doby startoval znovu, ale neočekávané vypnutí ani pád systému si nezapsal: program byl nejspíš ukončen a počítač potom vypnut nebo restartován řádně. O stabilitě počítače to samo nic neříká.
+#: MainForm.RebootText
+msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
+msgstr ""
+
+#. cs: Procesor počítá špatně už bez zátěže, nebo program tento procesor nepodporuje.
+#: MainForm.UpdateBanner
+msgid "The processor computes wrongly even without load, or the program does not support this processor."
+msgstr ""
+
+#. cs: Počítač běží na baterii. Připojte nabíječku: na baterii procesor nejede naplno, takže test je mírnější, a baterie se rychle vybije.
+#: MainForm.UpdateBanner
+msgid "The computer is running on battery. Plug in the charger: on battery the processor does not run at full power, so the test is lighter, and the battery drains quickly."
+msgstr ""
+
+#. cs: = {0} % z instalovaných {1}   ·   volných je teď {2}
+#: MainForm.UpdateRamLabel
+msgid "= {0} % of the installed {1}   ·   free right now: {2}"
+msgstr ""
+
+#. cs: Pozor: zůstane volných méně než doporučená rezerva {0}. Windows a ostatní programy mohou během testu přestat reagovat.
+#: MainForm.UpdateRamLabel
+msgid "Caution: less than the recommended reserve of {0} will stay free. Windows and other programs may stop responding during the test."
+msgstr ""
+
+#. cs: Najednou lze otestovat nejvýš {0}: program běží jako 32bitový a pro sebe i pro testovanou paměť má jen {1} adres. V 64bitových Windows toto omezení není.
+#: MainForm.UpdateRamLabel
+msgid "At most {0} can be tested at once: the program runs as 32-bit, with only {1} of addresses for itself and the tested memory. 64-bit Windows has no such limit."
+msgstr ""
+
+#. cs: Rezerva {0} zůstane volná, aby Windows a ostatní programy během testu nepřestaly reagovat. Paměť, kterou právě používají, otestovat nejde.
+#: MainForm.UpdateRamLabel
+msgid "A reserve of {0} stays free so that Windows and other programs keep responding during the test. Memory they are using right now cannot be tested."
+msgstr ""
+
+#. cs:  Kvůli rezervě zůstává obsazení paměti během testu pod 100 %.
+#: MainForm.UpdateRamLabel
+msgid " Because of the reserve, memory in use stays below 100 % during the test."
+msgstr ""
+
+#. cs: Protokol každého testu se průběžně ukládá do složky: 
+#: MainForm.UpdateButtons
+msgid "The log of every test is saved as it runs to the folder: "
+msgstr ""
+
+#. cs: Protokol tohoto testu se průběžně ukládá do: 
+#: MainForm.UpdateButtons
+msgid "The log of this test is being saved to: "
+msgstr ""
+
+#. cs: Zvolte, co testovat a jak dlouho, a stiskněte Spustit test.
+#: MainForm.ShowIdle
+msgid "Choose what to test and for how long, then press Start test."
+msgstr ""
+
+#. cs: procesor {0} · paměť {1} · WHEA {2}
+#: MainForm.SetErrorsTile
+msgid "CPU {0} · RAM {1} · WHEA {2}"
+msgstr ""
+
+#. cs: Test paměti: {0} ({1} % instalované)   ·   úplných průchodů {2}   ·   zapsáno a ověřeno {3}   ·   chyb {4}
+#: MainForm.RamSummaryLine
+msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
+msgstr ""
+
+#. cs: Paměťové moduly: 
+#: MainForm.OnUiTick
+msgid "Memory modules: "
+msgstr ""
+
+#. cs: ⚠  Počítač přešel na baterii{0}. Na baterii procesor nejede naplno a test ji rychle vybije – připojte nabíječku.
+#: MainForm.CheckPower
+msgid "⚠  The computer switched to battery{0}. On battery the processor does not run at full power and the test drains it quickly – plug in the charger."
+msgstr ""
+
+#. cs: Nabíječka je znovu připojena.
+#: MainForm.CheckPower
+msgid "The charger is connected again."
+msgstr ""
+
+#. cs: ▼  Frekvence procesoru klesla na {0}, tedy na {1} % nejvyšší hodnoty v tomto testu ({2}). Procesor snižuje výkon podle teploty a napájení; u notebooků je to běžné. Není to chyba, jen je zátěž menší.
+#: MainForm.TrackFrequency
+msgid "▼  The processor frequency fell to {0}, that is to {1} % of the highest value in this test ({2}). The processor reduces its power according to temperature and power supply; this is common on laptops. It is not an error, the load is just lighter."
+msgstr ""
+
+#. cs: Další poklesy se už nezapisují.
+#: MainForm.TrackFrequency
+msgid "Further drops are no longer logged."
+msgstr ""
+
+#. cs: ▲  Frekvence procesoru se vrátila na {0}.
+#: MainForm.TrackFrequency
+msgid "▲  The processor frequency is back at {0}."
+msgstr ""
+
+#. cs: ▼  Výkon procesoru je omezen na {0} % jmenovitého (údaj Windows „% Performance Limit“). Omezuje ho firmware počítače kvůli teplotě nebo napájení, případně plán napájení Windows. Není to chyba, jen je zátěž menší.
+#: MainForm.TrackLimit
+msgid "▼  The processor performance is limited to {0} % of nominal (the Windows “% Performance Limit” figure). It is limited by the computer's firmware because of temperature or power supply, or by the Windows power plan. It is not an error, the load is just lighter."
+msgstr ""
+
+#. cs: Další omezení výkonu se už nezapisují.
+#: MainForm.TrackLimit
+msgid "Further performance limits are no longer logged."
+msgstr ""
+
+#. cs: ▲  Omezení výkonu procesoru skončilo.
+#: MainForm.TrackLimit
+msgid "▲  The limit on processor performance has ended."
+msgstr ""
+
+#. cs: [uměle vložený záznam]
+#: MainForm.OnSample
+msgid "[made-up record]"
+msgstr ""
+
+#. cs: ▲  Tepelná zóna počítače hlásí {0} °C. Počítač je hodně zahřátý – zkontrolujte chlazení. Program sám test kvůli teplotě nezastaví.
+#: MainForm.OnSample
+msgid "▲  The computer's thermal zone reports {0} °C. The computer is very hot – check the cooling. The program itself does not stop the test because of temperature."
+msgstr ""
+
+#. cs: Vytížení procesoru: {0} %
+#: MainForm.ShowSample
+msgid "CPU load: {0} %"
+msgstr ""
+
+#. cs: frekvence {0}
+#: MainForm.ShowSample
+msgid "frequency {0}"
+msgstr ""
+
+#. cs: (jmenovitá {0})
+#: MainForm.ShowSample
+msgid "(nominal {0})"
+msgstr ""
+
+#. cs: {0} % nejvyšší v tomto testu
+#: MainForm.ShowSample
+msgid "{0} % of the highest in this test"
+msgstr ""
+
+#. cs: {0} % maxima
+#: MainForm.ShowSample
+msgid "{0} % of peak"
+msgstr ""
+
+#. cs: limit výkonu {0} %
+#: MainForm.ShowSample
+msgid "performance limit {0} %"
+msgstr ""
+
+#. cs: Paměť RAM: obsazeno {0} % ({1} z {2})
+#: MainForm.ShowSample
+msgid "RAM: in use {0} % ({1} of {2})"
+msgstr ""
+
+#. cs: z toho test drží {0}
+#: MainForm.ShowSample
+msgid "of which the test holds {0}"
+msgstr ""
+
+#. cs: v testu {0}
+#: MainForm.ShowSample
+msgid "testing {0}"
+msgstr ""
+
+#. cs: volných {0} z {1}
+#: MainForm.ShowSample
+msgid "free {0} of {1}"
+msgstr ""
+
+#. cs: Na test paměti není dost volné paměti. Zavřete ostatní programy a zkuste to znovu.
+#: MainForm.StartTest
+msgid "There is not enough free memory for the memory test. Close other programs and try again."
+msgstr ""
+
+#. cs:  – protokol testu
+#: MainForm.StartTest
+msgid " – test log"
+msgstr ""
+
+#. cs: Spuštěn test: 
+#: MainForm.StartTest
+msgid "Test started: "
+msgstr ""
+
+#. cs: doba {0}
+#: MainForm.StartTest
+msgid "duration {0}"
+msgstr ""
+
+#. cs: Pozor: protokol se nepodařilo založit na disku ({0}). Kdyby počítač během testu zamrzl, program to příště nepozná.
+#: MainForm.StartTest
+msgid "Caution: the log could not be created on disk ({0}). If the computer freezes during the test, the program will not be able to tell next time."
+msgstr ""
+
+#. cs: Volba „Zastavit při první chybě“ je zapnuta: test skončí hned po první chybě procesoru nebo paměti.
+#: MainForm.StartTest
+msgid "The “Stop at the first error” option is on: the test ends right after the first CPU or RAM error."
+msgstr ""
+
+#. cs: ⚠  Windows tomuto programu dovolují běžet jen na {0} z {1} vláken procesoru (omezená afinita procesu). Test zatíží jen ta; ostatní zůstanou neotestovaná.
+#: MainForm.StartTest
+msgid "⚠  Windows lets this program run on only {0} of {1} processor threads (restricted process affinity). The test loads only those; the others stay untested."
+msgstr ""
+
+#. cs: Napájení: 
+#: MainForm.StartTest
+msgid "Power: "
+msgstr ""
+
+#. cs: na baterii procesor nejede naplno, test je mírnější
+#: MainForm.StartTest
+msgid "on battery the processor does not run at full power, the test is lighter"
+msgstr ""
+
+#. cs: VÝVOJOVÝ PŘEPÍNAČ --simbattery: program se chová, jako by počítač běžel na baterii.
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simbattery: the program behaves as if the computer ran on battery."
+msgstr ""
+
+#. cs: VÝVOJOVÝ PŘEPÍNAČ --simthrottle: po {0} s se uměle sníží naměřená frekvence i limit výkonu procesoru na 60 %, teplota se nastaví nad 90 °C a vloží se jeden záznam o omezení firmwarem.
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simthrottle: after {0} s the measured processor frequency and performance limit are artificially lowered to 60 %, the temperature is set above 90 °C and one firmware-limit record is made up."
+msgstr ""
+
+#. cs: VÝVOJOVÝ PŘEPÍNAČ --inject: po {0} s bude uměle změněn jeden výsledek výpočtu a jeden bit v paměti, aby se ukázalo, že je test odhalí.
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --inject: after {0} s one calculation result and one bit in memory will be changed artificially to show that the test detects them."
+msgstr ""
+
+#. cs: Test procesoru: 
+#: MainForm.StartTest
+msgid "CPU test: "
+msgstr ""
+
+#. cs: {0} z {1}
+#: MainForm.StartTest Report.Build
+msgid "{0} of {1}"
+msgstr ""
+
+#. cs: bez AVX ({0})
+#: MainForm.StartTest
+msgid "without AVX ({0})"
+msgstr ""
+
+#. cs: s instrukcemi AVX
+#: MainForm.StartTest
+msgid "with AVX instructions"
+msgstr ""
+
+#. cs: velká data {0} na vlákno
+#: MainForm.StartTest
+msgid "large data {0} per thread"
+msgstr ""
+
+#. cs: Test paměti: 
+#: MainForm.StartTest
+msgid "RAM test: "
+msgstr ""
+
+#. cs: {0} = {1} % instalované paměti, {2}; volných bylo {3}, rezerva {4}
+#: MainForm.StartTest
+msgid "{0} = {1} % of installed memory, {2}; free memory was {3}, reserve {4}"
+msgstr ""
+
+#. cs: Program běží jako 32bitový: do jeho adresního prostoru ({0}) se vejde nejvýš {1} testované paměti.
+#: MainForm.StartTest
+msgid "The program runs as 32-bit: its address space ({0}) has room for at most {1} of tested memory."
+msgstr ""
+
+#. cs: Sledování hardwarových chyb Windows (WHEA) se nepodařilo spustit: 
+#: MainForm.StartWheaWatch
+msgid "Watching for Windows hardware errors (WHEA) could not be started: "
+msgstr ""
+
+#. cs: ⚠  Počítač během testu spal: {0}. Tato doba se do času testu nepočítá; test pokračuje.
+#: MainForm.CheckSleep
+msgid "⚠  The computer was asleep during the test: {0}. That time is not counted in the test time; the test continues."
+msgstr ""
+
+#. cs: [uměle vložená chyba]
+#: MainForm.CpuErrorText MainForm.RamErrorText
+msgid "[artificially injected error]"
+msgstr ""
+
+#. cs: ✖  CHYBA VE VELKÝCH DATECH – vlákno na {0}: neshod v bloku: {1}, první na pozici {2}: správně {3}, přečteno {4}. Příčinou může být jádro procesoru, řadič paměti i sama paměť RAM.
+#: MainForm.CpuErrorText
+msgid "✖  ERROR IN LARGE DATA – thread on {0}: mismatches in the block: {1}, the first at position {2}: expected {3}, read {4}. The cause may be the processor core, the memory controller or the RAM itself."
+msgstr ""
+
+#. cs: ✖  CHYBA PROCESORU – {0}: výpočet „{1}“ vyšel špatně – správně {2}, vyšlo {3}
+#: MainForm.CpuErrorText
+msgid "✖  CPU ERROR – {0}: the “{1}” calculation gave a wrong result – expected {2}, got {3}"
+msgstr ""
+
+#. cs: jiná hodnota {0}
+#: MainForm.RamErrorText
+msgid "a different value {0}"
+msgstr ""
+
+#. cs: znovu stejná chyba
+#: MainForm.RamErrorText
+msgid "the same error again"
+msgstr ""
+
+#. cs: už správná hodnota
+#: MainForm.RamErrorText
+msgid "the correct value now"
+msgstr ""
+
+#. cs: ✖  CHYBA PAMĚTI – adresa {0}: zapsáno {1}, přečteno {2}, liší se bity: {3}; vzor „{4}“, průchod {5}, vlákno {6}; při druhém čtení {7}
+#: MainForm.RamErrorText
+msgid "✖  RAM ERROR – address {0}: written {1}, read {2}, differing bits: {3}; pattern “{4}”, pass {5}, thread {6}; on the second read {7}"
+msgstr ""
+
+#. cs: Zastavuji test a uvolňuji paměť…
+#: MainForm.BeginStop
+msgid "Stopping the test and releasing memory…"
+msgstr ""
+
+#. cs: {0} (jádro {1})
+#: MainForm.CoreName
+msgid "{0} (core {1})"
+msgstr ""
+
+#. cs: Další chyby téhož vlákna procesoru se už nevypisují, jen počítají.
+#: MainForm.DrainErrors
+msgid "Further errors of the same processor thread are no longer listed, only counted."
+msgstr ""
+
+#. cs: Další chyby paměti se už nevypisují, jen počítají.
+#: MainForm.DrainErrors
+msgid "Further memory errors are no longer listed, only counted."
+msgstr ""
+
+#. cs: ⚠  WINDOWS ZAZNAMENAL HARDWAROVOU CHYBU – 
+#: MainForm.DrainErrors
+msgid "⚠  WINDOWS LOGGED A HARDWARE ERROR – "
+msgstr ""
+
+#. cs: ▼  WINDOWS ZAPSAL OMEZENÍ PROCESORU – 
+#: MainForm.DrainErrors
+msgid "▼  WINDOWS LOGGED A PROCESSOR LIMIT – "
+msgstr ""
+
+#. cs: Další takové záznamy se už nevypisují, jen počítají.
+#: MainForm.DrainErrors
+msgid "Further such records are no longer listed, only counted."
+msgstr ""
+
+#. cs: Paměť přidělena: {0}, z toho zamknuto v RAM {1} (trvalo to {2} s)
+#: MainForm.LogRunNotes
+msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
+msgstr ""
+
+#. cs: Windows přidělil méně paměti, než bylo požadováno
+#: MainForm.LogRunNotes
+msgid "Windows provided less memory than requested"
+msgstr ""
+
+#. cs: Program běží jako 32bitový a víc se do jeho adresního prostoru nevešlo; testuje se to, co přiděleno bylo.
+#: MainForm.LogRunNotes
+msgid "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested."
+msgstr ""
+
+#. cs: Část paměti se nepodařilo zamknout
+#: MainForm.LogRunNotes
+msgid "Part of the memory could not be locked"
+msgstr ""
+
+#. cs: Windows ji může během testu odložit na disk; test pak poběží pomaleji a zatíží i disk.
+#: MainForm.LogRunNotes
+msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
+msgstr ""
+
+#. cs: Některé vlákno testu se nepodařilo připoutat k jeho procesoru; chybu pak nelze spolehlivě připsat konkrétnímu jádru.
+#: MainForm.LogRunNotes
+msgid "A test thread could not be pinned to its processor; an error then cannot be reliably attributed to a specific core."
+msgstr ""
+
+#. cs: Na velká data se nepodařilo získat paměť; vlákno počítá jen úlohy s malými daty.
+#: MainForm.LogRunNotes
+msgid "Memory for the large data could not be obtained; the thread computes only the small-data tasks."
+msgstr ""
+
+#. cs: Běží test ({0}):  {1}, do zastavení
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1}, until stopped"
+msgstr ""
+
+#. cs: Běží test ({0}):  {1} z {2}
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1} of {2}"
+msgstr ""
+
+#. cs: ✖ NALEZENY CHYBY – procesor: {0}, paměť: {1}
+#: MainForm.UpdateRunDisplay
+msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
+msgstr ""
+
+#. cs: ⚠ Windows zaznamenal hardwarové chyby (WHEA): {0}
+#: MainForm.UpdateRunDisplay
+msgid "⚠ Windows logged hardware errors (WHEA): {0}"
+msgstr ""
+
+#. cs: lehká zátěž, pauza
+#: MainForm.UpdateRunDisplay
+msgid "light load, pause"
+msgstr ""
+
+#. cs: lehká zátěž, počítá {0}
+#: MainForm.UpdateRunDisplay
+msgid "light load, {0} is computing"
+msgstr ""
+
+#. cs: největší zahřátí
+#: MainForm.UpdateRunDisplay
+msgid "maximum heat"
+msgstr ""
+
+#. cs: velká data
+#: MainForm.UpdateRunDisplay
+msgid "large data"
+msgstr ""
+
+#. cs: Test procesoru: {0}, právě {1}   ·   ověřených výpočtů {2}   ·   chyb {3}
+#: MainForm.UpdateRunDisplay
+msgid "CPU test: {0}, now {1}   ·   verified calculations {2}   ·   errors {3}"
+msgstr ""
+
+#. cs: Test paměti: zabírám paměť… {0} z {1}
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: taking memory… {0} of {1}"
+msgstr ""
+
+#. cs: Test paměti: {0} ({1} % instalované)   ·   průchod {2}, krok {3}: {4}   ·   zapsáno a ověřeno {5}   ·   {6} GB/s   ·   chyb {7}
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: {0} ({1} % of installed)   ·   pass {2}, step {3}: {4}   ·   written and verified {5}   ·   {6} GB/s   ·   errors {7}"
+msgstr ""
+
+#. cs: Stav po {0}:
+#: MainForm.LogStatus
+msgid "Status after {0}:"
+msgstr ""
+
+#. cs: vytížení procesoru {0} %
+#: MainForm.LogStatus
+msgid "CPU load {0} %"
+msgstr ""
+
+#. cs: paměť obsazena z {0} %
+#: MainForm.LogStatus
+msgid "memory in use {0} %"
+msgstr ""
+
+#. cs: teplota {0} °C
+#: MainForm.LogStatus
+msgid "temperature {0} °C"
+msgstr ""
+
+#. cs: teplota není k dispozici
+#: MainForm.LogStatus
+msgid "temperature not available"
+msgstr ""
+
+#. cs: procesor: ověřeno výpočtů {0}, chyb {1}
+#: MainForm.LogStatus
+msgid "CPU: verified {0} calculations, errors {1}"
+msgstr ""
+
+#. cs: paměť: průchod {0}, krok {1}, ověřeno {2}, chyb {3}
+#: MainForm.LogStatus
+msgid "RAM: pass {0}, step {1}, verified {2}, errors {3}"
+msgstr ""
+
+#. cs: paměť: přiděluje se, chyb {0}
+#: MainForm.LogStatus
+msgid "RAM: being allocated, errors {0}"
+msgstr ""
+
+#. cs: Test našel chybu a zastavuje se, protože je zapnuta volba „Zastavit při první chybě“.
+#: MainForm.TickRun
+msgid "The test found an error and is stopping, because the “Stop at the first error” option is on."
+msgstr ""
+
+#. cs: Test skončil.
+#: MainForm.Finish
+msgid "The test has ended."
+msgstr ""
+
+#. cs: Procesor: ověřených výpočtů {0}, chyb {1}
+#: MainForm.Finish
+msgid "CPU: calculations verified {0}, errors {1}"
+msgstr ""
+
+#. cs: chybující vlákna: {0}
+#: MainForm.Finish
+msgid "failing threads: {0}"
+msgstr ""
+
+#. cs: Paměť: testováno {0}, úplných průchodů {1}, zapsáno a ověřeno {2}, chyb {3}
+#: MainForm.Finish
+msgid "RAM: tested {0}, complete passes {1}, written and verified {2}, errors {3}"
+msgstr ""
+
+#. cs: lišící se bity: {0}
+#: MainForm.Finish Report.Build
+msgid "differing bits: {0}"
+msgstr ""
+
+#. cs: Vytížení procesoru průměrně {0} %
+#: MainForm.Finish
+msgid "Average CPU load {0} %"
+msgstr ""
+
+#. cs: teplota nejvýše {0} °C
+#: MainForm.Finish
+msgid "temperature at most {0} °C"
+msgstr ""
+
+#. cs: teplotu Windows neposkytuje
+#: MainForm.Finish
+msgid "temperature not provided by Windows"
+msgstr ""
+
+#. cs: události WHEA: {0}
+#: MainForm.Finish
+msgid "WHEA events: {0}"
+msgstr ""
+
+#. cs: VÝVOJOVÝ PŘEPÍNAČ --stopafter: od pokynu Zastavit do konce testu a uvolnění paměti uplynulo {0} ms
+#: MainForm.Finish
+msgid "DEVELOPMENT SWITCH --stopafter: from the Stop command to the end of the test and release of memory it took {0} ms"
+msgstr ""
+
+#. cs: Složku se nepodařilo otevřít: 
+#: MainForm.OpenLogFolder
+msgid "The folder could not be opened: "
+msgstr ""
+
+#. cs: Textový soubor (*.txt)|*.txt
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr ""
+
+#. cs: Zprávu se nepodařilo uložit: 
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr ""
+
+#. cs: Probíhá test. Opravdu jej chcete ukončit a zavřít program?
+#: MainForm.OnClosing
+msgid "A test is running. Do you really want to stop it and close the program?"
+msgstr ""
+
+#. cs: Program byl zavřen během testu.
+#: MainForm.OnClosing
+msgid "The program was closed during the test."
+msgstr ""
+
+#. cs: Windows se vypíná nebo odhlašuje uživatele – test byl ukončen.
+#: MainForm.OnClosing
+msgid "Windows is shutting down or signing the user out – the test was ended."
+msgstr ""
+
+#. cs: Protokol událostí Windows se nepodařilo přečíst – hardwarové chyby (WHEA) nebude možné sledovat.
+#: MainForm.LogStartup
+msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
+msgstr ""
+
+#. cs: Windows za posledních 30 dní nezaznamenal žádnou hardwarovou chybu (WHEA).
+#: MainForm.LogStartup
+msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
+msgstr ""
+
+#. cs: Pozor: Windows za posledních 30 dní zaznamenal hardwarové chyby (WHEA): {0}, poslední {1}.
+#: MainForm.LogStartup
+msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
+msgstr ""
+
+#. cs: počítač běží na baterii
+#: Power.Describe
+msgid "the computer runs on battery"
+msgstr ""
+
+#. cs: nabíječka připojena
+#: Power.Describe
+msgid "charger connected"
+msgstr ""
+
+#. cs: (baterie {0} %)
+#: Power.Describe
+msgid "(battery {0} %)"
+msgstr ""
+
+#. cs: hlásí procesor (kontrola stroje)
+#: EventNote.get_WheaSource
+msgid "reported by the processor (machine check)"
+msgstr ""
+
+#. cs: paměť
+#: EventNote.get_WheaSource
+msgid "memory"
+msgstr ""
+
+#. cs: obvykle sběrnice PCI Express nebo zařízení na ní, ne procesor ani paměť
+#: EventNote.get_WheaSource
+msgid "usually the PCI Express bus or a device on it, not the processor or the memory"
+msgstr ""
+
+#. cs: hardwarová chyba (WHEA-Logger, událost {0})
+#: EventNote.Describe
+msgid "hardware error (WHEA-Logger, event {0})"
+msgstr ""
+
+#. cs: firmware počítače omezuje rychlost procesoru (Kernel-Processor-Power 37)
+#: EventNote.Describe
+msgid "the computer's firmware is limiting the processor speed (Kernel-Processor-Power 37)"
+msgstr ""
+
+#. cs: počítač se restartoval bez řádného vypnutí (Kernel-Power 41)
+#: EventNote.Describe
+msgid "the computer restarted without a clean shutdown (Kernel-Power 41)"
+msgstr ""
+
+#. cs: pád systému – modrá obrazovka (BugCheck 1001)
+#: EventNote.Describe
+msgid "system crash – blue screen (BugCheck 1001)"
+msgstr ""
+
+#. cs: předchozí vypnutí systému bylo neočekávané (EventLog 6008)
+#: EventNote.Describe
+msgid "the previous system shutdown was unexpected (EventLog 6008)"
+msgstr ""
+
+#. cs: (kód {0})
+#: Native.ErrorText
+msgid "(code {0})"
+msgstr ""
+
+#. cs: vlákno
+#: Fmt.Threads
+msgid "thread"
+msgstr ""
+
+#. cs: vláken
+#: Fmt.Threads
+msgid "threads"
+msgstr ""
+
+#. cs: vlákna
+#: Fmt.Threads
+msgid "threads (form for 2 to 4, if the language has one)"
+msgstr ""
+
+#. cs: jádro
+#: Fmt.Cores
+msgid "core"
+msgstr ""
+
+#. cs: jader
+#: Fmt.Cores
+msgid "cores"
+msgstr ""
+
+#. cs: jádra
+#: Fmt.Cores
+msgid "cores (form for 2 to 4, if the language has one)"
+msgstr ""
+
+#. cs: ✖  CHYBA PROGRAMU – program končí: 
+#: Program.Crash
+msgid "✖  PROGRAM ERROR – the program is closing: "
+msgstr ""
+
+#. cs: V programu nastala neočekávaná chyba a program se ukončí.
+#: Program.Crash
+msgid "An unexpected error occurred in the program and it will close."
+msgstr ""
+
+#. cs: Nejspíš jde o chybu programu, ale způsobit ji může i nestabilní počítač. Pokud právě běžel test, jeho protokol zůstal na disku a program při příštím spuštění ohlásí, že test neskončil.
+#: Program.Crash
+msgid "This is most likely a fault of the program, but an unstable computer can cause it too. If a test was running, its log stays on disk and the program will report at its next start that the test did not finish."
+msgstr ""
+
+#. cs: Výkon procesoru byl během testu omezen až na {0} % jmenovitého (asi {1} s): omezoval ho firmware počítače kvůli teplotě nebo napájení, případně plán napájení Windows, takže zátěž byla menší.
+#: RunSummary.get_HeatNotes
+msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
+msgstr ""
+
+#. cs: Windows během testu zapsal, že firmware počítače omezuje rychlost procesoru (záznamů: {0}) – typicky kvůli přehřívání nebo slabému napájení.
+#: RunSummary.get_HeatNotes
+msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
+msgstr ""
+
+#. cs: Tepelná zóna počítače hlásila až {0} °C: počítač se při testu hodně zahřál, zkontrolujte chlazení.
+#: RunSummary.get_HeatNotes
+msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
+msgstr ""
+
+#. cs: Windows hlásil limit výkonu procesoru až {0} % jmenovitého; pod 100 % byl asi {1} s.
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
+msgstr ""
+
+#. cs: Windows po celý test hlásil limit výkonu procesoru 100 %.
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit of 100 % for the whole test."
+msgstr ""
+
+#. cs: Záznamy Windows o omezení rychlosti procesoru firmwarem (událost 37): {0}.
+#: RunSummary.get_LimitText
+msgid "Windows records of the firmware limiting the processor speed (event 37): {0}."
+msgstr ""
+
+#. cs: Počítač během testu spal ({0}); tato doba se do času testu nepočítá.
+#: RunSummary.get_Conditions
+msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
+msgstr ""
+
+#. cs: Část testované paměti ({0}) se nepodařilo zamknout v RAM, takže ji Windows mohl během testu odkládat na disk – test paměti byl slabší, než má být.
+#: RunSummary.get_Conditions
+msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
+msgstr ""
+
+#. cs: Test běžel na baterii, kdy procesor nejede naplno – zopakujte jej s připojenou nabíječkou.
+#: RunSummary.get_Conditions
+msgid "The test ran on battery, when the processor does not run at full power – repeat it with the charger plugged in."
+msgstr ""
+
+#. cs: Frekvence procesoru během testu klesla až na {0} % nejvyšší hodnoty: procesor snižoval výkon podle teploty a napájení, takže zátěž byla menší. U notebooků je to běžné.
+#: RunSummary.get_Conditions
+msgid "During the test the processor frequency fell to {0} % of its highest value: the processor reduced its power according to temperature and power supply, so the load was lighter. This is common on laptops."
+msgstr ""
+
+#. cs: z toho ve velkých datech {0} (příčinou může být i paměť RAM nebo její řadič)
+#: RunSummary.BigErrorsNote
+msgid "of these in the large data {0} (the cause may also be the RAM or the memory controller)"
+msgstr ""
+
+#. cs: frekvence {0} – {1}
+#: RunSummary.get_FrequencyNote
+msgid "frequency {0} – {1}"
+msgstr ""
+
+#. cs: (pokles na {0} % nejvyšší hodnoty)
+#: RunSummary.get_FrequencyNote
+msgid "(fell to {0} % of the highest value)"
+msgstr ""
+
+#. cs: hodnota se za celý test nezměnila, nejspíš to není skutečné čidlo
+#: RunSummary.get_FrozenNote
+msgid "the value did not change during the whole test, so it is probably not a real sensor"
+msgstr ""
+
+#. cs: Test běžel {0} (bez časového omezení).
+#: RunSummary.get_Scope
+msgid "The test ran for {0} (no time limit)."
+msgstr ""
+
+#. cs: Test běžel celou nastavenou dobu {0}.
+#: RunSummary.get_Scope
+msgid "The test ran for the whole set time of {0}."
+msgstr ""
+
+#. cs: Test běžel {0} z nastavených {1}.
+#: RunSummary.get_Scope
+msgid "The test ran for {0} of the {1} set."
+msgstr ""
+
+#. cs: Zastavil se sám hned po první chybě, protože byla zapnuta volba „Zastavit při první chybě“.
+#: RunSummary.get_Scope
+msgid "It stopped by itself right after the first error, because the “Stop at the first error” option was on."
+msgstr ""
+
+#. cs: Procesor: zatíženo {0} z {1} vláken, zátěž: {2}, bez instrukcí AVX.
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, without AVX instructions."
+msgstr ""
+
+#. cs: Procesor: zatíženo {0} z {1} vláken, zátěž: {2}, s instrukcemi AVX.
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, with AVX instructions."
+msgstr ""
+
+#. cs: Paměť: testováno {0}, tedy {1} % instalované paměti; úplných průchodů: {2}.
+#: RunSummary.get_Scope
+msgid "Memory: {0} tested, that is {1} % of the installed memory; complete passes: {2}."
+msgstr ""
+
+#. cs: Paměť RAM se netestovala.
+#: RunSummary.get_NotCovered
+msgid "The RAM was not tested."
+msgstr ""
+
+#. cs: Procesor se zátěží netestoval.
+#: RunSummary.get_NotCovered
+msgid "The processor was not tested under load."
+msgstr ""
+
+#. cs: Vlákna procesoru, která test nezatížil: {0}.
+#: RunSummary.get_NotCovered
+msgid "Processor threads the test did not load: {0}."
+msgstr ""
+
+#. cs: Lehká zátěž procesor nezahřeje a nezatíží všechna jádra najednou; plnou zátěž vyzkoušejte zvlášť.
+#: RunSummary.get_NotCovered
+msgid "The light load does not heat the processor or load all cores at once; test the full load separately."
+msgstr ""
+
+#. cs: Nestabilitu, která se projeví jen při lehké, měnící se zátěži (typicky po snížení napětí procesoru), plná zátěž nenajde – na to je volba „Lehká zátěž“.
+#: RunSummary.get_NotCovered
+msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
+msgstr ""
+
+#. cs: Zbylých {0} % instalované paměti test neprověřil: používá je Windows a ostatní programy nebo zůstala volná jako rezerva.
+#: RunSummary.get_NotCovered
+msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
+msgstr ""
+
+#. cs: Žádný průchod paměti nedoběhl celý, takže se na testované paměti nevystřídaly všechny vzory.
+#: RunSummary.get_NotCovered
+msgid "No memory pass was completed, so not all patterns were applied to the tested memory."
+msgstr ""
+
+#. cs: největší zahřátí – malá data v mezipaměti procesoru
+#: RunSummary.LoadName
+msgid "maximum heat – small data in the CPU cache"
+msgstr ""
+
+#. cs: velká data – procesor, řadič paměti a RAM
+#: RunSummary.LoadName
+msgid "large data – CPU, memory controller and RAM"
+msgstr ""
+
+#. cs: lehká – jedno vlákno po druhém s pauzami
+#: RunSummary.LoadName
+msgid "light – one thread at a time with pauses"
+msgstr ""
+
+#. cs: střídavě největší zahřátí a velká data
+#: RunSummary.LoadName
+msgid "alternating maximum heat and large data"
+msgstr ""
+
+#. cs: ✖  Test skončil chybou programu: 
+#: RunSummary.get_Headline
+msgid "✖  The test ended with a program error: "
+msgstr ""
+
+#. cs: ✖  Test paměti se nepodařilo spustit: Windows nepřidělil žádnou paměť
+#: RunSummary.get_Headline
+msgid "✖  The memory test could not start: Windows did not provide any memory"
+msgstr ""
+
+#. cs: paměť: {0}
+#: RunSummary.get_Headline
+msgid "RAM: {0}"
+msgstr ""
+
+#. cs: procesor: {0}
+#: RunSummary.get_Headline
+msgid "CPU: {0}"
+msgstr ""
+
+#. cs: procesor: {0}, paměť: {1}
+#: RunSummary.get_Headline
+msgid "CPU: {0}, RAM: {1}"
+msgstr ""
+
+#. cs: ✖  Test našel chyby – {0}. Počítač není stabilní.
+#: RunSummary.get_Headline
+msgid "✖  The test found errors – {0}. The computer is not stable."
+msgstr ""
+
+#. cs: ⚠  Výpočty vyšly správně, ale Windows během testu zaznamenal hardwarové chyby (WHEA): {0}.
+#: RunSummary.get_Headline
+msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
+msgstr ""
+
+#. cs: ✔  V tomto testu nebyly nalezeny chyby ({0}, {1}).
+#: RunSummary.get_Headline
+msgid "✔  No errors found in this test ({0}, {1})."
+msgstr ""
+
+#. cs: ■  Test zastaven po {0}; do té doby bez chyb.
+#: RunSummary.get_Headline
+msgid "■  Test stopped after {0}; no errors until then."
+msgstr ""
+
+#. cs: Chyby byly vloženy uměle přepínačem --inject.
+#: RunSummary.get_Headline
+msgid "The errors were injected artificially with the --inject switch."
+msgstr ""
+
+#. cs: Nejspíš jde o chybu programu, ne počítače – selhat ale program může i kvůli nestabilnímu počítači. Podrobnosti jsou v protokolu.
+#: RunSummary.get_Advice
+msgid "This is most likely a fault of the program, not of the computer – but an unstable computer can also make a program fail. Details are in the log."
+msgstr ""
+
+#. cs: Zavřete ostatní programy nebo zadejte menší množství paměti a spusťte test znovu.
+#: RunSummary.get_Advice
+msgid "Close other programs or enter a smaller amount of memory and start the test again."
+msgstr ""
+
+#. cs: Nalezená chyba je spolehlivý nález – bezchybný počítač tyto výpočty a zápisy zvládne vždy. Zkuste v BIOSu vypnout XMP/EXPO a přetaktování, zkontrolujte chlazení a usazení modulů a paměťové moduly otestujte po jednom. Podrobnosti jsou v protokolu.
+#: RunSummary.get_Advice
+msgid "An error found is a reliable finding – a sound computer always gets these calculations and writes right. Try turning off XMP/EXPO and overclocking in the BIOS, check the cooling and the seating of the modules, and test the memory modules one at a time. Details are in the log."
+msgstr ""
+
+#. cs: Chyby ve velkých datech ({0}) může způsobit jádro procesoru, řadič paměti i sama paměť RAM.
+#: RunSummary.get_Advice
+msgid "Errors in the large data ({0}) may come from the processor core, the memory controller or the RAM itself."
+msgstr ""
+
+#. cs: Hardware chybu sám zachytil a zpravidla i opravil, proto se ve výsledcích testu neprojevila. Hlásit ji může procesor nebo paměť, ale také sběrnice PCI Express či zařízení na ní – co to bylo, je u každého záznamu v protokolu a v Prohlížeči událostí Windows. Chyby procesoru nebo paměti jsou známka, že počítač pracuje na hraně, typicky při přetaktování nebo příliš nízkém napětí.
+#: RunSummary.get_Advice
+msgid "The hardware caught the error by itself and as a rule corrected it, so it did not show in the test results. It may be reported by the processor or the memory, but also by the PCI Express bus or a device on it – each record in the log and in the Windows Event Viewer says which. Errors of the processor or the memory are a sign that the computer runs on the edge, typically with overclocking or too low a voltage."
+msgstr ""
+
+#. cs: Test byl zastaven dřív, než doběhl, takže vypovídá méně. Pro spolehlivější výsledek jej nechte doběhnout – aspoň hodinu, u nových modulů nebo po zapnutí XMP/EXPO raději několik hodin.
+#: RunSummary.get_Advice
+msgid "The test was stopped before it finished, so it tells less. For a more reliable result let it run to the end – at least an hour, and preferably several hours for new modules or after enabling XMP/EXPO."
+msgstr ""
+
+#. cs: Počítač v tomto testu pracoval správně.
+#: RunSummary.get_Advice
+msgid "The computer worked correctly in this test."
+msgstr ""
+
+#. cs: Test ale trval jen {0}: tak krátký test odhalí jen hrubé závady a stabilitu nedokazuje. Nechte jej běžet aspoň hodinu.
+#: RunSummary.get_Advice
+msgid "But the test took only {0}: a test this short reveals only gross faults and does not prove stability. Let it run for at least an hour."
+msgstr ""
+
+#. cs: Na důkaz stability je ale příliš krátký: některé závady se projeví až po hodinách. Nechte jej běžet aspoň hodinu, u nových modulů nebo po zapnutí XMP/EXPO několik hodin.
+#: RunSummary.get_Advice
+msgid "But it is too short to prove stability: some faults show only after hours. Let it run for at least an hour, and for several hours with new modules or after enabling XMP/EXPO."
+msgstr ""
+
+#. cs: Zvyšuje to jistotu, ale stabilitu to nedokazuje: některé závady se projeví až po mnoha hodinách nebo jen v situacích, které tento test nevyvolá.
+#: RunSummary.get_Advice
+msgid "That raises confidence but does not prove stability: some faults show only after many hours or only in situations this test does not create."
+msgstr ""
+
+#. cs: Pro konečný verdikt o paměti použijte i tester spouštěný z USB mimo Windows.
+#: RunSummary.get_Advice
+msgid "For a definite verdict on the memory, also use a tester that boots from USB outside Windows."
+msgstr ""
+
+#. cs: Procesor
+#: Report.AppendSystem
+msgid "Processor"
+msgstr ""
+
+#. cs: Jádra a vlákna
+#: Report.AppendSystem
+msgid "Cores and threads"
+msgstr ""
+
+#. cs: Zátěž AVX
+#: Report.AppendSystem
+msgid "AVX load"
+msgstr ""
+
+#. cs: ne – {0}
+#: Report.AppendSystem
+msgid "no – {0}"
+msgstr ""
+
+#. cs: ano
+#: Report.AppendSystem
+msgid "yes"
+msgstr ""
+
+#. cs: Paměťové moduly
+#: Report.AppendSystem
+msgid "Memory modules"
+msgstr ""
+
+#. cs: Systém
+#: Report.AppendSystem
+msgid "System"
+msgstr ""
+
+#. cs: Program
+#: Report.AppendSystem
+msgid "Program"
+msgstr ""
+
+#. cs:  – zpráva
+#: Report.Build
+msgid " – report"
+msgstr ""
+
+#. cs: Vytvořeno: 
+#: Report.Build
+msgid "Created: "
+msgstr ""
+
+#. cs: Počítač
+#: Report.Build
+msgid "Computer"
+msgstr ""
+
+#. cs: Poslední test
+#: Report.Build
+msgid "Last test"
+msgstr ""
+
+#. cs: Rozsah testu
+#: Report.Build
+msgid "Scope of the test"
+msgstr ""
+
+#. cs: Co to znamená
+#: Report.Build
+msgid "What it means"
+msgstr ""
+
+#. cs: Testováno
+#: Report.Build
+msgid "Tested"
+msgstr ""
+
+#. cs: Spuštěn
+#: Report.Build
+msgid "Started"
+msgstr ""
+
+#. cs: Trvání
+#: Report.Build
+msgid "Duration"
+msgstr ""
+
+#. cs: {0} (bez časového omezení)
+#: Report.Build
+msgid "{0} (no time limit)"
+msgstr ""
+
+#. cs: {0} z nastavených {1}
+#: Report.Build
+msgid "{0} of the {1} set"
+msgstr ""
+
+#. cs: Test procesoru
+#: Report.Build
+msgid "CPU test"
+msgstr ""
+
+#. cs: bez AVX
+#: Report.Build
+msgid "without AVX"
+msgstr ""
+
+#. cs: s AVX
+#: Report.Build
+msgid "with AVX"
+msgstr ""
+
+#. cs: Ověřené výpočty
+#: Report.Build
+msgid "Verified calculations"
+msgstr ""
+
+#. cs: Chyby procesoru
+#: Report.Build
+msgid "CPU errors"
+msgstr ""
+
+#. cs: Test paměti
+#: Report.Build
+msgid "RAM test"
+msgstr ""
+
+#. cs: {0} = {1} % instalované paměti, {2}, zamknuto v RAM: {3}
+#: Report.Build
+msgid "{0} = {1} % of installed memory, {2}, locked in RAM: {3}"
+msgstr ""
+
+#. cs: Průchody
+#: Report.Build
+msgid "Passes"
+msgstr ""
+
+#. cs: {0} úplných; zapsáno a ověřeno celkem {1}
+#: Report.Build
+msgid "{0} complete; written and verified in total {1}"
+msgstr ""
+
+#. cs: Chyby paměti
+#: Report.Build
+msgid "RAM errors"
+msgstr ""
+
+#. cs: Události WHEA
+#: Report.Build
+msgid "WHEA events"
+msgstr ""
+
+#. cs: Spánek počítače
+#: Report.Build
+msgid "Computer sleep"
+msgstr ""
+
+#. cs: {0} během testu; do času testu se nepočítá
+#: Report.Build
+msgid "{0} during the test; not counted in the test time"
+msgstr ""
+
+#. cs: průměrně {0} %
+#: Report.Build
+msgid "average {0} %"
+msgstr ""
+
+#. cs: Omezení výkonu
+#: Report.Build
+msgid "Performance limit"
+msgstr ""
+
+#. cs: Napájení
+#: Report.Build
+msgid "Power"
+msgstr ""
+
+#. cs: nabíječka připojena po celý test
+#: Report.Build
+msgid "charger connected for the whole test"
+msgstr ""
+
+#. cs: aspoň část testu běžela na baterii
+#: Report.Build
+msgid "at least part of the test ran on battery"
+msgstr ""
+
+#. cs: nejvýše {0} °C (tepelná zóna ACPI – nemusí to být teplota jader)
+#: Report.Build
+msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
+msgstr ""
+
+#. cs: Windows ji bez ovladače neposkytuje
+#: Report.Build
+msgid "Windows does not provide it without a driver"
+msgstr ""
+
+#. cs: Protokol na disku
+#: Report.Build
+msgid "Log on disk"
+msgstr ""
+
+#. cs: náhodná data
+#: RamTest.Pass
+msgid "random data"
+msgstr ""
+
+#. cs: střídavé bity 01 a 10
+#: RamTest.Pass
+msgid "alternating bits 01 and 10"
+msgstr ""
+
+#. cs: samé nuly a samé jedničky
+#: RamTest.Pass
+msgid "all zeros and all ones"
+msgstr ""
+
+#. cs: šachovnice
+#: RamTest.Pass
+msgid "checkerboard"
+msgstr ""
+
+#. cs: kráčející nula
+#: RamTest.Pass
+msgid "walking zero"
+msgstr ""
+
+#. cs: kráčející jednička
+#: RamTest.Pass
+msgid "walking one"
+msgstr ""
+
+#. cs: adresa jako data
+#: RamTest.Pass
+msgid "address as data"
+msgstr ""
+
+#. cs: při dalším spuštění programu zjištěno, že tento test neskončil řádně. Poslední známka běhu: {0}.
+#: RunLog.CheckUnfinished
+msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
+msgstr ""
+
+#. cs: Windows od té doby znovu nestartoval.
+#: RunLog.CheckUnfinished
+msgid "Windows has not restarted since then."
+msgstr ""
+
+#. cs: Windows od té doby startoval znovu.
+#: RunLog.CheckUnfinished
+msgid "Windows has started again since then."
+msgstr ""
+
+#. cs: , nastaveno {0} MHz
+#: SysInfo.get_Modules
+msgid ", set to {0} MHz"
+msgstr ""
+
+#. cs:  (modul uvádí {0} MHz)
+#: SysInfo.get_Modules
+msgid " (module reports {0} MHz)"
+msgstr ""
+
+#. cs: neznámý procesor
+#: SysInfo.Init
+msgid "unknown processor"
+msgstr ""
+
+#. cs: 32bitový proces
+#: SysInfo.get_Runtime
+msgid "32-bit process"
+msgstr ""
+
+#. cs: 64bitový proces
+#: SysInfo.get_Runtime
+msgid "64-bit process"
+msgstr ""
+
+#. cs: Podle systému
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr ""
+
+#. cs: Světlý
+#: ThemeMenu.Build
+msgid "Light"
+msgstr ""
+
+#. cs: Tmavý
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr ""

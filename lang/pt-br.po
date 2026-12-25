@@ -1,0 +1,1521 @@
+# Português (Brasil) translation of Total PC Stress Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: pt-br\n"
+"X-Native-Name: Português (Brasil)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CoreGridControl.OnPaint
+msgid "errors: {0}"
+msgstr "erros: {0}"
+
+#: StartConfirmDialog..ctor
+msgid "Before you start the test"
+msgstr "Antes de iniciar o teste"
+
+#: StartConfirmDialog..ctor
+msgid "Save your work first"
+msgstr "Salve seu trabalho primeiro"
+
+#: StartConfirmDialog..ctor
+msgid "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs."
+msgstr "Um computador instável pode travar ou reiniciar sozinho durante o teste. O trabalho não salvo em outros programas seria perdido – salve-o e, de preferência, feche esses programas."
+
+#: StartConfirmDialog..ctor
+msgid "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."
+msgstr "⚠ O computador está funcionando na bateria{0}. Conecte o carregador: na bateria, o processador não funciona com potência total e o teste descarrega a bateria rapidamente."
+
+#: StartConfirmDialog..ctor
+msgid "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface."
+msgstr "O teste aquece o processador ao máximo. Certifique-se de que a refrigeração funciona; conecte o notebook ao carregador e coloque-o sobre uma superfície rígida."
+
+#: StartConfirmDialog..ctor
+msgid "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."
+msgstr "O teste ocupa quase toda a memória livre ({0}). O Windows e outros programas responderão mais lentamente enquanto ele estiver em execução."
+
+#: StartConfirmDialog..ctor
+msgid "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off."
+msgstr "O log é salvo no disco durante a execução do teste. Se o computador travar ou reiniciar durante o teste, o programa informará, na próxima vez que for iniciado, quando o teste foi interrompido."
+
+#: StartConfirmDialog..ctor
+msgid "Start test"
+msgstr "Iniciar teste"
+
+#: StartConfirmDialog..ctor
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: CpuTest.Worker
+msgid "large data in memory"
+msgstr "dados grandes na memória"
+
+#: CpuTest.Worker
+msgid "integer"
+msgstr "números inteiros"
+
+#: CpuTest.Worker
+msgid "floating point"
+msgstr "ponto flutuante"
+
+#: Kernels.get_AvxProblem
+msgid "turned off by the --noavx switch"
+msgstr "desativado pela opção --noavx"
+
+#: Kernels.get_AvxProblem
+msgid "the processor or Windows does not support AVX instructions"
+msgstr "o processador ou o Windows não oferece suporte às instruções AVX"
+
+#: Kernels.get_AvxProblem
+msgid "could not get memory for the code"
+msgstr "não foi possível obter memória para o código"
+
+#: Kernels.get_AvxProblem
+msgid "the system did not allow running custom machine code"
+msgstr "o sistema não permitiu a execução de código de máquina próprio"
+
+#: Kernels.get_AvxProblem
+msgid "the program is not running on an x86 or x64 processor"
+msgstr "o programa não está sendo executado em um processador x86 ou x64"
+
+#: Kernels.get_SelfTestError
+msgid "The check calculation at program start gave a wrong result"
+msgstr "O cálculo de verificação na inicialização do programa deu um resultado errado"
+
+#: App.get_Title
+msgid " – CPU & RAM stress test for desktops and laptops"
+msgstr " – teste de estresse de CPU e RAM para computadores de mesa e notebooks"
+
+#: MainForm.DurationName
+msgid "Until stopped"
+msgstr "Até parar"
+
+#: MainForm.DurationName
+msgid "10 minutes"
+msgstr "10 minutos"
+
+#: MainForm.DurationName
+msgid "30 minutes"
+msgstr "30 minutos"
+
+#: MainForm.DurationName
+msgid "1 hour"
+msgstr "1 hora"
+
+#: MainForm.DurationName
+msgid "3 hours"
+msgstr "3 horas"
+
+#: MainForm.DurationName
+msgid "8 hours"
+msgstr "8 horas"
+
+#: MainForm.BuildUi
+msgid "CPU and RAM"
+msgstr "CPU e RAM"
+
+#: MainForm.BuildUi
+msgid "CPU only"
+msgstr "Apenas CPU"
+
+#: MainForm.BuildUi
+msgid "RAM only"
+msgstr "Apenas RAM"
+
+#: MainForm.BuildUi
+msgid "►  Start test"
+msgstr "►  Iniciar teste"
+
+#: MainForm.BuildUi
+msgid "■  Stop"
+msgstr "■  Parar"
+
+#: MainForm.BuildUi
+msgid "What to test:"
+msgstr "O que testar:"
+
+#: MainForm.BuildUi
+msgid "Duration:"
+msgstr "Duração:"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "Aparência da janela: clara, escura ou igual à do sistema"
+
+#: MainForm.BuildUi
+msgid "Got it, hide"
+msgstr "Entendi, ocultar"
+
+#: MainForm.BuildUi
+msgid "CPU load: measuring…"
+msgstr "Uso da CPU: medindo…"
+
+#: MainForm.BuildUi
+msgid "RAM: measuring…"
+msgstr "RAM: medindo…"
+
+#: MainForm.BuildUi
+msgid "— frequency in % of peak"
+msgstr "— frequência em % do pico"
+
+#: MainForm.BuildUi
+msgid "Test"
+msgstr "Teste"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "Log"
+
+#: MainForm.BuildUi
+msgid "What the test can and cannot do"
+msgstr "O que o teste pode e não pode fazer"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "software livre (licença MIT), sem garantia"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "Baixar atualizações"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "Página do projeto (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "Apoiar o autor"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\nO endereço foi copiado para a área de transferência."
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "Não foi possível abrir o link:\n"
+
+#: MainForm.FitReport
+msgid "no test has run yet"
+msgstr "nenhum teste executado"
+
+#: MainForm.FitReport
+msgid "measuring…"
+msgstr "medindo…"
+
+#: MainForm.FitReport
+msgid "Result"
+msgstr "Resultado"
+
+#: MainForm.FitReport
+msgid "Ready"
+msgstr "Pronto"
+
+#: MainForm.FitReport
+msgid "Running"
+msgstr "Em execução"
+
+#: MainForm.FitReport
+msgid "Errors"
+msgstr "Erros"
+
+#: MainForm.FitReport
+msgid "Failed"
+msgstr "Falhou"
+
+#: MainForm.FitReport
+msgid "Caution"
+msgstr "Atenção"
+
+#: MainForm.FitReport
+msgid "No errors"
+msgstr "Sem erros"
+
+#: MainForm.FitReport
+msgid "Stopped"
+msgstr "Parado"
+
+#: MainForm.FitReport
+msgid "the computer is not stable"
+msgstr "o computador não é estável"
+
+#: MainForm.FitReport
+msgid "Windows reports WHEA errors"
+msgstr "Windows indica erros WHEA"
+
+#: MainForm.FitReport
+msgid "no errors so far"
+msgstr "nenhum erro até agora"
+
+#: MainForm.FitReport
+msgid "CPU"
+msgstr "CPU"
+
+#: MainForm.FitReport
+msgid "RAM"
+msgstr "RAM"
+
+#: MainForm.FitReport
+msgid "Test time"
+msgstr "Tempo de teste"
+
+#: MainForm.FitReport
+msgid "no test running"
+msgstr "sem teste em execução"
+
+#: MainForm.FitReport
+msgid "ran to the end"
+msgstr "executado até o fim"
+
+#: MainForm.FitReport
+msgid "stopped early"
+msgstr "parado antes do fim"
+
+#: MainForm.FitReport
+msgid "until stopped"
+msgstr "até parar"
+
+#: MainForm.FitReport
+msgid "remaining {0}"
+msgstr "restam {0}"
+
+#: MainForm.FitReport
+msgid "Errors found"
+msgstr "Erros encontrados"
+
+#: MainForm.FitReport
+msgid "CPU load"
+msgstr "Uso da CPU"
+
+#: MainForm.FitReport
+msgid "frequency unknown"
+msgstr "frequência desconhecida"
+
+#: MainForm.FitReport
+msgid "RAM in use"
+msgstr "RAM em uso"
+
+#: MainForm.FitReport
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: MainForm.FitReport
+msgid "not provided by Windows"
+msgstr "o Windows não fornece"
+
+#: MainForm.FitReport
+msgid "ACPI thermal zone"
+msgstr "zona térmica ACPI"
+
+#: MainForm.BuildTestTab
+msgid "Alternating: maximum heat and large data (recommended)"
+msgstr "Alternada: calor máximo e dados grandes (recomendada)"
+
+#: MainForm.BuildTestTab
+msgid "Maximum heat – small data in the CPU cache"
+msgstr "Calor máximo – dados pequenos no cache"
+
+#: MainForm.BuildTestTab
+msgid "Large data – CPU, memory controller and RAM"
+msgstr "Dados grandes – CPU, RAM e seu controlador"
+
+#: MainForm.BuildTestTab
+msgid "Light load – one thread at a time with pauses (CPU only)"
+msgstr "Carga leve – uma thread por vez, com pausas (apenas CPU)"
+
+#: MainForm.BuildTestTab
+msgid "All ({0})"
+msgstr "Todas ({0})"
+
+#: MainForm.BuildTestTab
+msgid "No AVX: {0}."
+msgstr "Sem AVX: {0}."
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions."
+msgstr "A carga usa instruções AVX."
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions (32-bit program: lighter)."
+msgstr "A carga usa instruções AVX (programa de 32 bits: mais leve)."
+
+#: MainForm.BuildTestTab
+msgid "CPU load:"
+msgstr "Carga da CPU:"
+
+#: MainForm.BuildTestTab
+msgid "Threads to load:"
+msgstr "Threads sob carga:"
+
+#: MainForm.BuildTestTab
+msgid "Stop at the first error"
+msgstr "Parar no primeiro erro"
+
+#: MainForm.BuildTestTab
+msgid "The test ends as soon as it finds the first CPU or RAM error. Useful when tuning settings: no need to wait for the end of the test."
+msgstr "O teste termina assim que encontra o primeiro erro de CPU ou de RAM. Útil ao ajustar configurações: não é preciso esperar o fim do teste."
+
+#: MainForm.BuildTestTab
+msgid "Maximum"
+msgstr "Máximo"
+
+#: MainForm.BuildTestTab
+msgid "Memory to test:"
+msgstr "Memória a testar:"
+
+#: MainForm.BuildTestTab
+msgid "Load of the individual processor threads (logical processors) over the last minute. A thread that computed a wrong result is marked in red."
+msgstr "Uso das threads individuais do processador (processadores lógicos) no último minuto. Uma thread que calculou um resultado errado é marcada em vermelho."
+
+#: MainForm.BuildLogTab
+msgid "Open the log folder"
+msgstr "Abrir a pasta de logs"
+
+#: MainForm.BuildLogTab
+msgid "Save report…"
+msgstr "Salvar relatório…"
+
+#: MainForm.AboutText
+msgid "The program is meant for desktops and laptops running Windows."
+msgstr "O programa é destinado a computadores de mesa e notebooks com Windows."
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM DOES"
+msgstr "O QUE O PROGRAMA FAZ"
+
+#: MainForm.AboutText
+msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
+msgstr "Teste de CPU: cada thread do processador calcula continuamente tarefas cujo resultado correto é conhecido de antemão e verifica cada resultado. Um resultado errado significa que o processador – ou sua alimentação elétrica, sua refrigeração ou as configurações do BIOS – não funciona de forma confiável. A carga usa instruções AVX, números inteiros, ponto flutuante e grandes blocos de dados, e cada thread é fixada ao seu núcleo, de modo que o programa consegue identificar qual núcleo calculou errado."
+
+#: MainForm.AboutText
+msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
+msgstr "Teste de RAM: o programa ocupa a memória livre, bloqueia-a para que o Windows não possa paginá-la para o disco e fica gravando padrões nela (dados aleatórios, apenas zeros e apenas uns, xadrez, bit deslizante, endereço como dado) e lendo-os de volta. Para cada erro, ele registra o endereço, o que foi gravado e o que foi lido."
+
+#: MainForm.AboutText
+msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
+msgstr "Carga leve (uma das opções de carga da CPU): as threads do processador calculam uma após a outra, com pausas entre elas em que nada é calculado. Um computador que é instável apenas sob carga leve e variável – normalmente após a redução da tensão do processador – muitas vezes passa pela carga total e só mostra o erro aqui. Esta carga não aquece o processador e não substitui a carga total."
+
+#: MainForm.AboutText
+msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
+msgstr "Durante todo o tempo, o programa monitora se o Windows registrou algum erro de hardware (eventos WHEA-Logger no log de eventos do Sistema)."
+
+#: MainForm.AboutText
+msgid "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check."
+msgstr "Ele também monitora se o Windows ou o firmware do computador limitam o desempenho do processador (limite de desempenho, registro Kernel-Processor-Power 37) e se a zona térmica informa uma temperatura alta. Isso não é um erro, apenas uma observação junto ao resultado: a carga foi mais leve ou a refrigeração precisa ser verificada."
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM CANNOT DO"
+msgstr "O QUE O PROGRAMA NÃO PODE FAZER"
+
+#: MainForm.AboutText
+msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
+msgstr "A memória que está sendo usada pelo Windows e pelos programas em execução não pode ser testada. Por isso, o programa verifica apenas a parte livre e mostra, antes do início, que parcela da memória instalada isso representa. Para um veredito definitivo sobre um módulo com defeito, use um testador que inicialize a partir de USB, fora do Windows (por exemplo, MemTest86 ou Memtest86+) – ele enxerga toda a memória."
+
+#: MainForm.AboutText
+msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
+msgstr "O endereço de um erro de memória é um endereço dentro deste programa. Não é possível determinar no Windows, sem um driver, em qual módulo o erro está – teste os módulos um de cada vez."
+
+#: MainForm.AboutText
+msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
+msgstr "O Windows não fornece a temperatura dos núcleos do processador sem um driver especial. O programa mostra apenas a temperatura de uma zona térmica ACPI, se o computador tiver uma; a maioria dos computadores de mesa não tem. Acompanhe as temperaturas com a ferramenta do fabricante da placa-mãe ou do processador."
+
+#: MainForm.AboutText
+msgid "The load does not use AVX-512 instructions."
+msgstr "A carga não usa instruções AVX-512."
+
+#: MainForm.AboutText
+msgid "On 32-bit Windows the program tests at most about 1 GB of memory at once – no more fits into the address space of a 32-bit program. Calculations are also slower there, so the processor load is somewhat lighter than on 64-bit Windows."
+msgstr "No Windows de 32 bits, o programa testa no máximo cerca de 1 GB de memória de uma vez – não cabe mais do que isso no espaço de endereçamento de um programa de 32 bits. Os cálculos também são mais lentos nele, de modo que a carga do processador é um pouco mais leve do que no Windows de 64 bits."
+
+#: MainForm.AboutText
+msgid "LAPTOPS"
+msgstr "NOTEBOOKS"
+
+#: MainForm.AboutText
+msgid "Plug in the charger. On battery the processor does not run at full power, so the test is lighter, and the battery drains quickly. The program warns you when the computer runs on battery."
+msgstr "Conecte o carregador. Na bateria, o processador não funciona com potência total, de modo que o teste é mais leve, e a bateria se descarrega rapidamente. O programa avisa quando o computador está funcionando na bateria."
+
+#: MainForm.AboutText
+msgid "Under full load a laptop commonly lowers the processor frequency to avoid overheating. That is not an error – the program shows the drop in the chart (orange line) and writes it to the log. The load is then lighter, though."
+msgstr "Sob carga total, é comum um notebook reduzir a frequência do processador para evitar o superaquecimento. Isso não é um erro – o programa mostra a queda no gráfico (linha laranja) e a registra no log. No entanto, a carga fica mais leve."
+
+#: MainForm.AboutText
+msgid "Put the laptop on a hard surface so that its vents stay clear."
+msgstr "Coloque o notebook sobre uma superfície rígida para que as aberturas de ventilação fiquem desobstruídas."
+
+#: MainForm.AboutText
+msgid "HOW TO READ THE RESULT"
+msgstr "COMO LER O RESULTADO"
+
+#: MainForm.AboutText
+msgid "An error found is a reliable finding: a sound computer always gets these tasks right."
+msgstr "Um erro encontrado é uma constatação confiável: um computador em perfeito estado sempre acerta essas tarefas."
+
+#: MainForm.AboutText
+msgid "A test without errors raises confidence but does not prove stability. The result therefore reads “No errors found in this test” and states the scope of the test: how long it ran, how many threads it loaded, with which load and how much memory it checked. The longer it runs, the more it tells; after replacing modules or the processor and after enabling XMP/EXPO, let it run for several hours."
+msgstr "Um teste sem erros aumenta a confiança, mas não comprova a estabilidade. Por isso, o resultado diz “Nenhum erro encontrado neste teste” e informa o escopo do teste: por quanto tempo foi executado, quantas threads colocou sob carga, com qual carga e quanta memória verificou. Quanto mais tempo ele é executado, mais ele revela; após a troca de módulos ou do processador e após a ativação do XMP/EXPO, deixe-o em execução por várias horas."
+
+#: MainForm.AboutText
+msgid "If the computer freezes, restarts or shows a blue screen during the test, that is a result too: it is not stable. The log is saved continuously and the program tells you at its next start when the test broke off."
+msgstr "Se o computador travar, reiniciar ou mostrar uma tela azul durante o teste, isso também é um resultado: ele não é estável. O log é salvo continuamente e o programa informa, na próxima vez que for iniciado, quando o teste foi interrompido."
+
+#: MainForm.LogStartup
+msgid "Processor: "
+msgstr "Processador: "
+
+#: MainForm.LogStartup
+msgid "Memory: "
+msgstr "Memória: "
+
+#: MainForm.LogStartup
+msgid "{0} installed, {1} usable by Windows"
+msgstr "{0} instalados, {1} utilizáveis pelo Windows"
+
+#: MainForm.LogStartup
+msgid "System: "
+msgstr "Sistema: "
+
+#: MainForm.LogStartup
+msgid "Program: "
+msgstr "Programa: "
+
+#: MainForm.LogStartup
+msgid "AVX load: not available – {0}"
+msgstr "Carga AVX: não disponível – {0}"
+
+#: MainForm.LogStartup
+msgid "AVX load: available"
+msgstr "Carga AVX: disponível"
+
+#: MainForm.LogStartup
+msgid "DEVELOPMENT SWITCHES at program start: "
+msgstr "OPÇÕES DE DESENVOLVIMENTO na inicialização do programa: "
+
+#: MainForm.UnfinishedText
+msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
+msgstr "O teste anterior{0} não terminou corretamente. Início: {1}, último sinal de atividade: {2} – após {3} de teste."
+
+#: MainForm.UnfinishedText
+msgid "Windows logged: "
+msgstr "O Windows registrou: "
+
+#: MainForm.UnfinishedText
+msgid "… and more records, see the log."
+msgstr "… e mais registros, consulte o log."
+
+#: MainForm.UnfinishedText
+msgid "Log of that test: "
+msgstr "Log desse teste: "
+
+#: MainForm.RebootText
+msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
+msgstr "O Windows não foi reiniciado desde então: o programa foi encerrado à força ou falhou, e o computador continuou funcionando."
+
+#: MainForm.RebootText
+msgid "The test ran on battery, though – a drained battery may also be the cause."
+msgstr "No entanto, o teste foi executado na bateria – uma bateria descarregada também pode ser a causa."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
+msgstr "O Windows foi iniciado novamente desde então e registrou um desligamento inesperado ou uma falha do sistema: muito provavelmente o computador travou, reiniciou sozinho ou ficou sem energia durante o teste. Isso é um sinal de que ele não é estável."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then; what it logged about that is being looked up."
+msgstr "O Windows foi iniciado novamente desde então; o que ele registrou a esse respeito está sendo consultado."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
+msgstr "O Windows foi iniciado novamente desde então. Não foi possível ler o log de eventos do Windows, portanto não é possível saber se o computador foi desligado corretamente ou se travou ou sofreu uma falha durante o teste – este último caso significaria que ele não é estável."
+
+#: MainForm.RebootText
+msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
+msgstr "O Windows foi iniciado novamente desde então, mas não registrou nenhum desligamento inesperado nem falha do sistema: muito provavelmente o programa foi encerrado e o computador foi então desligado ou reiniciado corretamente. Por si só, isso não diz nada sobre a estabilidade do computador."
+
+#: MainForm.UpdateBanner
+msgid "The processor computes wrongly even without load, or the program does not support this processor."
+msgstr "O processador calcula errado mesmo sem carga, ou o programa não é compatível com este processador."
+
+#: MainForm.UpdateBanner
+msgid "The computer is running on battery. Plug in the charger: on battery the processor does not run at full power, so the test is lighter, and the battery drains quickly."
+msgstr "O computador está funcionando na bateria. Conecte o carregador: na bateria, o processador não funciona com potência total, de modo que o teste é mais leve, e a bateria se descarrega rapidamente."
+
+#: MainForm.UpdateRamLabel
+msgid "= {0} % of the installed {1}   ·   free right now: {2}"
+msgstr "= {0} % dos {1} instalados   ·   livres agora: {2}"
+
+#: MainForm.UpdateRamLabel
+msgid "Caution: less than the recommended reserve of {0} will stay free. Windows and other programs may stop responding during the test."
+msgstr "Atenção: ficará livre menos do que a reserva recomendada de {0}. O Windows e outros programas podem parar de responder durante o teste."
+
+#: MainForm.UpdateRamLabel
+msgid "At most {0} can be tested at once: the program runs as 32-bit, with only {1} of addresses for itself and the tested memory. 64-bit Windows has no such limit."
+msgstr "É possível testar até {0} por vez: o programa é executado em 32 bits, com apenas {1} de endereços para si e para a memória testada. O Windows de 64 bits não tem esse limite."
+
+#: MainForm.UpdateRamLabel
+msgid "A reserve of {0} stays free so that Windows and other programs keep responding during the test. Memory they are using right now cannot be tested."
+msgstr "Uma reserva de {0} fica livre para que o Windows e outros programas continuem respondendo durante o teste. A memória que eles estão usando agora não pode ser testada."
+
+#: MainForm.UpdateRamLabel
+msgid " Because of the reserve, memory in use stays below 100 % during the test."
+msgstr " Por causa da reserva, a memória em uso fica abaixo de 100 % durante o teste."
+
+#: MainForm.UpdateButtons
+msgid "The log of every test is saved as it runs to the folder: "
+msgstr "O log de cada teste é salvo, durante a execução, na pasta: "
+
+#: MainForm.UpdateButtons
+msgid "The log of this test is being saved to: "
+msgstr "O log deste teste está sendo salvo em: "
+
+#: MainForm.ShowIdle
+msgid "Choose what to test and for how long, then press Start test."
+msgstr "Escolha o que testar e por quanto tempo e pressione Iniciar teste."
+
+#: MainForm.SetErrorsTile
+msgid "CPU {0} · RAM {1} · WHEA {2}"
+msgstr "CPU {0} · RAM {1} · WHEA {2}"
+
+#: MainForm.RamSummaryLine
+msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
+msgstr "Teste de RAM: {0} ({1} % da instalada)   ·   passagens completas {2}   ·   gravado e verificado {3}   ·   erros {4}"
+
+#: MainForm.OnUiTick
+msgid "Memory modules: "
+msgstr "Módulos de memória: "
+
+#: MainForm.CheckPower
+msgid "⚠  The computer switched to battery{0}. On battery the processor does not run at full power and the test drains it quickly – plug in the charger."
+msgstr "⚠  O computador passou a funcionar na bateria{0}. Na bateria, o processador não funciona com potência total e o teste a descarrega rapidamente – conecte o carregador."
+
+#: MainForm.CheckPower
+msgid "The charger is connected again."
+msgstr "O carregador está conectado novamente."
+
+#: MainForm.TrackFrequency
+msgid "▼  The processor frequency fell to {0}, that is to {1} % of the highest value in this test ({2}). The processor reduces its power according to temperature and power supply; this is common on laptops. It is not an error, the load is just lighter."
+msgstr "▼  A frequência do processador caiu para {0}, ou seja, para {1} % do valor mais alto neste teste ({2}). O processador reduz seu desempenho de acordo com a temperatura e a alimentação elétrica; isso é comum em notebooks. Não é um erro, apenas a carga fica mais leve."
+
+#: MainForm.TrackFrequency
+msgid "Further drops are no longer logged."
+msgstr "Novas quedas não serão mais registradas."
+
+#: MainForm.TrackFrequency
+msgid "▲  The processor frequency is back at {0}."
+msgstr "▲  A frequência do processador voltou a {0}."
+
+#: MainForm.TrackLimit
+msgid "▼  The processor performance is limited to {0} % of nominal (the Windows “% Performance Limit” figure). It is limited by the computer's firmware because of temperature or power supply, or by the Windows power plan. It is not an error, the load is just lighter."
+msgstr "▼  O desempenho do processador está limitado a {0} % do nominal (o valor “% Performance Limit” do Windows). Ele é limitado pelo firmware do computador, por causa da temperatura ou da alimentação elétrica, ou pelo plano de energia do Windows. Não é um erro, apenas a carga fica mais leve."
+
+#: MainForm.TrackLimit
+msgid "Further performance limits are no longer logged."
+msgstr "Novas limitações de desempenho não serão mais registradas."
+
+#: MainForm.TrackLimit
+msgid "▲  The limit on processor performance has ended."
+msgstr "▲  A limitação do desempenho do processador terminou."
+
+#: MainForm.OnSample
+msgid "[made-up record]"
+msgstr "[registro fictício]"
+
+#: MainForm.OnSample
+msgid "▲  The computer's thermal zone reports {0} °C. The computer is very hot – check the cooling. The program itself does not stop the test because of temperature."
+msgstr "▲  A zona térmica do computador informa {0} °C. O computador está muito quente – verifique a refrigeração. O programa em si não para o teste por causa da temperatura."
+
+#: MainForm.ShowSample
+msgid "CPU load: {0} %"
+msgstr "Uso da CPU: {0} %"
+
+#: MainForm.ShowSample
+msgid "frequency {0}"
+msgstr "frequência {0}"
+
+#: MainForm.ShowSample
+msgid "(nominal {0})"
+msgstr "(nominal {0})"
+
+#: MainForm.ShowSample
+msgid "{0} % of the highest in this test"
+msgstr "{0} % da mais alta neste teste"
+
+#: MainForm.ShowSample
+msgid "{0} % of peak"
+msgstr "{0} % do pico"
+
+#: MainForm.ShowSample
+msgid "performance limit {0} %"
+msgstr "limite de desempenho {0} %"
+
+#: MainForm.ShowSample
+msgid "RAM: in use {0} % ({1} of {2})"
+msgstr "RAM: em uso {0} % ({1} de {2})"
+
+#: MainForm.ShowSample
+msgid "of which the test holds {0}"
+msgstr "dos quais o teste ocupa {0}"
+
+#: MainForm.ShowSample
+msgid "testing {0}"
+msgstr "testando {0}"
+
+#: MainForm.ShowSample
+msgid "free {0} of {1}"
+msgstr "livres {0} de {1}"
+
+#: MainForm.StartTest
+msgid "There is not enough free memory for the memory test. Close other programs and try again."
+msgstr "Não há memória livre suficiente para o teste de memória. Feche os outros programas e tente novamente."
+
+#: MainForm.StartTest
+msgid " – test log"
+msgstr " – log do teste"
+
+#: MainForm.StartTest
+msgid "Test started: "
+msgstr "Teste iniciado: "
+
+#: MainForm.StartTest
+msgid "duration {0}"
+msgstr "duração {0}"
+
+#: MainForm.StartTest
+msgid "Caution: the log could not be created on disk ({0}). If the computer freezes during the test, the program will not be able to tell next time."
+msgstr "Atenção: não foi possível criar o log no disco ({0}). Se o computador travar durante o teste, o programa não conseguirá identificar isso na próxima vez."
+
+#: MainForm.StartTest
+msgid "The “Stop at the first error” option is on: the test ends right after the first CPU or RAM error."
+msgstr "A opção “Parar no primeiro erro” está ativada: o teste termina logo após o primeiro erro de CPU ou de RAM."
+
+#: MainForm.StartTest
+msgid "⚠  Windows lets this program run on only {0} of {1} processor threads (restricted process affinity). The test loads only those; the others stay untested."
+msgstr "⚠  O Windows permite que este programa seja executado em apenas {0} de {1} threads do processador (afinidade do processo restrita). O teste coloca sob carga apenas essas; as demais ficam sem teste."
+
+#: MainForm.StartTest
+msgid "Power: "
+msgstr "Alimentação: "
+
+#: MainForm.StartTest
+msgid "on battery the processor does not run at full power, the test is lighter"
+msgstr "na bateria, o processador não funciona com potência total; o teste é mais leve"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simbattery: the program behaves as if the computer ran on battery."
+msgstr "OPÇÃO DE DESENVOLVIMENTO --simbattery: o programa se comporta como se o computador estivesse funcionando na bateria."
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simthrottle: after {0} s the measured processor frequency and performance limit are artificially lowered to 60 %, the temperature is set above 90 °C and one firmware-limit record is made up."
+msgstr "OPÇÃO DE DESENVOLVIMENTO --simthrottle: após {0} s, a frequência medida e o limite de desempenho do processador são reduzidos artificialmente para 60 %, a temperatura é definida acima de 90 °C e é criado um registro fictício de limitação pelo firmware."
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --inject: after {0} s one calculation result and one bit in memory will be changed artificially to show that the test detects them."
+msgstr "OPÇÃO DE DESENVOLVIMENTO --inject: após {0} s, um resultado de cálculo e um bit na memória serão alterados artificialmente para mostrar que o teste os detecta."
+
+#: MainForm.StartTest
+msgid "CPU test: "
+msgstr "Teste de CPU: "
+
+#: MainForm.StartTest
+msgid "{0} of {1}"
+msgstr "{0} de {1}"
+
+#: MainForm.StartTest
+msgid "without AVX ({0})"
+msgstr "sem AVX ({0})"
+
+#: MainForm.StartTest
+msgid "with AVX instructions"
+msgstr "com instruções AVX"
+
+#: MainForm.StartTest
+msgid "large data {0} per thread"
+msgstr "dados grandes de {0} por thread"
+
+#: MainForm.StartTest
+msgid "RAM test: "
+msgstr "Teste de RAM: "
+
+#: MainForm.StartTest
+msgid "{0} = {1} % of installed memory, {2}; free memory was {3}, reserve {4}"
+msgstr "{0} = {1} % da memória instalada, {2}; a memória livre era de {3}, reserva de {4}"
+
+#: MainForm.StartTest
+msgid "The program runs as 32-bit: its address space ({0}) has room for at most {1} of tested memory."
+msgstr "O programa é executado em 32 bits: em seu espaço de endereçamento ({0}) cabem no máximo {1} de memória testada."
+
+#: MainForm.StartWheaWatch
+msgid "Watching for Windows hardware errors (WHEA) could not be started: "
+msgstr "Não foi possível iniciar o monitoramento de erros de hardware do Windows (WHEA): "
+
+#: MainForm.CheckSleep
+msgid "⚠  The computer was asleep during the test: {0}. That time is not counted in the test time; the test continues."
+msgstr "⚠  O computador ficou em suspensão durante o teste: {0}. Esse tempo não é contado no tempo de teste; o teste continua."
+
+#: MainForm.CpuErrorText
+msgid "[artificially injected error]"
+msgstr "[erro inserido artificialmente]"
+
+#: MainForm.CpuErrorText
+msgid "✖  ERROR IN LARGE DATA – thread on {0}: mismatches in the block: {1}, the first at position {2}: expected {3}, read {4}. The cause may be the processor core, the memory controller or the RAM itself."
+msgstr "✖  ERRO NOS DADOS GRANDES – thread em {0}: divergências no bloco: {1}, a primeira na posição {2}: esperado {3}, lido {4}. A causa pode ser o núcleo do processador, o controlador de memória ou a própria RAM."
+
+#: MainForm.CpuErrorText
+msgid "✖  CPU ERROR – {0}: the “{1}” calculation gave a wrong result – expected {2}, got {3}"
+msgstr "✖  ERRO DE CPU – {0}: o cálculo “{1}” deu um resultado errado – esperado {2}, obtido {3}"
+
+#: MainForm.RamErrorText
+msgid "a different value {0}"
+msgstr "um valor diferente: {0}"
+
+#: MainForm.RamErrorText
+msgid "the same error again"
+msgstr "o mesmo erro novamente"
+
+#: MainForm.RamErrorText
+msgid "the correct value now"
+msgstr "agora o valor correto"
+
+#: MainForm.RamErrorText
+msgid "✖  RAM ERROR – address {0}: written {1}, read {2}, differing bits: {3}; pattern “{4}”, pass {5}, thread {6}; on the second read {7}"
+msgstr "✖  ERRO DE RAM – endereço {0}: gravado {1}, lido {2}, bits diferentes: {3}; padrão “{4}”, passagem {5}, thread {6}; na segunda leitura, {7}"
+
+#: MainForm.BeginStop
+msgid "Stopping the test and releasing memory…"
+msgstr "Parando o teste e liberando a memória…"
+
+#: MainForm.CoreName
+msgid "{0} (core {1})"
+msgstr "{0} (núcleo {1})"
+
+#: MainForm.DrainErrors
+msgid "Further errors of the same processor thread are no longer listed, only counted."
+msgstr "Novos erros da mesma thread do processador não são mais listados, apenas contados."
+
+#: MainForm.DrainErrors
+msgid "Further memory errors are no longer listed, only counted."
+msgstr "Novos erros de memória não são mais listados, apenas contados."
+
+#: MainForm.DrainErrors
+msgid "⚠  WINDOWS LOGGED A HARDWARE ERROR – "
+msgstr "⚠  O WINDOWS REGISTROU UM ERRO DE HARDWARE – "
+
+#: MainForm.DrainErrors
+msgid "▼  WINDOWS LOGGED A PROCESSOR LIMIT – "
+msgstr "▼  O WINDOWS REGISTROU UMA LIMITAÇÃO DO PROCESSADOR – "
+
+#: MainForm.DrainErrors
+msgid "Further such records are no longer listed, only counted."
+msgstr "Novos registros desse tipo não são mais listados, apenas contados."
+
+#: MainForm.LogRunNotes
+msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
+msgstr "Memória alocada: {0}, dos quais {1} bloqueados na RAM (levou {2} s)"
+
+#: MainForm.LogRunNotes
+msgid "Windows provided less memory than requested"
+msgstr "O Windows forneceu menos memória do que a solicitada"
+
+#: MainForm.LogRunNotes
+msgid "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested."
+msgstr "O programa é executado em 32 bits e não coube mais em seu espaço de endereçamento; o que foi alocado está sendo testado."
+
+#: MainForm.LogRunNotes
+msgid "Part of the memory could not be locked"
+msgstr "Não foi possível bloquear parte da memória"
+
+#: MainForm.LogRunNotes
+msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
+msgstr "O Windows pode paginá-la para o disco durante o teste; nesse caso, o teste fica mais lento e também gera carga no disco."
+
+#: MainForm.LogRunNotes
+msgid "A test thread could not be pinned to its processor; an error then cannot be reliably attributed to a specific core."
+msgstr "Não foi possível fixar uma thread do teste ao seu processador; nesse caso, um erro não pode ser atribuído com segurança a um núcleo específico."
+
+#: MainForm.LogRunNotes
+msgid "Memory for the large data could not be obtained; the thread computes only the small-data tasks."
+msgstr "Não foi possível obter memória para os dados grandes; a thread calcula apenas as tarefas com dados pequenos."
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1}, until stopped"
+msgstr "Teste em execução ({0}):  {1}, até parar"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1} of {2}"
+msgstr "Teste em execução ({0}):  {1} de {2}"
+
+#: MainForm.UpdateRunDisplay
+msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
+msgstr "✖ ERROS ENCONTRADOS – CPU: {0}, RAM: {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "⚠ Windows logged hardware errors (WHEA): {0}"
+msgstr "⚠ O Windows registrou erros de hardware (WHEA): {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, pause"
+msgstr "carga leve, pausa"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, {0} is computing"
+msgstr "carga leve, calculando: {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "maximum heat"
+msgstr "calor máximo"
+
+#: MainForm.UpdateRunDisplay
+msgid "large data"
+msgstr "dados grandes"
+
+#: MainForm.UpdateRunDisplay
+msgid "CPU test: {0}, now {1}   ·   verified calculations {2}   ·   errors {3}"
+msgstr "Teste de CPU: {0}, agora {1}   ·   cálculos verificados {2}   ·   erros {3}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: taking memory… {0} of {1}"
+msgstr "Teste de RAM: alocando memória… {0} de {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: {0} ({1} % of installed)   ·   pass {2}, step {3}: {4}   ·   written and verified {5}   ·   {6} GB/s   ·   errors {7}"
+msgstr "Teste de RAM: {0} ({1} % da instalada)   ·   passagem {2}, etapa {3}: {4}   ·   gravado e verificado {5}   ·   {6} GB/s   ·   erros {7}"
+
+#: MainForm.LogStatus
+msgid "Status after {0}:"
+msgstr "Status após {0}:"
+
+#: MainForm.LogStatus
+msgid "CPU load {0} %"
+msgstr "uso da CPU {0} %"
+
+#: MainForm.LogStatus
+msgid "memory in use {0} %"
+msgstr "memória em uso {0} %"
+
+#: MainForm.LogStatus
+msgid "temperature {0} °C"
+msgstr "temperatura {0} °C"
+
+#: MainForm.LogStatus
+msgid "temperature not available"
+msgstr "temperatura não disponível"
+
+#: MainForm.LogStatus
+msgid "CPU: verified {0} calculations, errors {1}"
+msgstr "CPU: {0} cálculos verificados, erros {1}"
+
+#: MainForm.LogStatus
+msgid "RAM: pass {0}, step {1}, verified {2}, errors {3}"
+msgstr "RAM: passagem {0}, etapa {1}, verificado {2}, erros {3}"
+
+#: MainForm.LogStatus
+msgid "RAM: being allocated, errors {0}"
+msgstr "RAM: em alocação, erros {0}"
+
+#: MainForm.TickRun
+msgid "The test found an error and is stopping, because the “Stop at the first error” option is on."
+msgstr "O teste encontrou um erro e está parando, porque a opção “Parar no primeiro erro” está ativada."
+
+#: MainForm.Finish
+msgid "The test has ended."
+msgstr "O teste terminou."
+
+#: MainForm.Finish
+msgid "CPU: calculations verified {0}, errors {1}"
+msgstr "CPU: cálculos verificados {0}, erros {1}"
+
+#: MainForm.Finish
+msgid "failing threads: {0}"
+msgstr "threads com erro: {0}"
+
+#: MainForm.Finish
+msgid "RAM: tested {0}, complete passes {1}, written and verified {2}, errors {3}"
+msgstr "RAM: testado {0}, passagens completas {1}, gravado e verificado {2}, erros {3}"
+
+#: MainForm.Finish
+msgid "differing bits: {0}"
+msgstr "bits diferentes: {0}"
+
+#: MainForm.Finish
+msgid "Average CPU load {0} %"
+msgstr "Uso médio da CPU {0} %"
+
+#: MainForm.Finish
+msgid "temperature at most {0} °C"
+msgstr "temperatura máxima de {0} °C"
+
+#: MainForm.Finish
+msgid "temperature not provided by Windows"
+msgstr "temperatura não fornecida pelo Windows"
+
+#: MainForm.Finish
+msgid "WHEA events: {0}"
+msgstr "eventos WHEA: {0}"
+
+#: MainForm.Finish
+msgid "DEVELOPMENT SWITCH --stopafter: from the Stop command to the end of the test and release of memory it took {0} ms"
+msgstr "OPÇÃO DE DESENVOLVIMENTO --stopafter: do comando Parar até o fim do teste e a liberação da memória, passaram-se {0} ms"
+
+#: MainForm.OpenLogFolder
+msgid "The folder could not be opened: "
+msgstr "Não foi possível abrir a pasta: "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "Arquivo de texto (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "Não foi possível salvar o relatório: "
+
+#: MainForm.OnClosing
+msgid "A test is running. Do you really want to stop it and close the program?"
+msgstr "Há um teste em execução. Deseja realmente pará-lo e fechar o programa?"
+
+#: MainForm.OnClosing
+msgid "The program was closed during the test."
+msgstr "O programa foi fechado durante o teste."
+
+#: MainForm.OnClosing
+msgid "Windows is shutting down or signing the user out – the test was ended."
+msgstr "O Windows está sendo desligado ou encerrando a sessão do usuário – o teste foi encerrado."
+
+#: MainForm.LogStartup
+msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
+msgstr "Não foi possível ler o log de eventos do Windows – os erros de hardware (WHEA) não poderão ser monitorados."
+
+#: MainForm.LogStartup
+msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
+msgstr "O Windows não registrou nenhum erro de hardware (WHEA) nos últimos 30 dias."
+
+#: MainForm.LogStartup
+msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
+msgstr "Atenção: o Windows registrou erros de hardware (WHEA) nos últimos 30 dias: {0}, o último em {1}."
+
+#: Power.Describe
+msgid "the computer runs on battery"
+msgstr "o computador está funcionando na bateria"
+
+#: Power.Describe
+msgid "charger connected"
+msgstr "carregador conectado"
+
+#: Power.Describe
+msgid "(battery {0} %)"
+msgstr "(bateria {0} %)"
+
+#: EventNote.get_WheaSource
+msgid "reported by the processor (machine check)"
+msgstr "informado pelo processador (verificação de máquina, machine check)"
+
+#: EventNote.get_WheaSource
+msgid "memory"
+msgstr "memória"
+
+#: EventNote.get_WheaSource
+msgid "usually the PCI Express bus or a device on it, not the processor or the memory"
+msgstr "geralmente o barramento PCI Express ou um dispositivo nele, não o processador nem a memória"
+
+#: EventNote.Describe
+msgid "hardware error (WHEA-Logger, event {0})"
+msgstr "erro de hardware (WHEA-Logger, evento {0})"
+
+#: EventNote.Describe
+msgid "the computer's firmware is limiting the processor speed (Kernel-Processor-Power 37)"
+msgstr "o firmware do computador está limitando a velocidade do processador (Kernel-Processor-Power 37)"
+
+#: EventNote.Describe
+msgid "the computer restarted without a clean shutdown (Kernel-Power 41)"
+msgstr "o computador foi reiniciado sem um desligamento correto (Kernel-Power 41)"
+
+#: EventNote.Describe
+msgid "system crash – blue screen (BugCheck 1001)"
+msgstr "falha do sistema – tela azul (BugCheck 1001)"
+
+#: EventNote.Describe
+msgid "the previous system shutdown was unexpected (EventLog 6008)"
+msgstr "o desligamento anterior do sistema foi inesperado (EventLog 6008)"
+
+#: Native.ErrorText
+msgid "(code {0})"
+msgstr "(código {0})"
+
+#: Fmt.Threads
+msgid "thread"
+msgstr "thread"
+
+#: Fmt.Threads
+msgid "threads"
+msgstr "threads"
+
+#: Fmt.Threads
+msgid "threads (form for 2 to 4, if the language has one)"
+msgstr "threads"
+
+#: Fmt.Cores
+msgid "core"
+msgstr "núcleo"
+
+#: Fmt.Cores
+msgid "cores"
+msgstr "núcleos"
+
+#: Fmt.Cores
+msgid "cores (form for 2 to 4, if the language has one)"
+msgstr "núcleos"
+
+#: Program.Crash
+msgid "✖  PROGRAM ERROR – the program is closing: "
+msgstr "✖  ERRO DO PROGRAMA – o programa será fechado: "
+
+#: Program.Crash
+msgid "An unexpected error occurred in the program and it will close."
+msgstr "Ocorreu um erro inesperado no programa e ele será fechado."
+
+#: Program.Crash
+msgid "This is most likely a fault of the program, but an unstable computer can cause it too. If a test was running, its log stays on disk and the program will report at its next start that the test did not finish."
+msgstr "Muito provavelmente é uma falha do programa, mas um computador instável também pode causá-la. Se havia um teste em execução, o log dele permanece no disco e o programa informará, na próxima vez que for iniciado, que o teste não terminou."
+
+#: RunSummary.get_HeatNotes
+msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
+msgstr "Durante o teste, o desempenho do processador chegou a ser limitado a {0} % do nominal (por cerca de {1} s): ele foi limitado pelo firmware do computador, por causa da temperatura ou da alimentação elétrica, ou pelo plano de energia do Windows, de modo que a carga foi mais leve."
+
+#: RunSummary.get_HeatNotes
+msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
+msgstr "Durante o teste, o Windows registrou que o firmware do computador estava limitando a velocidade do processador (registros: {0}) – normalmente por causa de superaquecimento ou de alimentação elétrica insuficiente."
+
+#: RunSummary.get_HeatNotes
+msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
+msgstr "A zona térmica do computador informou até {0} °C: o computador esquentou muito durante o teste; verifique a refrigeração."
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
+msgstr "O Windows informou um limite de desempenho do processador que chegou a {0} % do nominal; ele ficou abaixo de 100 % por cerca de {1} s."
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit of 100 % for the whole test."
+msgstr "O Windows informou um limite de desempenho do processador de 100 % durante todo o teste."
+
+#: RunSummary.get_LimitText
+msgid "Windows records of the firmware limiting the processor speed (event 37): {0}."
+msgstr "Registros do Windows sobre a limitação da velocidade do processador pelo firmware (evento 37): {0}."
+
+#: RunSummary.get_Conditions
+msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
+msgstr "O computador ficou em suspensão durante o teste ({0}); esse tempo não é contado no tempo de teste."
+
+#: RunSummary.get_Conditions
+msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
+msgstr "Não foi possível bloquear na RAM parte da memória testada ({0}), portanto o Windows pode tê-la paginado para o disco durante o teste – o teste de memória foi mais fraco do que deveria."
+
+#: RunSummary.get_Conditions
+msgid "The test ran on battery, when the processor does not run at full power – repeat it with the charger plugged in."
+msgstr "O teste foi executado na bateria, situação em que o processador não funciona com potência total – repita-o com o carregador conectado."
+
+#: RunSummary.get_Conditions
+msgid "During the test the processor frequency fell to {0} % of its highest value: the processor reduced its power according to temperature and power supply, so the load was lighter. This is common on laptops."
+msgstr "Durante o teste, a frequência do processador caiu para {0} % do valor mais alto: o processador reduziu seu desempenho de acordo com a temperatura e a alimentação elétrica, de modo que a carga foi mais leve. Isso é comum em notebooks."
+
+#: RunSummary.BigErrorsNote
+msgid "of these in the large data {0} (the cause may also be the RAM or the memory controller)"
+msgstr "destes, nos dados grandes: {0} (a causa também pode ser a RAM ou o controlador de memória)"
+
+#: RunSummary.get_FrequencyNote
+msgid "frequency {0} – {1}"
+msgstr "frequência {0} – {1}"
+
+#: RunSummary.get_FrequencyNote
+msgid "(fell to {0} % of the highest value)"
+msgstr "(queda para {0} % do valor mais alto)"
+
+#: RunSummary.get_FrozenNote
+msgid "the value did not change during the whole test, so it is probably not a real sensor"
+msgstr "o valor não mudou durante todo o teste; provavelmente não é um sensor real"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} (no time limit)."
+msgstr "O teste foi executado por {0} (sem limite de tempo)."
+
+#: RunSummary.get_Scope
+msgid "The test ran for the whole set time of {0}."
+msgstr "O teste foi executado durante todo o tempo definido de {0}."
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} of the {1} set."
+msgstr "O teste foi executado por {0} do tempo definido de {1}."
+
+#: RunSummary.get_Scope
+msgid "It stopped by itself right after the first error, because the “Stop at the first error” option was on."
+msgstr "Ele parou sozinho logo após o primeiro erro, porque a opção “Parar no primeiro erro” estava ativada."
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, without AVX instructions."
+msgstr "Processador: {0} de {1} threads sob carga, carga: {2}, sem instruções AVX."
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, with AVX instructions."
+msgstr "Processador: {0} de {1} threads sob carga, carga: {2}, com instruções AVX."
+
+#: RunSummary.get_Scope
+msgid "Memory: {0} tested, that is {1} % of the installed memory; complete passes: {2}."
+msgstr "Memória: {0} testados, ou seja, {1} % da memória instalada; passagens completas: {2}."
+
+#: RunSummary.get_NotCovered
+msgid "The RAM was not tested."
+msgstr "A RAM não foi testada."
+
+#: RunSummary.get_NotCovered
+msgid "The processor was not tested under load."
+msgstr "O processador não foi testado sob carga."
+
+#: RunSummary.get_NotCovered
+msgid "Processor threads the test did not load: {0}."
+msgstr "Threads do processador que o teste não colocou sob carga: {0}."
+
+#: RunSummary.get_NotCovered
+msgid "The light load does not heat the processor or load all cores at once; test the full load separately."
+msgstr "A carga leve não aquece o processador nem coloca todos os núcleos sob carga ao mesmo tempo; teste a carga total separadamente."
+
+#: RunSummary.get_NotCovered
+msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
+msgstr "Uma instabilidade que só aparece sob carga leve e variável (normalmente após a redução da tensão do processador) não é encontrada pela carga total – para isso existe a opção “Carga leve”."
+
+#: RunSummary.get_NotCovered
+msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
+msgstr "Os {0} % restantes da memória instalada não foram verificados: são usados pelo Windows e por outros programas ou ficaram livres como reserva."
+
+#: RunSummary.get_NotCovered
+msgid "No memory pass was completed, so not all patterns were applied to the tested memory."
+msgstr "Nenhuma passagem de memória foi concluída, portanto nem todos os padrões foram aplicados à memória testada."
+
+#: RunSummary.LoadName
+msgid "maximum heat – small data in the CPU cache"
+msgstr "calor máximo – dados pequenos no cache da CPU"
+
+#: RunSummary.LoadName
+msgid "large data – CPU, memory controller and RAM"
+msgstr "dados grandes – CPU, controlador de memória e RAM"
+
+#: RunSummary.LoadName
+msgid "light – one thread at a time with pauses"
+msgstr "leve – uma thread por vez, com pausas"
+
+#: RunSummary.LoadName
+msgid "alternating maximum heat and large data"
+msgstr "alternância entre calor máximo e dados grandes"
+
+#: RunSummary.get_Headline
+msgid "✖  The test ended with a program error: "
+msgstr "✖  O teste terminou com um erro do programa: "
+
+#: RunSummary.get_Headline
+msgid "✖  The memory test could not start: Windows did not provide any memory"
+msgstr "✖  Não foi possível iniciar o teste de memória: o Windows não forneceu nenhuma memória"
+
+#: RunSummary.get_Headline
+msgid "RAM: {0}"
+msgstr "RAM: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}, RAM: {1}"
+msgstr "CPU: {0}, RAM: {1}"
+
+#: RunSummary.get_Headline
+msgid "✖  The test found errors – {0}. The computer is not stable."
+msgstr "✖  O teste encontrou erros – {0}. O computador não é estável."
+
+#: RunSummary.get_Headline
+msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
+msgstr "⚠  Os cálculos estavam corretos, mas o Windows registrou erros de hardware (WHEA) durante o teste: {0}."
+
+#: RunSummary.get_Headline
+msgid "✔  No errors found in this test ({0}, {1})."
+msgstr "✔  Nenhum erro encontrado neste teste ({0}, {1})."
+
+#: RunSummary.get_Headline
+msgid "■  Test stopped after {0}; no errors until then."
+msgstr "■  Teste parado após {0}; nenhum erro até então."
+
+#: RunSummary.get_Headline
+msgid "The errors were injected artificially with the --inject switch."
+msgstr "Os erros foram inseridos artificialmente com a opção --inject."
+
+#: RunSummary.get_Advice
+msgid "This is most likely a fault of the program, not of the computer – but an unstable computer can also make a program fail. Details are in the log."
+msgstr "Muito provavelmente é uma falha do programa, não do computador – mas um computador instável também pode fazer um programa falhar. Os detalhes estão no log."
+
+#: RunSummary.get_Advice
+msgid "Close other programs or enter a smaller amount of memory and start the test again."
+msgstr "Feche os outros programas ou informe uma quantidade menor de memória e inicie o teste novamente."
+
+#: RunSummary.get_Advice
+msgid "An error found is a reliable finding – a sound computer always gets these calculations and writes right. Try turning off XMP/EXPO and overclocking in the BIOS, check the cooling and the seating of the modules, and test the memory modules one at a time. Details are in the log."
+msgstr "Um erro encontrado é uma constatação confiável – um computador em perfeito estado sempre acerta esses cálculos e gravações. Tente desativar o XMP/EXPO e o overclock no BIOS, verifique a refrigeração e o encaixe dos módulos e teste os módulos de memória um de cada vez. Os detalhes estão no log."
+
+#: RunSummary.get_Advice
+msgid "Errors in the large data ({0}) may come from the processor core, the memory controller or the RAM itself."
+msgstr "Os erros nos dados grandes ({0}) podem vir do núcleo do processador, do controlador de memória ou da própria RAM."
+
+#: RunSummary.get_Advice
+msgid "The hardware caught the error by itself and as a rule corrected it, so it did not show in the test results. It may be reported by the processor or the memory, but also by the PCI Express bus or a device on it – each record in the log and in the Windows Event Viewer says which. Errors of the processor or the memory are a sign that the computer runs on the edge, typically with overclocking or too low a voltage."
+msgstr "O próprio hardware detectou o erro e, em regra, o corrigiu, por isso ele não apareceu nos resultados do teste. Ele pode ser informado pelo processador ou pela memória, mas também pelo barramento PCI Express ou por um dispositivo nele – cada registro no log e no Visualizador de Eventos do Windows indica qual. Erros do processador ou da memória são um sinal de que o computador funciona no limite, normalmente com overclock ou com tensão baixa demais."
+
+#: RunSummary.get_Advice
+msgid "The test was stopped before it finished, so it tells less. For a more reliable result let it run to the end – at least an hour, and preferably several hours for new modules or after enabling XMP/EXPO."
+msgstr "O teste foi parado antes de terminar, portanto revela menos. Para um resultado mais confiável, deixe-o ir até o fim – pelo menos uma hora e, de preferência, várias horas no caso de módulos novos ou após a ativação do XMP/EXPO."
+
+#: RunSummary.get_Advice
+msgid "The computer worked correctly in this test."
+msgstr "O computador funcionou corretamente neste teste."
+
+#: RunSummary.get_Advice
+msgid "But the test took only {0}: a test this short reveals only gross faults and does not prove stability. Let it run for at least an hour."
+msgstr "Mas o teste durou apenas {0}: um teste tão curto revela apenas falhas graves e não comprova a estabilidade. Deixe-o em execução por pelo menos uma hora."
+
+#: RunSummary.get_Advice
+msgid "But it is too short to prove stability: some faults show only after hours. Let it run for at least an hour, and for several hours with new modules or after enabling XMP/EXPO."
+msgstr "Mas ele é curto demais para comprovar a estabilidade: algumas falhas só aparecem depois de horas. Deixe-o em execução por pelo menos uma hora e, no caso de módulos novos ou após a ativação do XMP/EXPO, por várias horas."
+
+#: RunSummary.get_Advice
+msgid "That raises confidence but does not prove stability: some faults show only after many hours or only in situations this test does not create."
+msgstr "Isso aumenta a confiança, mas não comprova a estabilidade: algumas falhas só aparecem depois de muitas horas ou apenas em situações que este teste não cria."
+
+#: RunSummary.get_Advice
+msgid "For a definite verdict on the memory, also use a tester that boots from USB outside Windows."
+msgstr "Para um veredito definitivo sobre a memória, use também um testador que inicialize a partir de USB, fora do Windows."
+
+#: Report.AppendSystem
+msgid "Processor"
+msgstr "Processador"
+
+#: Report.AppendSystem
+msgid "Cores and threads"
+msgstr "Núcleos e threads"
+
+#: Report.AppendSystem
+msgid "AVX load"
+msgstr "Carga AVX"
+
+#: Report.AppendSystem
+msgid "no – {0}"
+msgstr "não – {0}"
+
+#: Report.AppendSystem
+msgid "yes"
+msgstr "sim"
+
+#: Report.AppendSystem
+msgid "Memory modules"
+msgstr "Módulos de memória"
+
+#: Report.AppendSystem
+msgid "System"
+msgstr "Sistema"
+
+#: Report.AppendSystem
+msgid "Program"
+msgstr "Programa"
+
+#: Report.Build
+msgid " – report"
+msgstr " – relatório"
+
+#: Report.Build
+msgid "Created: "
+msgstr "Criado em: "
+
+#: Report.Build
+msgid "Computer"
+msgstr "Computador"
+
+#: Report.Build
+msgid "Last test"
+msgstr "Último teste"
+
+#: Report.Build
+msgid "Scope of the test"
+msgstr "Escopo do teste"
+
+#: Report.Build
+msgid "What it means"
+msgstr "O que significa"
+
+#: Report.Build
+msgid "Tested"
+msgstr "Testado"
+
+#: Report.Build
+msgid "Started"
+msgstr "Início"
+
+#: Report.Build
+msgid "Duration"
+msgstr "Duração"
+
+#: Report.Build
+msgid "{0} (no time limit)"
+msgstr "{0} (sem limite de tempo)"
+
+#: Report.Build
+msgid "{0} of the {1} set"
+msgstr "{0} do tempo definido de {1}"
+
+#: Report.Build
+msgid "CPU test"
+msgstr "Teste de CPU"
+
+#: Report.Build
+msgid "without AVX"
+msgstr "sem AVX"
+
+#: Report.Build
+msgid "with AVX"
+msgstr "com AVX"
+
+#: Report.Build
+msgid "Verified calculations"
+msgstr "Cálculos verificados"
+
+#: Report.Build
+msgid "CPU errors"
+msgstr "Erros de CPU"
+
+#: Report.Build
+msgid "RAM test"
+msgstr "Teste de RAM"
+
+#: Report.Build
+msgid "{0} = {1} % of installed memory, {2}, locked in RAM: {3}"
+msgstr "{0} = {1} % da memória instalada, {2}, bloqueado na RAM: {3}"
+
+#: Report.Build
+msgid "Passes"
+msgstr "Passagens"
+
+#: Report.Build
+msgid "{0} complete; written and verified in total {1}"
+msgstr "{0} completas; total gravado e verificado: {1}"
+
+#: Report.Build
+msgid "RAM errors"
+msgstr "Erros de RAM"
+
+#: Report.Build
+msgid "WHEA events"
+msgstr "Eventos WHEA"
+
+#: Report.Build
+msgid "Computer sleep"
+msgstr "Suspensão do PC"
+
+#: Report.Build
+msgid "{0} during the test; not counted in the test time"
+msgstr "{0} durante o teste; não contado no tempo de teste"
+
+#: Report.Build
+msgid "average {0} %"
+msgstr "média de {0} %"
+
+#: Report.Build
+msgid "Performance limit"
+msgstr "Limite de desempenho"
+
+#: Report.Build
+msgid "Power"
+msgstr "Alimentação"
+
+#: Report.Build
+msgid "charger connected for the whole test"
+msgstr "carregador conectado durante todo o teste"
+
+#: Report.Build
+msgid "at least part of the test ran on battery"
+msgstr "pelo menos parte do teste foi executada na bateria"
+
+#: Report.Build
+msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
+msgstr "no máximo {0} °C (zona térmica ACPI – não necessariamente a temperatura dos núcleos)"
+
+#: Report.Build
+msgid "Windows does not provide it without a driver"
+msgstr "o Windows não a fornece sem um driver"
+
+#: Report.Build
+msgid "Log on disk"
+msgstr "Log no disco"
+
+#: RamTest.Pass
+msgid "random data"
+msgstr "dados aleatórios"
+
+#: RamTest.Pass
+msgid "alternating bits 01 and 10"
+msgstr "bits alternados 01 e 10"
+
+#: RamTest.Pass
+msgid "all zeros and all ones"
+msgstr "apenas zeros e apenas uns"
+
+#: RamTest.Pass
+msgid "checkerboard"
+msgstr "xadrez"
+
+#: RamTest.Pass
+msgid "walking zero"
+msgstr "bit 0 deslizante"
+
+#: RamTest.Pass
+msgid "walking one"
+msgstr "bit 1 deslizante"
+
+#: RamTest.Pass
+msgid "address as data"
+msgstr "endereço como dado"
+
+#: RunLog.CheckUnfinished
+msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
+msgstr "na inicialização seguinte do programa, constatou-se que este teste não terminou corretamente. Último sinal de atividade: {0}."
+
+#: RunLog.CheckUnfinished
+msgid "Windows has not restarted since then."
+msgstr "O Windows não foi reiniciado desde então."
+
+#: RunLog.CheckUnfinished
+msgid "Windows has started again since then."
+msgstr "O Windows foi iniciado novamente desde então."
+
+#: SysInfo.get_Modules
+msgid ", set to {0} MHz"
+msgstr ", configurado para {0} MHz"
+
+#: SysInfo.get_Modules
+msgid " (module reports {0} MHz)"
+msgstr " (o módulo informa {0} MHz)"
+
+#: SysInfo.Init
+msgid "unknown processor"
+msgstr "processador desconhecido"
+
+#: SysInfo.get_Runtime
+msgid "32-bit process"
+msgstr "processo de 32 bits"
+
+#: SysInfo.get_Runtime
+msgid "64-bit process"
+msgstr "processo de 64 bits"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "Igual ao sistema"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "Claro"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "Escuro"

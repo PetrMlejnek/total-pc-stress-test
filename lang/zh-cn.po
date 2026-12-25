@@ -1,0 +1,1521 @@
+# 简体中文 translation of Total PC Stress Test.
+# Machine translation that no native speaker has reviewed yet. Corrections are welcome: see CONTRIBUTING.md.
+msgid ""
+msgstr ""
+"Language: zh-cn\n"
+"X-Native-Name: 简体中文\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: CoreGridControl.OnPaint
+msgid "errors: {0}"
+msgstr "错误: {0}"
+
+#: StartConfirmDialog..ctor
+msgid "Before you start the test"
+msgstr "开始测试之前"
+
+#: StartConfirmDialog..ctor
+msgid "Save your work first"
+msgstr "请先保存您的工作"
+
+#: StartConfirmDialog..ctor
+msgid "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs."
+msgstr "不稳定的计算机在测试期间可能死机或自行重启。其他程序中未保存的工作将会丢失 – 请先保存，并且最好关闭这些程序。"
+
+#: StartConfirmDialog..ctor
+msgid "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."
+msgstr "⚠ 计算机正在使用电池供电{0}。请接上充电器：使用电池时处理器不会全速运行，而且测试会很快耗尽电池电量。"
+
+#: StartConfirmDialog..ctor
+msgid "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface."
+msgstr "测试会让处理器的发热达到最大。请确认散热正常；笔记本电脑请接上充电器，并放在坚硬的平面上。"
+
+#: StartConfirmDialog..ctor
+msgid "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."
+msgstr "测试会占用几乎全部空闲内存（{0}）。测试运行期间，Windows 和其他程序的响应会变慢。"
+
+#: StartConfirmDialog..ctor
+msgid "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off."
+msgstr "测试运行期间，日志会持续保存到磁盘。如果计算机在测试期间死机或重启，程序会在下次启动时告知测试中断的时间。"
+
+#: StartConfirmDialog..ctor
+msgid "Start test"
+msgstr "开始测试"
+
+#: StartConfirmDialog..ctor
+msgid "Cancel"
+msgstr "取消"
+
+#: CpuTest.Worker
+msgid "large data in memory"
+msgstr "内存中的大块数据"
+
+#: CpuTest.Worker
+msgid "integer"
+msgstr "整数"
+
+#: CpuTest.Worker
+msgid "floating point"
+msgstr "浮点"
+
+#: Kernels.get_AvxProblem
+msgid "turned off by the --noavx switch"
+msgstr "已通过 --noavx 开关关闭"
+
+#: Kernels.get_AvxProblem
+msgid "the processor or Windows does not support AVX instructions"
+msgstr "处理器或 Windows 不支持 AVX 指令"
+
+#: Kernels.get_AvxProblem
+msgid "could not get memory for the code"
+msgstr "无法为代码获取内存"
+
+#: Kernels.get_AvxProblem
+msgid "the system did not allow running custom machine code"
+msgstr "系统不允许运行自定义机器码"
+
+#: Kernels.get_AvxProblem
+msgid "the program is not running on an x86 or x64 processor"
+msgstr "程序未在 x86 或 x64 处理器上运行"
+
+#: Kernels.get_SelfTestError
+msgid "The check calculation at program start gave a wrong result"
+msgstr "程序启动时的校验计算结果错误"
+
+#: App.get_Title
+msgid " – CPU & RAM stress test for desktops and laptops"
+msgstr " – 适用于台式机和笔记本电脑的 CPU 和内存压力测试"
+
+#: MainForm.DurationName
+msgid "Until stopped"
+msgstr "直到停止"
+
+#: MainForm.DurationName
+msgid "10 minutes"
+msgstr "10 分钟"
+
+#: MainForm.DurationName
+msgid "30 minutes"
+msgstr "30 分钟"
+
+#: MainForm.DurationName
+msgid "1 hour"
+msgstr "1 小时"
+
+#: MainForm.DurationName
+msgid "3 hours"
+msgstr "3 小时"
+
+#: MainForm.DurationName
+msgid "8 hours"
+msgstr "8 小时"
+
+#: MainForm.BuildUi
+msgid "CPU and RAM"
+msgstr "CPU 和内存"
+
+#: MainForm.BuildUi
+msgid "CPU only"
+msgstr "仅 CPU"
+
+#: MainForm.BuildUi
+msgid "RAM only"
+msgstr "仅内存"
+
+#: MainForm.BuildUi
+msgid "►  Start test"
+msgstr "►  开始测试"
+
+#: MainForm.BuildUi
+msgid "■  Stop"
+msgstr "■  停止"
+
+#: MainForm.BuildUi
+msgid "What to test:"
+msgstr "测试对象:"
+
+#: MainForm.BuildUi
+msgid "Duration:"
+msgstr "测试时长:"
+
+#: MainForm.BuildUi
+msgid "Window appearance: light, dark, or the same as the system"
+msgstr "窗口外观：浅色、深色或跟随系统"
+
+#: MainForm.BuildUi
+msgid "Got it, hide"
+msgstr "知道了，隐藏"
+
+#: MainForm.BuildUi
+msgid "CPU load: measuring…"
+msgstr "CPU 使用率: 正在测量…"
+
+#: MainForm.BuildUi
+msgid "RAM: measuring…"
+msgstr "内存: 正在测量…"
+
+#: MainForm.BuildUi
+msgid "— frequency in % of peak"
+msgstr "— 频率占峰值的百分比"
+
+#: MainForm.BuildUi
+msgid "Test"
+msgstr "测试"
+
+#: MainForm.BuildUi
+msgid "Log"
+msgstr "日志"
+
+#: MainForm.BuildUi
+msgid "What the test can and cannot do"
+msgstr "测试能做什么、不能做什么"
+
+#: MainForm.BuildUi
+msgid "free software (MIT license), no warranty"
+msgstr "自由软件（MIT 许可证），不提供任何担保"
+
+#: MainForm.BuildUi
+msgid "Download updates"
+msgstr "下载更新"
+
+#: MainForm.BuildUi
+msgid "Project page (GitHub)"
+msgstr "项目主页 (GitHub)"
+
+#: MainForm.BuildUi
+msgid "Support the author"
+msgstr "支持作者"
+
+#: MainForm.OpenUrl
+msgid "\n\nThe address has been copied to the clipboard."
+msgstr "\n\n网址已复制到剪贴板。"
+
+#: MainForm.OpenUrl
+msgid "The link could not be opened:\n"
+msgstr "无法打开链接:\n"
+
+#: MainForm.FitReport
+msgid "no test has run yet"
+msgstr "尚未运行过测试"
+
+#: MainForm.FitReport
+msgid "measuring…"
+msgstr "正在测量…"
+
+#: MainForm.FitReport
+msgid "Result"
+msgstr "结果"
+
+#: MainForm.FitReport
+msgid "Ready"
+msgstr "就绪"
+
+#: MainForm.FitReport
+msgid "Running"
+msgstr "正在运行"
+
+#: MainForm.FitReport
+msgid "Errors"
+msgstr "发现错误"
+
+#: MainForm.FitReport
+msgid "Failed"
+msgstr "失败"
+
+#: MainForm.FitReport
+msgid "Caution"
+msgstr "警告"
+
+#: MainForm.FitReport
+msgid "No errors"
+msgstr "无错误"
+
+#: MainForm.FitReport
+msgid "Stopped"
+msgstr "已停止"
+
+#: MainForm.FitReport
+msgid "the computer is not stable"
+msgstr "计算机不稳定"
+
+#: MainForm.FitReport
+msgid "Windows reports WHEA errors"
+msgstr "Windows 报告 WHEA 错误"
+
+#: MainForm.FitReport
+msgid "no errors so far"
+msgstr "目前无错误"
+
+#: MainForm.FitReport
+msgid "CPU"
+msgstr "CPU"
+
+#: MainForm.FitReport
+msgid "RAM"
+msgstr "内存"
+
+#: MainForm.FitReport
+msgid "Test time"
+msgstr "测试时间"
+
+#: MainForm.FitReport
+msgid "no test running"
+msgstr "当前未运行测试"
+
+#: MainForm.FitReport
+msgid "ran to the end"
+msgstr "已完整运行"
+
+#: MainForm.FitReport
+msgid "stopped early"
+msgstr "已提前停止"
+
+#: MainForm.FitReport
+msgid "until stopped"
+msgstr "直到停止"
+
+#: MainForm.FitReport
+msgid "remaining {0}"
+msgstr "剩余 {0}"
+
+#: MainForm.FitReport
+msgid "Errors found"
+msgstr "发现的错误"
+
+#: MainForm.FitReport
+msgid "CPU load"
+msgstr "CPU 使用率"
+
+#: MainForm.FitReport
+msgid "frequency unknown"
+msgstr "频率未知"
+
+#: MainForm.FitReport
+msgid "RAM in use"
+msgstr "内存占用"
+
+#: MainForm.FitReport
+msgid "Temperature"
+msgstr "温度"
+
+#: MainForm.FitReport
+msgid "not provided by Windows"
+msgstr "Windows 不提供"
+
+#: MainForm.FitReport
+msgid "ACPI thermal zone"
+msgstr "ACPI 热区"
+
+#: MainForm.BuildTestTab
+msgid "Alternating: maximum heat and large data (recommended)"
+msgstr "交替：最大发热和大块数据（推荐）"
+
+#: MainForm.BuildTestTab
+msgid "Maximum heat – small data in the CPU cache"
+msgstr "最大发热 – CPU 缓存内的小块数据"
+
+#: MainForm.BuildTestTab
+msgid "Large data – CPU, memory controller and RAM"
+msgstr "大块数据 – CPU、内存控制器和内存"
+
+#: MainForm.BuildTestTab
+msgid "Light load – one thread at a time with pauses (CPU only)"
+msgstr "轻负载 – 线程逐个运行，中间有停顿（仅 CPU）"
+
+#: MainForm.BuildTestTab
+msgid "All ({0})"
+msgstr "全部 ({0})"
+
+#: MainForm.BuildTestTab
+msgid "No AVX: {0}."
+msgstr "无 AVX：{0}。"
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions."
+msgstr "负载使用 AVX 指令。"
+
+#: MainForm.BuildTestTab
+msgid "The load uses AVX instructions (32-bit program: lighter)."
+msgstr "负载使用 AVX 指令（32 位程序：负载较轻）。"
+
+#: MainForm.BuildTestTab
+msgid "CPU load:"
+msgstr "CPU 负载:"
+
+#: MainForm.BuildTestTab
+msgid "Threads to load:"
+msgstr "负载线程数:"
+
+#: MainForm.BuildTestTab
+msgid "Stop at the first error"
+msgstr "发现首个错误时停止"
+
+#: MainForm.BuildTestTab
+msgid "The test ends as soon as it finds the first CPU or RAM error. Useful when tuning settings: no need to wait for the end of the test."
+msgstr "测试一旦发现第一个 CPU 或内存错误就会结束。适合在调整设置时使用：不必等到测试结束。"
+
+#: MainForm.BuildTestTab
+msgid "Maximum"
+msgstr "最大值"
+
+#: MainForm.BuildTestTab
+msgid "Memory to test:"
+msgstr "测试内存量:"
+
+#: MainForm.BuildTestTab
+msgid "Load of the individual processor threads (logical processors) over the last minute. A thread that computed a wrong result is marked in red."
+msgstr "各处理器线程（逻辑处理器）最近一分钟的使用率。计算出错误结果的线程会以红色标出。"
+
+#: MainForm.BuildLogTab
+msgid "Open the log folder"
+msgstr "打开日志文件夹"
+
+#: MainForm.BuildLogTab
+msgid "Save report…"
+msgstr "保存报告…"
+
+#: MainForm.AboutText
+msgid "The program is meant for desktops and laptops running Windows."
+msgstr "本程序适用于运行 Windows 的台式机和笔记本电脑。"
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM DOES"
+msgstr "程序能做什么"
+
+#: MainForm.AboutText
+msgid "CPU test: every processor thread keeps computing tasks whose correct result is known in advance and checks every result. A wrong result means that the processor – or its power delivery, cooling or BIOS settings – does not work reliably. The load uses AVX instructions, integers, floating point and large blocks of data, and each thread is pinned to its core, so the program can tell which core computed wrongly."
+msgstr "CPU 测试：每个处理器线程不断计算已预先知道正确结果的任务，并检查每一个结果。结果错误说明处理器 – 或者其供电、散热或 BIOS 设置 – 工作不可靠。负载使用 AVX 指令、整数运算、浮点运算和大块数据，每个线程都绑定到各自的核心，因此程序能够判断是哪个核心算错了。"
+
+#: MainForm.AboutText
+msgid "RAM test: the program takes the free memory, locks it so that Windows cannot page it out to disk, and keeps writing patterns into it (random data, all zeros and ones, checkerboard, walking bit, address as data) and reading them back. For every error it records the address, what was written and what was read."
+msgstr "内存测试：程序占用空闲内存并将其锁定，使 Windows 无法把它换出到磁盘，然后不断向其中写入数据模式（随机数据、全 0 和全 1、棋盘格、走步位、地址作为数据）并读回。对于每个错误，程序都会记录地址、写入的内容和读出的内容。"
+
+#: MainForm.AboutText
+msgid "Light load (one of the CPU load settings): the processor threads compute one after another, with pauses in between when nothing computes. A computer that is unstable only under a light, changing load – typically after undervolting the processor – often passes the full load and shows the error only here. This load does not heat the processor and does not replace the full load."
+msgstr "轻负载（CPU 负载选项之一）：处理器线程逐个进行计算，中间有不进行任何计算的停顿。只在变化的轻负载下才不稳定的计算机 – 通常是在处理器降压之后 – 往往能通过满负载，只有在这里才会出错。这种负载不会使处理器发热，也不能代替满负载。"
+
+#: MainForm.AboutText
+msgid "All the while it watches whether Windows has logged a hardware error (WHEA-Logger events in the System event log)."
+msgstr "在此期间，程序一直监视 Windows 是否记录了硬件错误（“系统”事件日志中的 WHEA-Logger 事件）。"
+
+#: MainForm.AboutText
+msgid "It also watches whether Windows or the computer's firmware limit the processor performance (performance limit, Kernel-Processor-Power record 37) and whether the thermal zone reports a high temperature. That is not an error, only a note beside the result: the load was lighter, or the cooling needs a check."
+msgstr "程序还会监视 Windows 或计算机固件是否限制了处理器性能（性能限制、Kernel-Processor-Power 37 记录），以及热区是否报告高温。这不是错误，只是结果旁的一条备注：负载较轻，或者需要检查散热。"
+
+#: MainForm.AboutText
+msgid "WHAT THE PROGRAM CANNOT DO"
+msgstr "程序不能做什么"
+
+#: MainForm.AboutText
+msgid "Memory currently used by Windows and running programs cannot be tested. The program therefore checks only the free part and shows before the start what share of the installed memory that is. For a definite verdict on a faulty module, use a tester that boots from USB outside Windows (for example MemTest86 or Memtest86+) – it sees all of the memory."
+msgstr "Windows 和正在运行的程序当前占用的内存无法测试。因此程序只检查空闲部分，并在开始前显示这部分占已安装内存的比例。要对有故障的内存条作出确定的判断，请使用在 Windows 之外从 USB 启动的测试工具（例如 MemTest86 或 Memtest86+） – 它能看到全部内存。"
+
+#: MainForm.AboutText
+msgid "The address of a memory error is an address inside this program. Which module the error is on cannot be determined from Windows without a driver – test the modules one at a time."
+msgstr "内存错误的地址是本程序内部的地址。没有驱动程序，就无法在 Windows 中确定错误位于哪根内存条上 – 请逐根测试内存条。"
+
+#: MainForm.AboutText
+msgid "Windows does not provide the processor core temperature without a special driver. The program shows only the temperature of an ACPI thermal zone, if the computer has one; desktops mostly do not. Watch temperatures with the tool from your motherboard or processor maker."
+msgstr "没有专用驱动程序，Windows 就不提供处理器核心温度。程序只显示 ACPI 热区的温度（如果计算机有热区）；台式机大多没有。请使用主板或处理器制造商提供的工具监视温度。"
+
+#: MainForm.AboutText
+msgid "The load does not use AVX-512 instructions."
+msgstr "负载不使用 AVX-512 指令。"
+
+#: MainForm.AboutText
+msgid "On 32-bit Windows the program tests at most about 1 GB of memory at once – no more fits into the address space of a 32-bit program. Calculations are also slower there, so the processor load is somewhat lighter than on 64-bit Windows."
+msgstr "在 32 位 Windows 上，程序一次最多测试约 1 GB 内存 – 32 位程序的地址空间容纳不下更多。那里的计算也较慢，因此处理器负载比在 64 位 Windows 上略轻。"
+
+#: MainForm.AboutText
+msgid "LAPTOPS"
+msgstr "笔记本电脑"
+
+#: MainForm.AboutText
+msgid "Plug in the charger. On battery the processor does not run at full power, so the test is lighter, and the battery drains quickly. The program warns you when the computer runs on battery."
+msgstr "请接上充电器。使用电池时处理器不会全速运行，因此测试强度较低，而且电池电量会很快耗尽。计算机使用电池供电时，程序会发出警告。"
+
+#: MainForm.AboutText
+msgid "Under full load a laptop commonly lowers the processor frequency to avoid overheating. That is not an error – the program shows the drop in the chart (orange line) and writes it to the log. The load is then lighter, though."
+msgstr "在满负载下，笔记本电脑通常会降低处理器频率以避免过热。这不是错误 – 程序会在图表中显示频率下降（橙色线）并写入日志。不过此时负载较轻。"
+
+#: MainForm.AboutText
+msgid "Put the laptop on a hard surface so that its vents stay clear."
+msgstr "请将笔记本电脑放在坚硬的平面上，使通风口保持畅通。"
+
+#: MainForm.AboutText
+msgid "HOW TO READ THE RESULT"
+msgstr "如何解读结果"
+
+#: MainForm.AboutText
+msgid "An error found is a reliable finding: a sound computer always gets these tasks right."
+msgstr "发现的错误是可靠的结论：完好的计算机总能算对这些任务。"
+
+#: MainForm.AboutText
+msgid "A test without errors raises confidence but does not prove stability. The result therefore reads “No errors found in this test” and states the scope of the test: how long it ran, how many threads it loaded, with which load and how much memory it checked. The longer it runs, the more it tells; after replacing modules or the processor and after enabling XMP/EXPO, let it run for several hours."
+msgstr "没有错误的测试能增加信心，但不能证明稳定性。因此结果写的是“本次测试未发现错误”，并说明测试范围：运行了多久、给多少个线程施加了负载、使用哪种负载、检查了多少内存。运行时间越长，结果越有说服力；更换内存条或处理器之后，以及启用 XMP/EXPO 之后，请让测试运行数小时。"
+
+#: MainForm.AboutText
+msgid "If the computer freezes, restarts or shows a blue screen during the test, that is a result too: it is not stable. The log is saved continuously and the program tells you at its next start when the test broke off."
+msgstr "如果计算机在测试期间死机、重启或出现蓝屏，这也是一种结果：计算机不稳定。日志会持续保存，程序会在下次启动时告知测试中断的时间。"
+
+#: MainForm.LogStartup
+msgid "Processor: "
+msgstr "处理器: "
+
+#: MainForm.LogStartup
+msgid "Memory: "
+msgstr "内存: "
+
+#: MainForm.LogStartup
+msgid "{0} installed, {1} usable by Windows"
+msgstr "已安装 {0}，Windows 可用 {1}"
+
+#: MainForm.LogStartup
+msgid "System: "
+msgstr "系统: "
+
+#: MainForm.LogStartup
+msgid "Program: "
+msgstr "程序: "
+
+#: MainForm.LogStartup
+msgid "AVX load: not available – {0}"
+msgstr "AVX 负载: 不可用 – {0}"
+
+#: MainForm.LogStartup
+msgid "AVX load: available"
+msgstr "AVX 负载: 可用"
+
+#: MainForm.LogStartup
+msgid "DEVELOPMENT SWITCHES at program start: "
+msgstr "程序启动时的开发用开关: "
+
+#: MainForm.UnfinishedText
+msgid "The previous test{0} did not finish properly. Started {1}, last sign of life {2} – after {3} of testing."
+msgstr "上次测试{0}未正常结束。开始于 {1}，最后一次活动记录于 {2} – 此时已测试 {3}。"
+
+#: MainForm.UnfinishedText
+msgid "Windows logged: "
+msgstr "Windows 的记录: "
+
+#: MainForm.UnfinishedText
+msgid "… and more records, see the log."
+msgstr "… 以及更多记录，见日志。"
+
+#: MainForm.UnfinishedText
+msgid "Log of that test: "
+msgstr "该测试的日志: "
+
+#: MainForm.RebootText
+msgid "Windows has not restarted since then: the program was terminated or crashed, and the computer kept running."
+msgstr "此后 Windows 没有重新启动：程序被终止或自行崩溃，而计算机继续运行。"
+
+#: MainForm.RebootText
+msgid "The test ran on battery, though – a drained battery may also be the cause."
+msgstr "不过测试是在电池供电下运行的 – 电池耗尽也可能是原因。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then and logged an unexpected shutdown or a system crash: the computer most likely froze, restarted by itself or lost power during the test. That is a sign that it is not stable."
+msgstr "此后 Windows 重新启动过，并记录了意外关机或系统崩溃：计算机很可能在测试期间死机、自行重启或断电。这表明计算机不稳定。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then; what it logged about that is being looked up."
+msgstr "此后 Windows 重新启动过；正在查找它对此的记录。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then. The Windows event log could not be read, so it cannot be told whether the computer was shut down properly or froze or crashed during the test – the latter would mean that it is not stable."
+msgstr "此后 Windows 重新启动过。无法读取 Windows 事件日志，因此无法判断计算机是正常关机，还是在测试期间死机或崩溃 – 后者意味着计算机不稳定。"
+
+#: MainForm.RebootText
+msgid "Windows has started again since then, but it logged no unexpected shutdown or system crash: most likely the program was ended and the computer was then shut down or restarted properly. By itself this says nothing about the stability of the computer."
+msgstr "此后 Windows 重新启动过，但没有记录意外关机或系统崩溃：很可能是程序被结束，随后计算机正常关机或重启。仅凭这一点无法说明计算机是否稳定。"
+
+#: MainForm.UpdateBanner
+msgid "The processor computes wrongly even without load, or the program does not support this processor."
+msgstr "处理器在没有负载时也计算错误，或者程序不支持此处理器。"
+
+#: MainForm.UpdateBanner
+msgid "The computer is running on battery. Plug in the charger: on battery the processor does not run at full power, so the test is lighter, and the battery drains quickly."
+msgstr "计算机正在使用电池供电。请接上充电器：使用电池时处理器不会全速运行，因此测试强度较低，而且电池电量会很快耗尽。"
+
+#: MainForm.UpdateRamLabel
+msgid "= {0} % of the installed {1}   ·   free right now: {2}"
+msgstr "= 已安装 {1} 的 {0} %   ·   当前空闲: {2}"
+
+#: MainForm.UpdateRamLabel
+msgid "Caution: less than the recommended reserve of {0} will stay free. Windows and other programs may stop responding during the test."
+msgstr "警告：保持空闲的内存将少于建议的预留量 {0}。测试期间 Windows 和其他程序可能停止响应。"
+
+#: MainForm.UpdateRamLabel
+msgid "At most {0} can be tested at once: the program runs as 32-bit, with only {1} of addresses for itself and the tested memory. 64-bit Windows has no such limit."
+msgstr "一次最多可测试 {0}：程序以 32 位方式运行，自身和被测内存合计只有 {1} 的地址空间。64 位 Windows 没有此限制。"
+
+#: MainForm.UpdateRamLabel
+msgid "A reserve of {0} stays free so that Windows and other programs keep responding during the test. Memory they are using right now cannot be tested."
+msgstr "预留的 {0} 保持空闲，使 Windows 和其他程序在测试期间保持响应。它们当前占用的内存无法测试。"
+
+#: MainForm.UpdateRamLabel
+msgid " Because of the reserve, memory in use stays below 100 % during the test."
+msgstr " 由于这部分预留，测试期间内存占用不会达到 100 %。"
+
+#: MainForm.UpdateButtons
+msgid "The log of every test is saved as it runs to the folder: "
+msgstr "每次测试的日志都会在测试运行期间保存到文件夹: "
+
+#: MainForm.UpdateButtons
+msgid "The log of this test is being saved to: "
+msgstr "本次测试的日志正在保存到: "
+
+#: MainForm.ShowIdle
+msgid "Choose what to test and for how long, then press Start test."
+msgstr "请选择测试对象和时长，然后按“开始测试”。"
+
+#: MainForm.SetErrorsTile
+msgid "CPU {0} · RAM {1} · WHEA {2}"
+msgstr "CPU {0} · 内存 {1} · WHEA {2}"
+
+#: MainForm.RamSummaryLine
+msgid "RAM test: {0} ({1} % of installed)   ·   complete passes {2}   ·   written and verified {3}   ·   errors {4}"
+msgstr "内存测试: {0} (占已安装的 {1} %)   ·   完整轮数 {2}   ·   已写入并校验 {3}   ·   错误 {4}"
+
+#: MainForm.OnUiTick
+msgid "Memory modules: "
+msgstr "内存条: "
+
+#: MainForm.CheckPower
+msgid "⚠  The computer switched to battery{0}. On battery the processor does not run at full power and the test drains it quickly – plug in the charger."
+msgstr "⚠  计算机已切换到电池供电{0}。使用电池时处理器不会全速运行，而且测试会很快耗尽电池电量 – 请接上充电器。"
+
+#: MainForm.CheckPower
+msgid "The charger is connected again."
+msgstr "充电器已重新连接。"
+
+#: MainForm.TrackFrequency
+msgid "▼  The processor frequency fell to {0}, that is to {1} % of the highest value in this test ({2}). The processor reduces its power according to temperature and power supply; this is common on laptops. It is not an error, the load is just lighter."
+msgstr "▼  处理器频率降至 {0}，即本次测试最高值（{2}）的 {1} %。处理器会根据温度和供电情况降低性能；这在笔记本电脑上很常见。这不是错误，只是负载较轻。"
+
+#: MainForm.TrackFrequency
+msgid "Further drops are no longer logged."
+msgstr "之后的频率下降不再记录。"
+
+#: MainForm.TrackFrequency
+msgid "▲  The processor frequency is back at {0}."
+msgstr "▲  处理器频率已恢复到 {0}。"
+
+#: MainForm.TrackLimit
+msgid "▼  The processor performance is limited to {0} % of nominal (the Windows “% Performance Limit” figure). It is limited by the computer's firmware because of temperature or power supply, or by the Windows power plan. It is not an error, the load is just lighter."
+msgstr "▼  处理器性能被限制为额定值的 {0} %（Windows 的“% Performance Limit”数值）。限制来自计算机固件（由于温度或供电），或来自 Windows 电源计划。这不是错误，只是负载较轻。"
+
+#: MainForm.TrackLimit
+msgid "Further performance limits are no longer logged."
+msgstr "之后的性能限制不再记录。"
+
+#: MainForm.TrackLimit
+msgid "▲  The limit on processor performance has ended."
+msgstr "▲  处理器性能限制已结束。"
+
+#: MainForm.OnSample
+msgid "[made-up record]"
+msgstr "[人为插入的记录]"
+
+#: MainForm.OnSample
+msgid "▲  The computer's thermal zone reports {0} °C. The computer is very hot – check the cooling. The program itself does not stop the test because of temperature."
+msgstr "▲  计算机的热区报告 {0} °C。计算机温度很高 – 请检查散热。程序本身不会因为温度而停止测试。"
+
+#: MainForm.ShowSample
+msgid "CPU load: {0} %"
+msgstr "CPU 使用率: {0} %"
+
+#: MainForm.ShowSample
+msgid "frequency {0}"
+msgstr "频率 {0}"
+
+#: MainForm.ShowSample
+msgid "(nominal {0})"
+msgstr "(额定 {0})"
+
+#: MainForm.ShowSample
+msgid "{0} % of the highest in this test"
+msgstr "本次测试最高值的 {0} %"
+
+#: MainForm.ShowSample
+msgid "{0} % of peak"
+msgstr "峰值的 {0} %"
+
+#: MainForm.ShowSample
+msgid "performance limit {0} %"
+msgstr "性能限制 {0} %"
+
+#: MainForm.ShowSample
+msgid "RAM: in use {0} % ({1} of {2})"
+msgstr "内存: 已用 {0} % ({1} / {2})"
+
+#: MainForm.ShowSample
+msgid "of which the test holds {0}"
+msgstr "其中测试占用 {0}"
+
+#: MainForm.ShowSample
+msgid "testing {0}"
+msgstr "正在测试 {0}"
+
+#: MainForm.ShowSample
+msgid "free {0} of {1}"
+msgstr "空闲 {0} / {1}"
+
+#: MainForm.StartTest
+msgid "There is not enough free memory for the memory test. Close other programs and try again."
+msgstr "空闲内存不足，无法进行内存测试。请关闭其他程序后重试。"
+
+#: MainForm.StartTest
+msgid " – test log"
+msgstr " – 测试日志"
+
+#: MainForm.StartTest
+msgid "Test started: "
+msgstr "测试已开始: "
+
+#: MainForm.StartTest
+msgid "duration {0}"
+msgstr "时长 {0}"
+
+#: MainForm.StartTest
+msgid "Caution: the log could not be created on disk ({0}). If the computer freezes during the test, the program will not be able to tell next time."
+msgstr "警告：无法在磁盘上创建日志（{0}）。如果计算机在测试期间死机，程序下次启动时将无法得知。"
+
+#: MainForm.StartTest
+msgid "The “Stop at the first error” option is on: the test ends right after the first CPU or RAM error."
+msgstr "“发现首个错误时停止”选项已开启：测试会在出现第一个 CPU 或内存错误后立即结束。"
+
+#: MainForm.StartTest
+msgid "⚠  Windows lets this program run on only {0} of {1} processor threads (restricted process affinity). The test loads only those; the others stay untested."
+msgstr "⚠  Windows 只允许本程序在 {1} 个处理器线程中的 {0} 个上运行（进程相关性受限）。测试只给这些线程施加负载；其余线程不会被测试。"
+
+#: MainForm.StartTest
+msgid "Power: "
+msgstr "供电: "
+
+#: MainForm.StartTest
+msgid "on battery the processor does not run at full power, the test is lighter"
+msgstr "使用电池时处理器不会全速运行，测试强度较低"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simbattery: the program behaves as if the computer ran on battery."
+msgstr "开发用开关 --simbattery：程序的行为如同计算机正在使用电池供电。"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --simthrottle: after {0} s the measured processor frequency and performance limit are artificially lowered to 60 %, the temperature is set above 90 °C and one firmware-limit record is made up."
+msgstr "开发用开关 --simthrottle：{0} s 后，测得的处理器频率和性能限制会被人为降至 60 %，温度会被设为高于 90 °C，并人为插入一条固件限制记录。"
+
+#: MainForm.StartTest
+msgid "DEVELOPMENT SWITCH --inject: after {0} s one calculation result and one bit in memory will be changed artificially to show that the test detects them."
+msgstr "开发用开关 --inject：{0} s 后，将人为改动一个计算结果和内存中的一个位，以表明测试能够检测到它们。"
+
+#: MainForm.StartTest
+msgid "CPU test: "
+msgstr "CPU 测试: "
+
+#: MainForm.StartTest
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#: MainForm.StartTest
+msgid "without AVX ({0})"
+msgstr "不使用 AVX ({0})"
+
+#: MainForm.StartTest
+msgid "with AVX instructions"
+msgstr "使用 AVX 指令"
+
+#: MainForm.StartTest
+msgid "large data {0} per thread"
+msgstr "每线程大块数据 {0}"
+
+#: MainForm.StartTest
+msgid "RAM test: "
+msgstr "内存测试: "
+
+#: MainForm.StartTest
+msgid "{0} = {1} % of installed memory, {2}; free memory was {3}, reserve {4}"
+msgstr "{0} = 已安装内存的 {1} %，{2}；当时空闲内存 {3}，预留 {4}"
+
+#: MainForm.StartTest
+msgid "The program runs as 32-bit: its address space ({0}) has room for at most {1} of tested memory."
+msgstr "程序以 32 位方式运行：其地址空间（{0}）最多只能容纳 {1} 的被测内存。"
+
+#: MainForm.StartWheaWatch
+msgid "Watching for Windows hardware errors (WHEA) could not be started: "
+msgstr "无法启动对 Windows 硬件错误 (WHEA) 的监视: "
+
+#: MainForm.CheckSleep
+msgid "⚠  The computer was asleep during the test: {0}. That time is not counted in the test time; the test continues."
+msgstr "⚠  计算机在测试期间进入过睡眠：{0}。这段时间不计入测试时间；测试继续。"
+
+#: MainForm.CpuErrorText
+msgid "[artificially injected error]"
+msgstr "[人为注入的错误]"
+
+#: MainForm.CpuErrorText
+msgid "✖  ERROR IN LARGE DATA – thread on {0}: mismatches in the block: {1}, the first at position {2}: expected {3}, read {4}. The cause may be the processor core, the memory controller or the RAM itself."
+msgstr "✖  大块数据错误 – {0} 上的线程：数据块中有 {1} 处不一致，第一处在位置 {2}：应为 {3}，读出 {4}。原因可能是处理器核心、内存控制器或内存本身。"
+
+#: MainForm.CpuErrorText
+msgid "✖  CPU ERROR – {0}: the “{1}” calculation gave a wrong result – expected {2}, got {3}"
+msgstr "✖  CPU 错误 – {0}：“{1}”计算结果错误 – 应为 {2}，实际为 {3}"
+
+#: MainForm.RamErrorText
+msgid "a different value {0}"
+msgstr "读到另一个值 {0}"
+
+#: MainForm.RamErrorText
+msgid "the same error again"
+msgstr "再次出现相同的错误"
+
+#: MainForm.RamErrorText
+msgid "the correct value now"
+msgstr "读到正确的值"
+
+#: MainForm.RamErrorText
+msgid "✖  RAM ERROR – address {0}: written {1}, read {2}, differing bits: {3}; pattern “{4}”, pass {5}, thread {6}; on the second read {7}"
+msgstr "✖  内存错误 – 地址 {0}：写入 {1}，读出 {2}，差异位：{3}；数据模式“{4}”，第 {5} 轮，线程 {6}；第二次读取时{7}"
+
+#: MainForm.BeginStop
+msgid "Stopping the test and releasing memory…"
+msgstr "正在停止测试并释放内存…"
+
+#: MainForm.CoreName
+msgid "{0} (core {1})"
+msgstr "{0} (核心 {1})"
+
+#: MainForm.DrainErrors
+msgid "Further errors of the same processor thread are no longer listed, only counted."
+msgstr "同一处理器线程的后续错误不再逐条列出，只计数。"
+
+#: MainForm.DrainErrors
+msgid "Further memory errors are no longer listed, only counted."
+msgstr "后续的内存错误不再逐条列出，只计数。"
+
+#: MainForm.DrainErrors
+msgid "⚠  WINDOWS LOGGED A HARDWARE ERROR – "
+msgstr "⚠  Windows 记录了硬件错误 – "
+
+#: MainForm.DrainErrors
+msgid "▼  WINDOWS LOGGED A PROCESSOR LIMIT – "
+msgstr "▼  Windows 记录了处理器限制 – "
+
+#: MainForm.DrainErrors
+msgid "Further such records are no longer listed, only counted."
+msgstr "后续的此类记录不再逐条列出，只计数。"
+
+#: MainForm.LogRunNotes
+msgid "Memory allocated: {0}, of which locked in RAM {1} (it took {2} s)"
+msgstr "已分配内存: {0}，其中 {1} 锁定在物理内存中 (耗时 {2} s)"
+
+#: MainForm.LogRunNotes
+msgid "Windows provided less memory than requested"
+msgstr "Windows 提供的内存少于请求的量"
+
+#: MainForm.LogRunNotes
+msgid "The program runs as 32-bit and no more fitted into its address space; what was allocated is being tested."
+msgstr "程序以 32 位方式运行，其地址空间容纳不下更多内存；正在测试已分配的部分。"
+
+#: MainForm.LogRunNotes
+msgid "Part of the memory could not be locked"
+msgstr "部分内存无法锁定"
+
+#: MainForm.LogRunNotes
+msgid "Windows may page it out to disk during the test; the test then runs slower and also loads the disk."
+msgstr "Windows 可能在测试期间将其换出到磁盘；这样测试会变慢，还会给磁盘带来负载。"
+
+#: MainForm.LogRunNotes
+msgid "A test thread could not be pinned to its processor; an error then cannot be reliably attributed to a specific core."
+msgstr "有测试线程无法绑定到其处理器；这样就无法可靠地将错误归因于具体的核心。"
+
+#: MainForm.LogRunNotes
+msgid "Memory for the large data could not be obtained; the thread computes only the small-data tasks."
+msgstr "无法为大块数据获取内存；该线程只计算小块数据的任务。"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1}, until stopped"
+msgstr "测试正在运行 ({0}):  {1}，直到停止"
+
+#: MainForm.RunHeadline
+msgid "Test running ({0}):  {1} of {2}"
+msgstr "测试正在运行 ({0}):  {1} / {2}"
+
+#: MainForm.UpdateRunDisplay
+msgid "✖ ERRORS FOUND – CPU: {0}, RAM: {1}"
+msgstr "✖ 发现错误 – CPU: {0}，内存: {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "⚠ Windows logged hardware errors (WHEA): {0}"
+msgstr "⚠ Windows 记录了硬件错误 (WHEA): {0}"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, pause"
+msgstr "轻负载，停顿中"
+
+#: MainForm.UpdateRunDisplay
+msgid "light load, {0} is computing"
+msgstr "轻负载，{0} 正在计算"
+
+#: MainForm.UpdateRunDisplay
+msgid "maximum heat"
+msgstr "最大发热"
+
+#: MainForm.UpdateRunDisplay
+msgid "large data"
+msgstr "大块数据"
+
+#: MainForm.UpdateRunDisplay
+msgid "CPU test: {0}, now {1}   ·   verified calculations {2}   ·   errors {3}"
+msgstr "CPU 测试: {0}，当前: {1}   ·   已校验计算 {2}   ·   错误 {3}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: taking memory… {0} of {1}"
+msgstr "内存测试: 正在占用内存… {0} / {1}"
+
+#: MainForm.UpdateRunDisplay
+msgid "RAM test: {0} ({1} % of installed)   ·   pass {2}, step {3}: {4}   ·   written and verified {5}   ·   {6} GB/s   ·   errors {7}"
+msgstr "内存测试: {0} (占已安装的 {1} %)   ·   第 {2} 轮，第 {3} 步: {4}   ·   已写入并校验 {5}   ·   {6} GB/s   ·   错误 {7}"
+
+#: MainForm.LogStatus
+msgid "Status after {0}:"
+msgstr "{0} 后的状态:"
+
+#: MainForm.LogStatus
+msgid "CPU load {0} %"
+msgstr "CPU 使用率 {0} %"
+
+#: MainForm.LogStatus
+msgid "memory in use {0} %"
+msgstr "内存占用 {0} %"
+
+#: MainForm.LogStatus
+msgid "temperature {0} °C"
+msgstr "温度 {0} °C"
+
+#: MainForm.LogStatus
+msgid "temperature not available"
+msgstr "温度不可用"
+
+#: MainForm.LogStatus
+msgid "CPU: verified {0} calculations, errors {1}"
+msgstr "CPU: 已校验 {0} 次计算，错误 {1}"
+
+#: MainForm.LogStatus
+msgid "RAM: pass {0}, step {1}, verified {2}, errors {3}"
+msgstr "内存: 第 {0} 轮，第 {1} 步，已校验 {2}，错误 {3}"
+
+#: MainForm.LogStatus
+msgid "RAM: being allocated, errors {0}"
+msgstr "内存: 正在分配，错误 {0}"
+
+#: MainForm.TickRun
+msgid "The test found an error and is stopping, because the “Stop at the first error” option is on."
+msgstr "测试发现了错误，正在停止，因为“发现首个错误时停止”选项已开启。"
+
+#: MainForm.Finish
+msgid "The test has ended."
+msgstr "测试已结束。"
+
+#: MainForm.Finish
+msgid "CPU: calculations verified {0}, errors {1}"
+msgstr "CPU: 已校验计算 {0}，错误 {1}"
+
+#: MainForm.Finish
+msgid "failing threads: {0}"
+msgstr "出错的线程: {0}"
+
+#: MainForm.Finish
+msgid "RAM: tested {0}, complete passes {1}, written and verified {2}, errors {3}"
+msgstr "内存: 已测试 {0}，完整轮数 {1}，已写入并校验 {2}，错误 {3}"
+
+#: MainForm.Finish
+msgid "differing bits: {0}"
+msgstr "差异位: {0}"
+
+#: MainForm.Finish
+msgid "Average CPU load {0} %"
+msgstr "CPU 平均使用率 {0} %"
+
+#: MainForm.Finish
+msgid "temperature at most {0} °C"
+msgstr "最高温度 {0} °C"
+
+#: MainForm.Finish
+msgid "temperature not provided by Windows"
+msgstr "Windows 不提供温度"
+
+#: MainForm.Finish
+msgid "WHEA events: {0}"
+msgstr "WHEA 事件: {0}"
+
+#: MainForm.Finish
+msgid "DEVELOPMENT SWITCH --stopafter: from the Stop command to the end of the test and release of memory it took {0} ms"
+msgstr "开发用开关 --stopafter：从发出“停止”命令到测试结束并释放内存，用时 {0} ms"
+
+#: MainForm.OpenLogFolder
+msgid "The folder could not be opened: "
+msgstr "无法打开文件夹: "
+
+#: MainForm.SaveReport
+msgid "Text file (*.txt)|*.txt"
+msgstr "文本文件 (*.txt)|*.txt"
+
+#: MainForm.SaveReport
+msgid "The report could not be saved: "
+msgstr "无法保存报告: "
+
+#: MainForm.OnClosing
+msgid "A test is running. Do you really want to stop it and close the program?"
+msgstr "测试正在运行。确定要停止测试并关闭程序吗？"
+
+#: MainForm.OnClosing
+msgid "The program was closed during the test."
+msgstr "程序在测试期间被关闭。"
+
+#: MainForm.OnClosing
+msgid "Windows is shutting down or signing the user out – the test was ended."
+msgstr "Windows 正在关机或注销用户 – 测试已结束。"
+
+#: MainForm.LogStartup
+msgid "The Windows event log could not be read – hardware errors (WHEA) cannot be watched."
+msgstr "无法读取 Windows 事件日志 – 无法监视硬件错误（WHEA）。"
+
+#: MainForm.LogStartup
+msgid "Windows has logged no hardware error (WHEA) in the last 30 days."
+msgstr "最近 30 天内 Windows 没有记录硬件错误（WHEA）。"
+
+#: MainForm.LogStartup
+msgid "Caution: Windows has logged hardware errors (WHEA) in the last 30 days: {0}, the last one on {1}."
+msgstr "警告：最近 30 天内 Windows 记录了硬件错误（WHEA）：{0}，最近一次在 {1}。"
+
+#: Power.Describe
+msgid "the computer runs on battery"
+msgstr "计算机使用电池供电"
+
+#: Power.Describe
+msgid "charger connected"
+msgstr "充电器已连接"
+
+#: Power.Describe
+msgid "(battery {0} %)"
+msgstr "(电池电量 {0} %)"
+
+#: EventNote.get_WheaSource
+msgid "reported by the processor (machine check)"
+msgstr "由处理器报告 (机器检查, machine check)"
+
+#: EventNote.get_WheaSource
+msgid "memory"
+msgstr "内存"
+
+#: EventNote.get_WheaSource
+msgid "usually the PCI Express bus or a device on it, not the processor or the memory"
+msgstr "通常是 PCI Express 总线或其上的设备，而不是处理器或内存"
+
+#: EventNote.Describe
+msgid "hardware error (WHEA-Logger, event {0})"
+msgstr "硬件错误 (WHEA-Logger，事件 {0})"
+
+#: EventNote.Describe
+msgid "the computer's firmware is limiting the processor speed (Kernel-Processor-Power 37)"
+msgstr "计算机固件正在限制处理器速度 (Kernel-Processor-Power 37)"
+
+#: EventNote.Describe
+msgid "the computer restarted without a clean shutdown (Kernel-Power 41)"
+msgstr "计算机未经正常关机就重新启动 (Kernel-Power 41)"
+
+#: EventNote.Describe
+msgid "system crash – blue screen (BugCheck 1001)"
+msgstr "系统崩溃 – 蓝屏 (BugCheck 1001)"
+
+#: EventNote.Describe
+msgid "the previous system shutdown was unexpected (EventLog 6008)"
+msgstr "上一次系统关机是意外关机 (EventLog 6008)"
+
+#: Native.ErrorText
+msgid "(code {0})"
+msgstr "(代码 {0})"
+
+#: Fmt.Threads
+msgid "thread"
+msgstr "个线程"
+
+#: Fmt.Threads
+msgid "threads"
+msgstr "个线程"
+
+#: Fmt.Threads
+msgid "threads (form for 2 to 4, if the language has one)"
+msgstr "个线程"
+
+#: Fmt.Cores
+msgid "core"
+msgstr "个核心"
+
+#: Fmt.Cores
+msgid "cores"
+msgstr "个核心"
+
+#: Fmt.Cores
+msgid "cores (form for 2 to 4, if the language has one)"
+msgstr "个核心"
+
+#: Program.Crash
+msgid "✖  PROGRAM ERROR – the program is closing: "
+msgstr "✖  程序错误 – 程序即将关闭: "
+
+#: Program.Crash
+msgid "An unexpected error occurred in the program and it will close."
+msgstr "程序发生意外错误，即将关闭。"
+
+#: Program.Crash
+msgid "This is most likely a fault of the program, but an unstable computer can cause it too. If a test was running, its log stays on disk and the program will report at its next start that the test did not finish."
+msgstr "这很可能是程序本身的缺陷，但不稳定的计算机也可能导致这种情况。如果当时正在运行测试，其日志会保留在磁盘上，程序会在下次启动时报告该测试未完成。"
+
+#: RunSummary.get_HeatNotes
+msgid "During the test the processor performance was limited to as little as {0} % of nominal (for about {1} s): it was limited by the computer's firmware because of temperature or power supply, or by the Windows power plan, so the load was lighter."
+msgstr "测试期间，处理器性能最低被限制到额定值的 {0} %（约 {1} s）：限制来自计算机固件（由于温度或供电），或来自 Windows 电源计划，因此负载较轻。"
+
+#: RunSummary.get_HeatNotes
+msgid "During the test Windows logged that the computer's firmware was limiting the processor speed (records: {0}) – typically because of overheating or a weak power supply."
+msgstr "测试期间，Windows 记录到计算机固件在限制处理器速度（记录数：{0}） – 通常是由于过热或供电不足。"
+
+#: RunSummary.get_HeatNotes
+msgid "The computer's thermal zone reported up to {0} °C: the computer got very hot during the test, check the cooling."
+msgstr "计算机的热区报告的温度最高达 {0} °C：计算机在测试期间温度很高，请检查散热。"
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit as low as {0} % of nominal; it was below 100 % for about {1} s."
+msgstr "Windows 报告的处理器性能限制最低为额定值的 {0} %；低于 100 % 的时间约为 {1} s。"
+
+#: RunSummary.get_LimitText
+msgid "Windows reported a processor performance limit of 100 % for the whole test."
+msgstr "整个测试期间，Windows 报告的处理器性能限制均为 100 %。"
+
+#: RunSummary.get_LimitText
+msgid "Windows records of the firmware limiting the processor speed (event 37): {0}."
+msgstr "Windows 中关于固件限制处理器速度的记录（事件 37）：{0}。"
+
+#: RunSummary.get_Conditions
+msgid "The computer was asleep during the test ({0}); that time is not counted in the test time."
+msgstr "计算机在测试期间进入过睡眠（{0}）；这段时间不计入测试时间。"
+
+#: RunSummary.get_Conditions
+msgid "Part of the tested memory ({0}) could not be locked in RAM, so Windows may have paged it out to disk during the test – the memory test was weaker than it should be."
+msgstr "部分被测内存（{0}）无法锁定在物理内存中，因此 Windows 可能在测试期间将其换出到磁盘 – 内存测试的强度低于应有水平。"
+
+#: RunSummary.get_Conditions
+msgid "The test ran on battery, when the processor does not run at full power – repeat it with the charger plugged in."
+msgstr "测试是在电池供电下运行的，此时处理器不会全速运行 – 请接上充电器后重新测试。"
+
+#: RunSummary.get_Conditions
+msgid "During the test the processor frequency fell to {0} % of its highest value: the processor reduced its power according to temperature and power supply, so the load was lighter. This is common on laptops."
+msgstr "测试期间，处理器频率曾降至最高值的 {0} %：处理器根据温度和供电情况降低了性能，因此负载较轻。这在笔记本电脑上很常见。"
+
+#: RunSummary.BigErrorsNote
+msgid "of these in the large data {0} (the cause may also be the RAM or the memory controller)"
+msgstr "其中大块数据错误 {0} (原因也可能是内存或内存控制器)"
+
+#: RunSummary.get_FrequencyNote
+msgid "frequency {0} – {1}"
+msgstr "频率 {0} – {1}"
+
+#: RunSummary.get_FrequencyNote
+msgid "(fell to {0} % of the highest value)"
+msgstr "(曾降至最高值的 {0} %)"
+
+#: RunSummary.get_FrozenNote
+msgid "the value did not change during the whole test, so it is probably not a real sensor"
+msgstr "该数值在整个测试期间没有变化，很可能不是真实的传感器"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} (no time limit)."
+msgstr "测试运行了 {0}（无时间限制）。"
+
+#: RunSummary.get_Scope
+msgid "The test ran for the whole set time of {0}."
+msgstr "测试运行了设定的全部时长 {0}。"
+
+#: RunSummary.get_Scope
+msgid "The test ran for {0} of the {1} set."
+msgstr "测试运行了 {0}，设定时长为 {1}。"
+
+#: RunSummary.get_Scope
+msgid "It stopped by itself right after the first error, because the “Stop at the first error” option was on."
+msgstr "测试在出现第一个错误后立即自行停止，因为“发现首个错误时停止”选项已开启。"
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, without AVX instructions."
+msgstr "处理器：已给 {1} 个线程中的 {0} 个施加负载，负载：{2}，不使用 AVX 指令。"
+
+#: RunSummary.get_Scope
+msgid "Processor: {0} of {1} threads loaded, load: {2}, with AVX instructions."
+msgstr "处理器：已给 {1} 个线程中的 {0} 个施加负载，负载：{2}，使用 AVX 指令。"
+
+#: RunSummary.get_Scope
+msgid "Memory: {0} tested, that is {1} % of the installed memory; complete passes: {2}."
+msgstr "内存：已测试 {0}，即已安装内存的 {1} %；完整轮数：{2}。"
+
+#: RunSummary.get_NotCovered
+msgid "The RAM was not tested."
+msgstr "未测试内存。"
+
+#: RunSummary.get_NotCovered
+msgid "The processor was not tested under load."
+msgstr "未对处理器进行负载测试。"
+
+#: RunSummary.get_NotCovered
+msgid "Processor threads the test did not load: {0}."
+msgstr "测试未施加负载的处理器线程：{0}。"
+
+#: RunSummary.get_NotCovered
+msgid "The light load does not heat the processor or load all cores at once; test the full load separately."
+msgstr "轻负载不会使处理器发热，也不会同时给所有核心施加负载；请另行测试满负载。"
+
+#: RunSummary.get_NotCovered
+msgid "Instability that shows only under a light, changing load (typically after undervolting the processor) is not found by a full load – the “Light load” setting is for that."
+msgstr "只在变化的轻负载下才出现的不稳定（通常是在处理器降压之后）无法通过满负载发现 – “轻负载”选项就是为此而设。"
+
+#: RunSummary.get_NotCovered
+msgid "The remaining {0} % of the installed memory was not checked: it is used by Windows and other programs or was left free as a reserve."
+msgstr "其余 {0} % 的已安装内存未被检查：这部分正被 Windows 和其他程序占用，或作为预留保持空闲。"
+
+#: RunSummary.get_NotCovered
+msgid "No memory pass was completed, so not all patterns were applied to the tested memory."
+msgstr "没有完成任何一轮完整的内存测试，因此并非所有数据模式都已用于被测内存。"
+
+#: RunSummary.LoadName
+msgid "maximum heat – small data in the CPU cache"
+msgstr "最大发热 – CPU 缓存内的小块数据"
+
+#: RunSummary.LoadName
+msgid "large data – CPU, memory controller and RAM"
+msgstr "大块数据 – CPU、内存控制器和内存"
+
+#: RunSummary.LoadName
+msgid "light – one thread at a time with pauses"
+msgstr "轻负载 – 线程逐个运行，中间有停顿"
+
+#: RunSummary.LoadName
+msgid "alternating maximum heat and large data"
+msgstr "最大发热和大块数据交替"
+
+#: RunSummary.get_Headline
+msgid "✖  The test ended with a program error: "
+msgstr "✖  测试因程序错误而结束: "
+
+#: RunSummary.get_Headline
+msgid "✖  The memory test could not start: Windows did not provide any memory"
+msgstr "✖  无法启动内存测试：Windows 未提供任何内存"
+
+#: RunSummary.get_Headline
+msgid "RAM: {0}"
+msgstr "内存: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}"
+msgstr "CPU: {0}"
+
+#: RunSummary.get_Headline
+msgid "CPU: {0}, RAM: {1}"
+msgstr "CPU: {0}，内存: {1}"
+
+#: RunSummary.get_Headline
+msgid "✖  The test found errors – {0}. The computer is not stable."
+msgstr "✖  测试发现错误 – {0}。计算机不稳定。"
+
+#: RunSummary.get_Headline
+msgid "⚠  The calculations were correct, but Windows logged hardware errors (WHEA) during the test: {0}."
+msgstr "⚠  计算结果正确，但 Windows 在测试期间记录了硬件错误（WHEA）：{0}。"
+
+#: RunSummary.get_Headline
+msgid "✔  No errors found in this test ({0}, {1})."
+msgstr "✔  本次测试未发现错误（{0}，{1}）。"
+
+#: RunSummary.get_Headline
+msgid "■  Test stopped after {0}; no errors until then."
+msgstr "■  测试在 {0} 后停止；此前无错误。"
+
+#: RunSummary.get_Headline
+msgid "The errors were injected artificially with the --inject switch."
+msgstr "这些错误是通过 --inject 开关人为注入的。"
+
+#: RunSummary.get_Advice
+msgid "This is most likely a fault of the program, not of the computer – but an unstable computer can also make a program fail. Details are in the log."
+msgstr "这很可能是程序本身的缺陷，而不是计算机的问题 – 但不稳定的计算机也可能导致程序出错。详情见日志。"
+
+#: RunSummary.get_Advice
+msgid "Close other programs or enter a smaller amount of memory and start the test again."
+msgstr "请关闭其他程序或输入较小的内存量，然后重新开始测试。"
+
+#: RunSummary.get_Advice
+msgid "An error found is a reliable finding – a sound computer always gets these calculations and writes right. Try turning off XMP/EXPO and overclocking in the BIOS, check the cooling and the seating of the modules, and test the memory modules one at a time. Details are in the log."
+msgstr "发现的错误是可靠的结论 – 完好的计算机总能正确完成这些计算和写入。请尝试在 BIOS 中关闭 XMP/EXPO 和超频，检查散热以及内存条是否插牢，并逐根测试内存条。详情见日志。"
+
+#: RunSummary.get_Advice
+msgid "Errors in the large data ({0}) may come from the processor core, the memory controller or the RAM itself."
+msgstr "大块数据中的错误（{0}）可能来自处理器核心、内存控制器或内存本身。"
+
+#: RunSummary.get_Advice
+msgid "The hardware caught the error by itself and as a rule corrected it, so it did not show in the test results. It may be reported by the processor or the memory, but also by the PCI Express bus or a device on it – each record in the log and in the Windows Event Viewer says which. Errors of the processor or the memory are a sign that the computer runs on the edge, typically with overclocking or too low a voltage."
+msgstr "硬件自行捕获了该错误，并且通常已将其纠正，因此它没有反映在测试结果中。报告错误的可能是处理器或内存，也可能是 PCI Express 总线或其上的设备 – 日志和 Windows 事件查看器中的每条记录都会注明来源。处理器或内存的错误表明计算机运行在极限边缘，通常是由于超频或电压过低。"
+
+#: RunSummary.get_Advice
+msgid "The test was stopped before it finished, so it tells less. For a more reliable result let it run to the end – at least an hour, and preferably several hours for new modules or after enabling XMP/EXPO."
+msgstr "测试在完成之前被停止，因此说服力较弱。要得到更可靠的结果，请让测试运行到结束 – 至少一小时；对于新内存条或启用 XMP/EXPO 之后，最好运行数小时。"
+
+#: RunSummary.get_Advice
+msgid "The computer worked correctly in this test."
+msgstr "计算机在本次测试中运行无误。"
+
+#: RunSummary.get_Advice
+msgid "But the test took only {0}: a test this short reveals only gross faults and does not prove stability. Let it run for at least an hour."
+msgstr "但测试只运行了 {0}：这么短的测试只能发现严重故障，不能证明稳定性。请让测试至少运行一小时。"
+
+#: RunSummary.get_Advice
+msgid "But it is too short to prove stability: some faults show only after hours. Let it run for at least an hour, and for several hours with new modules or after enabling XMP/EXPO."
+msgstr "但测试时间太短，不足以证明稳定性：有些故障要过几个小时才会出现。请让测试至少运行一小时；对于新内存条或启用 XMP/EXPO 之后，请运行数小时。"
+
+#: RunSummary.get_Advice
+msgid "That raises confidence but does not prove stability: some faults show only after many hours or only in situations this test does not create."
+msgstr "这能增加信心，但不能证明稳定性：有些故障要过许多小时才会出现，或者只在本测试不会造成的情形下出现。"
+
+#: RunSummary.get_Advice
+msgid "For a definite verdict on the memory, also use a tester that boots from USB outside Windows."
+msgstr "要对内存作出确定的判断，还请使用在 Windows 之外从 USB 启动的测试工具。"
+
+#: Report.AppendSystem
+msgid "Processor"
+msgstr "处理器"
+
+#: Report.AppendSystem
+msgid "Cores and threads"
+msgstr "核心和线程"
+
+#: Report.AppendSystem
+msgid "AVX load"
+msgstr "AVX 负载"
+
+#: Report.AppendSystem
+msgid "no – {0}"
+msgstr "否 – {0}"
+
+#: Report.AppendSystem
+msgid "yes"
+msgstr "是"
+
+#: Report.AppendSystem
+msgid "Memory modules"
+msgstr "内存条"
+
+#: Report.AppendSystem
+msgid "System"
+msgstr "系统"
+
+#: Report.AppendSystem
+msgid "Program"
+msgstr "程序"
+
+#: Report.Build
+msgid " – report"
+msgstr " – 报告"
+
+#: Report.Build
+msgid "Created: "
+msgstr "创建时间: "
+
+#: Report.Build
+msgid "Computer"
+msgstr "计算机"
+
+#: Report.Build
+msgid "Last test"
+msgstr "最近一次测试"
+
+#: Report.Build
+msgid "Scope of the test"
+msgstr "测试范围"
+
+#: Report.Build
+msgid "What it means"
+msgstr "结果含义"
+
+#: Report.Build
+msgid "Tested"
+msgstr "测试对象"
+
+#: Report.Build
+msgid "Started"
+msgstr "开始时间"
+
+#: Report.Build
+msgid "Duration"
+msgstr "用时"
+
+#: Report.Build
+msgid "{0} (no time limit)"
+msgstr "{0} (无时间限制)"
+
+#: Report.Build
+msgid "{0} of the {1} set"
+msgstr "{0} (设定时长 {1})"
+
+#: Report.Build
+msgid "CPU test"
+msgstr "CPU 测试"
+
+#: Report.Build
+msgid "without AVX"
+msgstr "不使用 AVX"
+
+#: Report.Build
+msgid "with AVX"
+msgstr "使用 AVX"
+
+#: Report.Build
+msgid "Verified calculations"
+msgstr "已校验的计算"
+
+#: Report.Build
+msgid "CPU errors"
+msgstr "CPU 错误"
+
+#: Report.Build
+msgid "RAM test"
+msgstr "内存测试"
+
+#: Report.Build
+msgid "{0} = {1} % of installed memory, {2}, locked in RAM: {3}"
+msgstr "{0} = 已安装内存的 {1} %，{2}，锁定在物理内存中: {3}"
+
+#: Report.Build
+msgid "Passes"
+msgstr "测试轮数"
+
+#: Report.Build
+msgid "{0} complete; written and verified in total {1}"
+msgstr "完整 {0} 轮；共写入并校验 {1}"
+
+#: Report.Build
+msgid "RAM errors"
+msgstr "内存错误"
+
+#: Report.Build
+msgid "WHEA events"
+msgstr "WHEA 事件"
+
+#: Report.Build
+msgid "Computer sleep"
+msgstr "计算机睡眠"
+
+#: Report.Build
+msgid "{0} during the test; not counted in the test time"
+msgstr "测试期间 {0}；不计入测试时间"
+
+#: Report.Build
+msgid "average {0} %"
+msgstr "平均 {0} %"
+
+#: Report.Build
+msgid "Performance limit"
+msgstr "性能限制"
+
+#: Report.Build
+msgid "Power"
+msgstr "供电"
+
+#: Report.Build
+msgid "charger connected for the whole test"
+msgstr "整个测试期间充电器均已连接"
+
+#: Report.Build
+msgid "at least part of the test ran on battery"
+msgstr "至少有部分测试在电池供电下运行"
+
+#: Report.Build
+msgid "at most {0} °C (ACPI thermal zone – not necessarily the core temperature)"
+msgstr "最高 {0} °C (ACPI 热区 – 不一定是核心温度)"
+
+#: Report.Build
+msgid "Windows does not provide it without a driver"
+msgstr "没有驱动程序时 Windows 不提供"
+
+#: Report.Build
+msgid "Log on disk"
+msgstr "磁盘上的日志"
+
+#: RamTest.Pass
+msgid "random data"
+msgstr "随机数据"
+
+#: RamTest.Pass
+msgid "alternating bits 01 and 10"
+msgstr "交替位 01 和 10"
+
+#: RamTest.Pass
+msgid "all zeros and all ones"
+msgstr "全 0 和全 1"
+
+#: RamTest.Pass
+msgid "checkerboard"
+msgstr "棋盘格"
+
+#: RamTest.Pass
+msgid "walking zero"
+msgstr "走步 0"
+
+#: RamTest.Pass
+msgid "walking one"
+msgstr "走步 1"
+
+#: RamTest.Pass
+msgid "address as data"
+msgstr "地址作为数据"
+
+#: RunLog.CheckUnfinished
+msgid "at the next program start this test was found not to have finished properly. Last sign of life: {0}."
+msgstr "在程序下次启动时发现此测试未正常结束。最后一次活动记录：{0}。"
+
+#: RunLog.CheckUnfinished
+msgid "Windows has not restarted since then."
+msgstr "此后 Windows 没有重新启动。"
+
+#: RunLog.CheckUnfinished
+msgid "Windows has started again since then."
+msgstr "此后 Windows 重新启动过。"
+
+#: SysInfo.get_Modules
+msgid ", set to {0} MHz"
+msgstr "，设置为 {0} MHz"
+
+#: SysInfo.get_Modules
+msgid " (module reports {0} MHz)"
+msgstr " (内存条报告 {0} MHz)"
+
+#: SysInfo.Init
+msgid "unknown processor"
+msgstr "未知处理器"
+
+#: SysInfo.get_Runtime
+msgid "32-bit process"
+msgstr "32 位进程"
+
+#: SysInfo.get_Runtime
+msgid "64-bit process"
+msgstr "64 位进程"
+
+#: ThemeMenu.Build
+msgid "Same as the system"
+msgstr "跟随系统"
+
+#: ThemeMenu.Build
+msgid "Light"
+msgstr "浅色"
+
+#: ThemeMenu.Build
+msgid "Dark"
+msgstr "深色"

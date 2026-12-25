@@ -12,12 +12,30 @@ namespace TotalPcStressTest
     {
         public string LogPath = "";
         public string Mode = "";
-        public DateTime Started, LastAlive;
+        public DateTime StartedUtc, LastAliveUtc;       // světový čas: místní by se při změně času (letní/zimní) spletl o hodinu
         public bool Rebooted;                   // Windows od té doby startoval znovu
         public bool OnBattery;                  // test začal na baterii (notebook)
-        public List<EventNote> Events;          // co si o tom zapsal Windows (může být null)
+        public List<EventNote> Events;          // co si o tom zapsal Windows (null, dokud se to nezjistí)
+        public bool EventsFailed;               // protokol událostí Windows se nepodařilo přečíst
 
-        public TimeSpan RanFor { get { return LastAlive - Started; } }
+        public DateTime Started { get { return StartedUtc.ToLocalTime(); } }
+        public DateTime LastAlive { get { return LastAliveUtc.ToLocalTime(); } }
+        public TimeSpan RanFor { get { return LastAliveUtc - StartedUtc; } }
+
+        /// <summary>
+        /// Windows si po posledním známém okamžiku testu zapsal neočekávané vypnutí nebo pád systému.
+        /// Samotný nový start Windows nic neznamená: program mohl být ukončen a počítač později řádně vypnut.
+        /// </summary>
+        public bool CrashLogged
+        {
+            get
+            {
+                if (Events == null) return false;
+                foreach (EventNote n in Events)
+                    if (!n.IsWhea && n.Time.ToUniversalTime() >= LastAliveUtc.AddSeconds(-30)) return true;
+                return false;
+            }
+        }
     }
 
     /// <summary>
@@ -29,8 +47,10 @@ namespace TotalPcStressTest
     internal sealed class RunLog : IDisposable
     {
         const string TimeFormat = "yyyy-MM-ddTHH:mm:ss";
+        const string UtcFormat = "yyyy-MM-ddTHH:mm:ss'Z'";      // časy ve značce jsou ve světovém čase
 
         FileStream log, marker;
+        readonly object gate = new object();        // do protokolu zapisuje okno i vlákna testu
         public string LogPath = "";
 
         /// <summary>Proč se protokol nepodařilo založit (jinak null).</summary>
@@ -52,7 +72,7 @@ namespace TotalPcStressTest
             try
             {
                 Directory.CreateDirectory(LogDir);
-                DateTime now = DateTime.Now;
+                DateTime now = DateTime.Now, utc = now.ToUniversalTime();
                 r.LogPath = Path.Combine(LogDir, now.ToString("yyyy-MM-dd_HH-mm-ss") + ".log");
                 r.log = OpenForWrite(r.LogPath);
                 byte[] bom = Encoding.UTF8.GetPreamble();
@@ -61,8 +81,8 @@ namespace TotalPcStressTest
                 r.marker = OpenForWrite(MarkerPath);
                 using (Process p = Process.GetCurrentProcess())
                 {
-                    string text = "alive=" + now.ToString(TimeFormat, CultureInfo.InvariantCulture) + "\r\n" +
-                                  "started=" + now.ToString(TimeFormat, CultureInfo.InvariantCulture) + "\r\n" +
+                    string text = "alive=" + utc.ToString(UtcFormat, CultureInfo.InvariantCulture) + "\r\n" +
+                                  "started=" + utc.ToString(UtcFormat, CultureInfo.InvariantCulture) + "\r\n" +
                                   "pid=" + p.Id + "\r\n" +
                                   "pidstart=" + p.StartTime.Ticks + "\r\n" +
                                   "mode=" + mode + "\r\n" +
@@ -70,7 +90,7 @@ namespace TotalPcStressTest
                                   "log=" + r.LogPath + "\r\n";
                     byte[] b = Encoding.UTF8.GetBytes(text);
                     r.marker.Write(b, 0, b.Length);
-                    r.marker.Flush(true);
+                    Native.FlushToDisk(r.marker);
                 }
             }
             catch (Exception ex)
@@ -84,28 +104,37 @@ namespace TotalPcStressTest
         /// <summary>Zapíše řádek protokolu a počká, až je opravdu na disku.</summary>
         public void Line(string text)
         {
-            if (log == null) return;
-            try
+            lock (gate)
             {
-                byte[] b = Encoding.UTF8.GetBytes(text + "\r\n");
-                log.Write(b, 0, b.Length);
-                log.Flush(true);
+                if (log == null) return;
+                try
+                {
+                    byte[] b = Encoding.UTF8.GetBytes(text + "\r\n");
+                    log.Write(b, 0, b.Length);
+                    Native.FlushToDisk(log);
+                }
+                catch (Exception) { }
             }
-            catch (Exception) { }
         }
+
+        /// <summary>Protokol na disku je otevřený a dá se do něj psát.</summary>
+        public bool Open { get { return log != null; } }
 
         /// <summary>Poznamená do značky, že program v tuto chvíli ještě běží. Přepisuje se jen čas na začátku souboru.</summary>
         public void Alive()
         {
-            if (marker == null) return;
-            try
+            lock (gate)
             {
-                byte[] b = Encoding.UTF8.GetBytes("alive=" + DateTime.Now.ToString(TimeFormat, CultureInfo.InvariantCulture));
-                marker.Seek(0, SeekOrigin.Begin);
-                marker.Write(b, 0, b.Length);
-                marker.Flush(true);
+                if (marker == null) return;
+                try
+                {
+                    byte[] b = Encoding.UTF8.GetBytes("alive=" + DateTime.UtcNow.ToString(UtcFormat, CultureInfo.InvariantCulture));
+                    marker.Seek(0, SeekOrigin.Begin);
+                    marker.Write(b, 0, b.Length);
+                    Native.FlushToDisk(marker);
+                }
+                catch (Exception) { }
             }
-            catch (Exception) { }
         }
 
         /// <summary>Test skončil řádně: značka se smaže.</summary>
@@ -118,9 +147,22 @@ namespace TotalPcStressTest
 
         void CloseFiles()
         {
-            try { if (log != null) log.Dispose(); } catch (Exception) { }
-            try { if (marker != null) marker.Dispose(); } catch (Exception) { }
-            log = null; marker = null;
+            lock (gate)
+            {
+                try { if (log != null) log.Dispose(); } catch (Exception) { }
+                try { if (marker != null) marker.Dispose(); } catch (Exception) { }
+                log = null; marker = null;
+            }
+        }
+
+        /// <summary>Čas ze značky: nově světový (končí písmenem Z), ve značkách starších verzí místní.</summary>
+        static bool ParseTime(string val, out DateTime utc)
+        {
+            if (DateTime.TryParseExact(val, UtcFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out utc)) return true;
+            DateTime local;
+            if (!DateTime.TryParseExact(val, TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out local)) return false;
+            utc = local.ToUniversalTime();
+            return true;
         }
 
         public void Dispose() { CloseFiles(); }
@@ -147,8 +189,8 @@ namespace TotalPcStressTest
             {
                 if (!File.Exists(path)) return null;
                 UnfinishedRun u = new UnfinishedRun();
-                u.LastAlive = File.GetLastWriteTime(path);
-                u.Started = u.LastAlive;
+                u.LastAliveUtc = File.GetLastWriteTimeUtc(path);
+                u.StartedUtc = u.LastAliveUtc;
                 int pid = 0;
                 long pidStart = 0;
                 string[] lines;
@@ -161,8 +203,8 @@ namespace TotalPcStressTest
                     if (eq <= 0) continue;
                     string key = line.Substring(0, eq), val = line.Substring(eq + 1);
                     DateTime t;
-                    if (key == "alive" && DateTime.TryParseExact(val, TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out t)) u.LastAlive = t;
-                    else if (key == "started" && DateTime.TryParseExact(val, TimeFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out t)) u.Started = t;
+                    if (key == "alive") { if (ParseTime(val, out t)) u.LastAliveUtc = t; }
+                    else if (key == "started") { if (ParseTime(val, out t)) u.StartedUtc = t; }
                     else if (key == "pid") int.TryParse(val, out pid);
                     else if (key == "pidstart") long.TryParse(val, out pidStart);
                     else if (key == "mode") u.Mode = val;
@@ -171,16 +213,17 @@ namespace TotalPcStressTest
                 }
                 if (ProcessStillRuns(pid, pidStart)) return null;      // test právě běží v jiném okně programu
 
-                if (u.Started > u.LastAlive) u.Started = u.LastAlive;
-                DateTime boot = DateTime.Now - TimeSpan.FromMilliseconds(Native.GetTickCount64());
-                u.Rebooted = boot > u.LastAlive;
+                if (u.StartedUtc > u.LastAliveUtc) u.StartedUtc = u.LastAliveUtc;
+                DateTime boot = DateTime.UtcNow - TimeSpan.FromMilliseconds(Native.GetTickCount64());
+                u.Rebooted = boot > u.LastAliveUtc;
                 try { File.Delete(path); } catch (Exception) { }
                 try
                 {
                     if (u.LogPath.Length > 0 && File.Exists(u.LogPath))
                         File.AppendAllText(u.LogPath, DateTime.Now.ToString("HH:mm:ss") + "  " + DateTime.Now.ToString(L.DateTimeFormat) + ": " +
-                            L.T("při dalším spuštění programu zjištěno, že tento test neskončil řádně. Poslední známka běhu: ", "at the next program start this test was found not to have finished properly. Last sign of life: ") +
-                            u.LastAlive.ToString(L.DateTimeFormat) + (u.Rebooted ? L.T(". Windows od té doby startoval znovu.", ". Windows has started again since then.") : L.T(". Windows od té doby znovu nestartoval.", ". Windows has not restarted since then.")) + "\r\n", new UTF8Encoding(false));
+                            string.Format(L.T("při dalším spuštění programu zjištěno, že tento test neskončil řádně. Poslední známka běhu: {0}.",
+                                              "at the next program start this test was found not to have finished properly. Last sign of life: {0}."), u.LastAlive.ToString(L.DateTimeFormat)) + " " +
+                            (u.Rebooted ? L.T("Windows od té doby startoval znovu.", "Windows has started again since then.") : L.T("Windows od té doby znovu nestartoval.", "Windows has not restarted since then.")) + "\r\n", new UTF8Encoding(false));
                 }
                 catch (Exception) { }
                 return u;

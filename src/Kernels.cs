@@ -47,8 +47,8 @@ namespace TotalPcStressTest
         const int AvxIterations = 8192, AvxCalls = 320;
 
         public const ulong ExpectedInt = 0x3DB94A2BE8C1C342UL;
-        public const ulong ExpectedFp = 0xC644221A91E7C070UL;
-        public const ulong ExpectedAvx = 0xEAD72FCC53B3D2B9UL;
+        public const ulong ExpectedFp = 0x111326D84CE64CE2UL;
+        public const ulong ExpectedAvx = 0x0ADCE32071D8F693UL;
 
         static readonly double[] avxX0 = new double[AvxLanes];
         static readonly double[] avxC = new double[AvxLanes];
@@ -77,7 +77,7 @@ namespace TotalPcStressTest
                     case 2: return L.T("procesor nebo Windows instrukce AVX nepodporují", "the processor or Windows does not support AVX instructions");
                     case 3: return L.T("nepodařilo se získat paměť pro kód", "could not get memory for the code");
                     case 4: return L.T("systém nedovolil spustit vlastní strojový kód", "the system did not allow running custom machine code");
-                    case 5: return L.T("zkouška při startu nevyšla", "the start-up check failed") + " (" + avxDetail + ")";
+                    case 5: return L.T("program neběží na procesoru x86 nebo x64", "the program is not running on an x86 or x64 processor");
                     default: return avxDetail;
                 }
             }
@@ -98,8 +98,21 @@ namespace TotalPcStressTest
             for (int i = 0; i < AvxLanes; i++)
             {
                 avxX0[i] = Unit(Mix(1000 + (ulong)i)) * 2.0 - 1.0;          // počátek v (−1, 1)
-                avxC[i] = -1.85 - 0.14 * Unit(Mix(5064 + (ulong)i));         // chaotická oblast zobrazení x² + c (ověřuje AvxInsensitiveLanes)
+                avxC[i] = -1.85 - 0.14 * Unit(Mix(AvxSeed(i)));              // chaotická oblast zobrazení x² + c (ověřuje AvxWeakLanes)
             }
+        }
+
+        /// <summary>
+        /// Z čeho se počítá konstanta řady. Mezi chaotickými hodnotami c leží úzká okna, ve kterých se řada
+        /// ustálí na opakujícím se cyklu; chyba ve výpočtu by v ní sama vymizela a test by ji nenašel.
+        /// Řady 48 a 49 do takového okna původně padly, proto mají jinou hodnotu. Že jsou všechny řady
+        /// chaotické, ověřuje AvxWeakLanes (vývojová kontrola v --selftest); výběr je pevný, nepočítá se za běhu.
+        /// </summary>
+        static ulong AvxSeed(int lane)
+        {
+            if (lane == 48) return 5240;
+            if (lane == 49) return 5177;
+            return 5064 + (ulong)lane;
         }
 
         /// <summary>Míchací funkce SplitMix64: z čísla udělá jiné, zdánlivě náhodné.</summary>
@@ -146,18 +159,30 @@ namespace TotalPcStressTest
 
         // ------------------------------------------------------------------ jádro v plovoucí čárce (skalární)
 
-        /// <summary>Sčítání, násobení, dělení a odmocniny v dvojité přesnosti.</summary>
+        /// <summary>
+        /// Sčítání, násobení, dělení a odmocniny v dvojité přesnosti. Do otisku jde každý mezivýsledek
+        /// každého kola, ne jen konečné hodnoty: b a c se totiž samy vracejí ke správné hodnotě
+        /// (jen a je chaotické), takže drobná chyba dělení nebo odmocniny by do konce výpočtu vymizela.
+        /// </summary>
         public static ulong FpBlock()
         {
+            const ulong P = 0x100000001B3UL;
             double a = 0.3, b = 0.7, c = 1.1, s = 0;
+            ulong d = 0;
             for (int i = 1; i <= FpRounds; i++)
             {
                 a = a * a - 1.9;
                 b = Math.Sqrt(b * b + a * a + 0.25) / (1.0 + c * c);
                 c = (c + a / (2.0 + b)) * 0.5 + 0.3;
-                s += b * c / i;
+                double t = b * c / i;
+                s += t;
+                d = (d ^ Bits(a)) * P;
+                d = (d ^ Bits(b)) * P;
+                d = (d ^ Bits(c)) * P;
+                d = (d ^ Bits(t)) * P;
+                d = (d ^ Bits(s)) * P + (d >> 37);
             }
-            return Bits(a) ^ Mix(Bits(b)) ^ Mix(Bits(c) + 1) ^ Mix(Bits(s) + 2);
+            return d;
         }
 
         static ulong Bits(double v)
@@ -215,24 +240,39 @@ namespace TotalPcStressTest
             return d;
         }
 
-        /// <summary>Vývojová kontrola: kolik řad jádra AVX nereaguje na změnu jednoho bitu vstupu (má být 0).</summary>
-        public static int AvxInsensitiveLanes()
+        /// <summary>
+        /// Vývojová kontrola: kolik řad jádra AVX by nechalo vymizet chybu jednoho bitu (má být 0).
+        /// V řadě, která už dlouho běží, se na náhodném místě jednoho volání změní bit 20 mezivýsledku
+        /// a sleduje se, jestli je rozdíl na konci volání ještě vidět. V chaotické řadě je vidět vždy;
+        /// v řadě, která se ustálila na cyklu, vymizí. (Nejnižší bity se občas ztratí zaokrouhlením
+        /// i v chaotické řadě, proto se zkouší bit uprostřed čísla.)
+        /// </summary>
+        public static int AvxWeakLanes()
         {
-            int[] bits = { 12, 20, 26, 33, 40, 47, 51 };
-            int n = 0;
+            const int Trials = 40;
+            int weak = 0;
             for (int lane = 0; lane < AvxLanes; lane++)
             {
-                bool insensitive = false;
-                foreach (int bit in bits)
+                double x = avxX0[lane], k = avxC[lane];
+                for (int i = 0; i < 40 * AvxIterations; i++) x = x * x + k;
+                ulong r = 12345;
+                int seen = 0;
+                for (int t = 0; t < Trials; t++)
                 {
-                    double a = avxX0[lane], k = avxC[lane];
-                    double b = BitConverter.Int64BitsToDouble(BitConverter.DoubleToInt64Bits(a) ^ (1L << bit));
-                    for (int i = 0; i < AvxIterations; i++) { a = a * a + k; b = b * b + k; }
-                    if (a == b) insensitive = true;
+                    r = Mix(r + (ulong)t);
+                    int at = (int)(r % AvxIterations);
+                    double a = x, b = x;
+                    for (int i = 0; i < AvxIterations; i++)
+                    {
+                        a = a * a + k; b = b * b + k;
+                        if (i == at) b = BitConverter.Int64BitsToDouble(BitConverter.DoubleToInt64Bits(b) ^ (1L << 20));
+                    }
+                    if (a != b) seen++;
+                    x = a;
                 }
-                if (insensitive) n++;
+                if (seen < Trials) weak++;
             }
-            return n;
+            return weak;
         }
 
         /// <summary>Malý překladač instrukcí AVX do strojového kódu (vestavěný překladač C# je neumí).</summary>
@@ -298,6 +338,39 @@ namespace TotalPcStressTest
             return a.ToArray();
         }
 
+        /// <summary>
+        /// Totéž pro 32bitový proces: void __cdecl fn(double* state, double* consts, long iterations, byte* save),
+        /// parametry jsou na zásobníku. V 32bitovém režimu je registrů ymm jen osm, proto se 64 řad počítá
+        /// ve dvou polovinách po 32. Řady na sobě nezávisí, takže výsledek vychází na bit stejně jako
+        /// v 64bitovém kódu; zátěž je ale lehčí, protože procesor má rozpracovaných 8 výpočtů místo 16.
+        /// Registry eax, ecx, edx a všechny ymm smí volaná funkce v 32bitových Windows měnit.
+        /// </summary>
+        static byte[] BuildAvxCode32()
+        {
+            const int EAX = 0, EDX = 2;
+            Asm a = new Asm();
+            a.B(0x8B); a.B(0x44); a.B(0x24); a.B(0x04);                                  // mov eax, [esp+4]    state
+            a.B(0x8B); a.B(0x54); a.B(0x24); a.B(0x08);                                  // mov edx, [esp+8]    consts
+            for (int half = 0; half < 2; half++)
+            {
+                int o = 256 * half;
+                a.B(0x8B); a.B(0x4C); a.B(0x24); a.B(0x0C);                              // mov ecx, [esp+12]   iterations (dolních 32 bitů)
+                for (int i = 0; i < 8; i++) a.RM(0x10, 1, 1, i, 0, EAX, o + 32 * i);     // vmovupd ymm_i, [eax+o+32i]
+                int loop = a.Length;
+                for (int i = 0; i < 8; i++) a.RR(0x59, 1, 1, i, i, i);                   // vmulpd ymm_i, ymm_i, ymm_i
+                for (int i = 0; i < 8; i++) a.RM(0x58, 1, 1, i, i, EDX, o + 32 * i);     // vaddpd ymm_i, ymm_i, [edx+o+32i]
+                a.B(0xFF); a.B(0xC9);                                                    // dec ecx
+                a.B(0x0F); a.B(0x85); a.I32(loop - (a.Length + 4));                      // jnz loop
+                for (int i = 0; i < 8; i++) a.RM(0x11, 1, 1, i, 0, EAX, o + 32 * i);     // vmovupd [eax+o+32i], ymm_i
+            }
+            a.B(0xC5); a.B(0xF8); a.B(0x77);                                             // vzeroupper
+            a.B(0xC3);                                                                   // ret
+            return a.ToArray();
+        }
+
+        /// <summary>Program běží jako 32bitový proces: zátěž AVX počítá s osmi registry místo šestnácti a je lehčí.</summary>
+        public static bool AvxNarrow { get { return IntPtr.Size == 4; } }
+
         static bool OsSupportsAvx()
         {
             try { return (Native.GetEnabledXStateFeatures() & 4) != 0; }
@@ -317,10 +390,16 @@ namespace TotalPcStressTest
                     selfTestDetail = ((i != ExpectedInt ? "INT " + Fmt.Hex(i) + " " : "") + (f != ExpectedFp ? "FP " + Fmt.Hex(f) : "")).TrimEnd();
 
                 if (noAvx) { avxProblem = 1; return; }
+                // Strojový kód je jen pro procesory x86: 64bitový pro proces x64, 32bitový pro proces x86.
+                // Na jiném procesoru (například ARM64, kde je ukazatel také osmibajtový) se nesmí spustit.
+                int arch = Native.ProcessArchitecture();
+                bool x64 = arch == Native.PROCESSOR_ARCHITECTURE_AMD64 && IntPtr.Size == 8;
+                bool x86 = arch == Native.PROCESSOR_ARCHITECTURE_INTEL && IntPtr.Size == 4;
+                if (!x64 && !x86) { avxProblem = 5; return; }
                 if (!OsSupportsAvx()) { avxProblem = 2; return; }
                 try
                 {
-                    byte[] code = BuildAvxCode();
+                    byte[] code = x64 ? BuildAvxCode() : BuildAvxCode32();
                     avxCode = Native.VirtualAlloc(IntPtr.Zero, (UIntPtr)4096, Native.MEM_COMMIT | Native.MEM_RESERVE, Native.PAGE_READWRITE);
                     if (avxCode == IntPtr.Zero) { avxProblem = 3; return; }
                     Marshal.Copy(code, 0, avxCode, code.Length);
@@ -332,11 +411,18 @@ namespace TotalPcStressTest
                     }
                     Native.FlushInstructionCache(Native.GetCurrentProcess(), avxCode, (UIntPtr)4096);
                     avxFn = (AvxFn)Marshal.GetDelegateForFunctionPointer(avxCode, typeof(AvxFn));
+                    // Špatný výsledek zkoušky není důvod zátěž AVX vynechat: procesor, který instrukce AVX umí
+                    // a počítá s nimi špatně, je vadný nebo nestabilní. Hlásí se to jako chyba kontrolního
+                    // výpočtu a test zátěž AVX použije dál, takže chyby najde a ohlásí i sám.
                     ulong n = AvxBlock(m);
-                    if (n == ExpectedAvx) AvxAvailable = true;
-                    else { avxProblem = 5; avxDetail = Fmt.Hex(n); }
+                    AvxAvailable = true;
+                    if (n != ExpectedAvx)
+                    {
+                        ulong again = AvxBlock(m);
+                        selfTestDetail = ((selfTestDetail ?? "") + " AVX " + Fmt.Hex(n) + (again != n ? ", " + Fmt.Hex(again) : "")).Trim();
+                    }
                 }
-                catch (Exception ex) { avxProblem = 6; avxDetail = ex.Message; }
+                catch (Exception ex) { AvxAvailable = false; avxProblem = 6; avxDetail = ex.Message; }
             }
         }
 
@@ -346,11 +432,16 @@ namespace TotalPcStressTest
             using (KernelMem m = new KernelMem())
             {
                 ulong r = AvxBlockReference(m);
-                return "INT " + Fmt.Hex(IntBlock(m.Table)) + " expected " + Fmt.Hex(ExpectedInt) + "\r\n" +
+                return "process: " + (IntPtr.Size * 8) + "-bit, CLR " + Environment.Version + "\r\n" +
+                       "system: " + SysInfo.OsName + "\r\n" +
+                       "processor: " + SysInfo.CpuName + ", cores " + SysInfo.CoreCount + ", threads " + SysInfo.Cpus.Length +
+                       ", L1 " + SysInfo.L1Data + ", L2 " + SysInfo.L2 + ", L3 " + SysInfo.L3 + "\r\n" +
+                       "address space: " + SysInfo.AddressSpaceReport() + "\r\n" +
+                       "INT " + Fmt.Hex(IntBlock(m.Table)) + " expected " + Fmt.Hex(ExpectedInt) + "\r\n" +
                        "FP  " + Fmt.Hex(FpBlock()) + " expected " + Fmt.Hex(ExpectedFp) + "\r\n" +
                        "REF " + Fmt.Hex(r) + " expected " + Fmt.Hex(ExpectedAvx) + "\r\n" +
                        "AVX " + (avxFn != null ? Fmt.Hex(AvxBlock(m)) : "-") + " available=" + AvxAvailable + " problem=" + AvxProblem + "\r\n" +
-                       "insensitive AVX lanes: " + AvxInsensitiveLanes() + "\r\n" +
+                       "weak AVX lanes: " + AvxWeakLanes() + "\r\n" +
                        "self-test error: " + SelfTestError + "\r\n";
             }
         }

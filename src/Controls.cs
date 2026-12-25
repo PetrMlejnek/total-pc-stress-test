@@ -10,8 +10,12 @@ namespace TotalPcStressTest
     {
         string title = "", value = "", sub = "";
         Color accent = Theme.Gray, valueColor = Theme.Text;
-        readonly Font valueFont = Theme.NewFont("Segoe UI Semibold", 19f);
-        readonly Font smallFont = Theme.NewFont("Segoe UI", 8.25f);
+        // Velký údaj se má vejít celý: delší slovo (v jiných jazycích) dostane menší písmo.
+        readonly Font[] valueFonts = { Theme.NewFont("Segoe UI Semibold", 19f), Theme.NewFont("Segoe UI Semibold", 16f),
+                                       Theme.NewFont("Segoe UI Semibold", 13.5f), Theme.NewFont("Segoe UI Semibold", 11.5f) };
+        const TextFormatFlags Measure = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
+        // Nadpis a spodní řádek: běžné písmo, a když se text nevejde (delší překlad, úzké okno), o stupeň menší.
+        readonly Font smallFont = Theme.NewFont("Segoe UI", 8.25f), tinyFont = Theme.NewFont("Segoe UI", 7.5f);
 
         public Tile()
         {
@@ -24,6 +28,42 @@ namespace TotalPcStressTest
             if (newTitle == title && newValue == value && newSub == sub && newAccent == accent && newValueColor == valueColor) return;
             title = newTitle; value = newValue; sub = newSub; accent = newAccent; valueColor = newValueColor;
             Invalidate();
+        }
+
+        static int TextWidth(Graphics g, string text, Font font)
+        {
+            return TextRenderer.MeasureText(g, text, font, new Size(int.MaxValue, int.MaxValue), Measure).Width;
+        }
+
+        /// <summary>
+        /// Jen pro zkoušky: vešel by se text na tuto dlaždici? Druh je 0 = nadpis, 1 = velký údaj (i nejmenším písmem),
+        /// 2 = spodní řádek. Hlídá i texty, které se zrovna neukazují (jiný výsledek testu, jiný stav měření).
+        /// </summary>
+        public bool Holds(int kind, string text)
+        {
+            using (Graphics g = CreateGraphics())
+            {
+                float k = g.DpiX / 96f * Theme.Zoom;
+                int w = Width - (int)(16 * k) - (int)(8 * k);
+                return TextWidth(g, text, kind == 1 ? valueFonts[valueFonts.Length - 1] : tinyFont) <= w;
+            }
+        }
+
+        /// <summary>Jen pro zkoušky: které texty dlaždice se nevešly celé (prázdný text = vešlo se vše).</summary>
+        public string FitProblem()
+        {
+            using (Graphics g = CreateGraphics())
+            {
+                float k = g.DpiX / 96f * Theme.Zoom;
+                int w = Width - (int)(16 * k) - (int)(8 * k);
+                string[] lines = sub.Split('\n');
+                string shortest = lines[lines.Length - 1];
+                string p = "";
+                if (TextWidth(g, title, tinyFont) > w) p += " title \"" + title + "\"";
+                if (TextWidth(g, value, valueFonts[valueFonts.Length - 1]) > w) p += " value \"" + value + "\"";
+                if (TextWidth(g, shortest, tinyFont) > w) p += " line \"" + shortest + "\"";
+                return p.Length == 0 ? "" : "Tile (text width " + w + ") is cut:" + p;
+            }
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -40,9 +80,32 @@ namespace TotalPcStressTest
             int w = Width - x - (int)(8 * k);
             TextFormatFlags f = TextFormatFlags.Left | TextFormatFlags.Top | TextFormatFlags.NoPadding |
                                 TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine;
-            TextRenderer.DrawText(g, title, smallFont, new Rectangle(x, (int)(7 * k), w, (int)(18 * k)), Theme.Muted, f);
-            TextRenderer.DrawText(g, value, valueFont, new Rectangle(x - (int)(1 * k), (int)(22 * k), w, (int)(42 * k)), valueColor, f);
-            TextRenderer.DrawText(g, sub, smallFont, new Rectangle(x, Height - (int)(24 * k), w, (int)(18 * k)), Theme.Muted, f);
+            TextRenderer.DrawText(g, title, TextWidth(g, title, smallFont) <= w ? smallFont : tinyFont, new Rectangle(x, (int)(7 * k), w, (int)(18 * k)), Theme.Muted, f);
+            Font valueFont = valueFonts[valueFonts.Length - 1];
+            foreach (Font font in valueFonts)
+            {
+                if (TextWidth(g, value, font) > w) continue;
+                valueFont = font;
+                break;
+            }
+            int lower = (valueFonts[0].Height - valueFont.Height) * 4 / 5;        // menší písmo zůstane na stejné základní lince
+            TextRenderer.DrawText(g, value, valueFont, new Rectangle(x - (int)(1 * k), (int)(22 * k) + lower, w, (int)(42 * k)), valueColor, f);
+            // Spodní řádek smí mít víc znění oddělených znakem nového řádku, od nejdelšího po nejkratší:
+            // vypíše se první, které se do dlaždice vejde (úzké okno na obrazovce 1024 × 768). Když se běžným
+            // písmem nevejde žádné, zkusí se totéž menším písmem; teprve pak skončí nejkratší znění výpustkou.
+            string[] variants = sub.Split('\n');
+            string line = variants[variants.Length - 1];
+            Font lineFont = tinyFont;
+            bool found = false;
+            foreach (Font font in new Font[] { smallFont, tinyFont })
+            {
+                foreach (string variant in variants)
+                {
+                    if (found || TextWidth(g, variant, font) > w) continue;
+                    line = variant; lineFont = font; found = true;
+                }
+            }
+            TextRenderer.DrawText(g, line, lineFont, new Rectangle(x, Height - (int)(24 * k) + (smallFont.Height - lineFont.Height) * 4 / 5, w, (int)(18 * k)), Theme.Muted, f);
         }
     }
 
@@ -208,6 +271,26 @@ namespace TotalPcStressTest
             Invalidate();
         }
 
+        /// <summary>Kopie historie vytížení, aby ji mohlo převzít znovu postavené okno (přepnutí jazyka nebo vzhledu).</summary>
+        public float[][] SaveHistory(out int count)
+        {
+            count = samples;
+            float[][] copy = new float[hist.Length][];
+            for (int i = 0; i < hist.Length; i++) copy[i] = (float[])hist[i].Clone();
+            return copy;
+        }
+
+        /// <summary>Vrátí historii uloženou metodou SaveHistory. Nesedí-li počet procesorů, nechá grafy prázdné.</summary>
+        public void LoadHistory(float[][] saved, int count)
+        {
+            if (saved == null || saved.Length != hist.Length) return;
+            for (int i = 0; i < saved.Length; i++)
+                if (saved[i] == null || saved[i].Length != History) return;
+            for (int i = 0; i < saved.Length; i++) Array.Copy(saved[i], hist[i], History);
+            samples = Math.Max(0, Math.Min(History, count));
+            Invalidate();
+        }
+
         /// <summary>Která vlákna test právě zatěžuje a kolik chyb na nich našel.</summary>
         public void SetState(bool[] newTested, int[] newErrors)
         {
@@ -254,7 +337,7 @@ namespace TotalPcStressTest
                 if (cell.Width < 8 || cell.Height < 8) continue;
                 bool bad = errors[i] > 0;
                 Color lineColor = bad ? Theme.Bad : tested[i] ? Theme.Accent : Theme.Gray;
-                using (SolidBrush b = new SolidBrush(bad ? Theme.BannerBadBack : Theme.Card)) g.FillRectangle(b, cell);
+                using (SolidBrush b = new SolidBrush(bad ? Theme.BadCell : Theme.Card)) g.FillRectangle(b, cell);
 
                 if (samples > 0)
                 {
@@ -291,7 +374,7 @@ namespace TotalPcStressTest
                     if (bad)
                     {
                         Rectangle bottom = new Rectangle(cell.Left + pad, cell.Bottom - th - (int)(2 * k), cell.Width - 2 * pad, th);
-                        TextRenderer.DrawText(g, L.T("chyby: ", "errors: ") + errors[i], boldFont, bottom, Theme.Bad, lf);
+                        TextRenderer.DrawText(g, string.Format(L.T("chyby: {0}", "errors: {0}"), errors[i]), boldFont, bottom, Theme.Bad, lf);
                     }
                 }
             }
@@ -301,7 +384,13 @@ namespace TotalPcStressTest
     /// <summary>Upozornění před spuštěním testu: uložit práci, zkontrolovat chlazení.</summary>
     internal sealed class StartConfirmDialog : Form
     {
-        public StartConfirmDialog(bool cpu, bool ram, long ramBytes, bool onBattery, float k)
+        /// <summary>
+        /// Jen pro zkoušky (--dialogshot): rozměry okna a jeho částí a na konci slovo FITS, nebo DOES NOT FIT,
+        /// podle toho, jestli se text i popisky tlačítek vešly celé a okno se vejde na obrazovku.
+        /// </summary>
+        public readonly string FitReport;
+
+        public StartConfirmDialog(bool cpu, bool ram, long ramBytes, bool onBattery, float k, Rectangle screen)
         {
             Text = L.T("Než test spustíte", "Before you start the test");
             Font = Theme.NewFont("Segoe UI", 9f);
@@ -309,9 +398,9 @@ namespace TotalPcStressTest
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
-            BackColor = Color.White;
-            int extra = (cpu ? 52 : 0) + (ram ? 52 : 0) + (onBattery ? 52 : 0);
-            ClientSize = new Size((int)(580 * k), (int)((206 + extra) * k));
+            BackColor = Theme.Card;
+            if (Theme.Dark) ForeColor = Theme.Text;
+            Theme.DarkTitleBar(this);
 
             PictureBox pic = new PictureBox();
             pic.Image = SystemIcons.Warning.ToBitmap();
@@ -325,37 +414,66 @@ namespace TotalPcStressTest
             title.AutoSize = true;
             title.Location = new Point((int)(66 * k), (int)(20 * k));
 
+            const string gap = "\r\n\r\n";
             Label info = new Label();
             string text = L.T("Nestabilní počítač může během testu zamrznout nebo se sám restartovat. Neuložená práce v ostatních programech by se ztratila – uložte ji a programy raději zavřete.",
                               "An unstable computer may freeze or restart by itself during the test. Unsaved work in other programs would be lost – save it and preferably close those programs.");
             if (onBattery)
-                text += L.T("\r\n\r\n⚠ Počítač teď běží na baterii", "\r\n\r\n⚠ The computer is running on battery") + Power.PercentText +
-                        L.T(". Připojte nabíječku: na baterii procesor nejede naplno a test baterii rychle vybije.", ". Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly.");
+                // {0} je stav baterie v závorce s mezerou před ní, nebo nic.
+                text += gap + string.Format(L.T("⚠ Počítač teď běží na baterii{0}. Připojte nabíječku: na baterii procesor nejede naplno a test baterii rychle vybije.",
+                                                "⚠ The computer is running on battery{0}. Plug in the charger: on battery the processor does not run at full power and the test drains the battery quickly."),
+                                            Power.PercentText);
             if (cpu)
-                text += L.T("\r\n\r\nTest zahřeje procesor na maximum. Ujistěte se, že chlazení funguje; notebook připojte k nabíječce a položte na pevnou podložku.",
-                            "\r\n\r\nThe test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface.");
+                text += gap + L.T("Test zahřeje procesor na maximum. Ujistěte se, že chlazení funguje; notebook připojte k nabíječce a položte na pevnou podložku.",
+                                  "The test heats the processor to its maximum. Make sure the cooling works; plug a laptop into its charger and put it on a hard surface.");
             if (ram)
-                text += L.T("\r\n\r\nTest zabere téměř všechnu volnou paměť (", "\r\n\r\nThe test takes almost all free memory (") + Fmt.Mem(ramBytes) +
-                        L.T("). Windows a ostatní programy budou po dobu testu reagovat pomaleji.", "). Windows and other programs will respond more slowly while it runs.");
-            text += L.T("\r\n\r\nProtokol se průběžně ukládá na disk. Kdyby počítač během testu zamrzl nebo se restartoval, program při příštím spuštění oznámí, kdy test skončil.",
-                        "\r\n\r\nThe log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off.");
+                text += gap + string.Format(L.T("Test zabere téměř všechnu volnou paměť ({0}). Windows a ostatní programy budou po dobu testu reagovat pomaleji.",
+                                                "The test takes almost all free memory ({0}). Windows and other programs will respond more slowly while it runs."), Fmt.Mem(ramBytes));
+            text += gap + L.T("Protokol se průběžně ukládá na disk. Kdyby počítač během testu zamrzl nebo se restartoval, program při příštím spuštění oznámí, kdy test skončil.",
+                              "The log is saved to disk as the test runs. If the computer freezes or restarts during the test, the program will tell you at its next start when the test broke off.");
             info.Text = text;
-            info.SetBounds((int)(66 * k), (int)(54 * k), (int)(496 * k), (int)((96 + extra) * k));
 
-            Button ok = new Button();
+            Button ok = new ThemedButton();
             ok.Text = L.T("Spustit test", "Start test");
             ok.DialogResult = DialogResult.OK;
-            ok.SetBounds((int)(318 * k), (int)((160 + extra) * k), (int)(130 * k), (int)(30 * k));
 
-            Button cancel = new Button();
+            Button cancel = new ThemedButton();
             cancel.Text = L.T("Zrušit", "Cancel");
             cancel.DialogResult = DialogResult.Cancel;
-            cancel.SetBounds((int)(458 * k), (int)((160 + extra) * k), (int)(104 * k), (int)(30 * k));
+
+            // Texty jsou v každém jazyce jinak dlouhé: okno se jim přizpůsobí, aby nic nezůstalo uříznuté.
+            TextFormatFlags wrap = TextFormatFlags.WordBreak | TextFormatFlags.TextBoxControl;
+            int left = (int)(66 * k), pad = (int)(18 * k), btnH = (int)(30 * k);
+            int cancelW = Math.Max((int)(104 * k), TextRenderer.MeasureText(cancel.Text, Font).Width + (int)(28 * k));
+            int okW = Math.Max((int)(130 * k), TextRenderer.MeasureText(ok.Text, Font).Width + (int)(28 * k));
+            int titleW = TextRenderer.MeasureText(title.Text, title.Font).Width + (int)(8 * k);
+            int wide = Math.Max((int)(496 * k), Math.Max(titleW, okW + (int)(10 * k) + cancelW));
+            int infoH = TextRenderer.MeasureText(text, Font, new Size(wide, 0), wrap).Height + (int)(8 * k);
+            // Na nízké obrazovce se okno raději rozšíří, než aby se nevešlo na výšku.
+            int room = screen.Height - (int)(54 * k) - btnH - 2 * pad - SystemInformation.CaptionHeight - (int)(24 * k);
+            while (infoH > room && left + wide + pad + (int)(60 * k) < screen.Width)
+            {
+                wide += (int)(60 * k);
+                infoH = TextRenderer.MeasureText(text, Font, new Size(wide, 0), wrap).Height + (int)(8 * k);
+            }
+            info.SetBounds(left, (int)(54 * k), wide, infoH);
+            ClientSize = new Size(left + wide + pad, info.Bottom + (int)(12 * k) + btnH + pad);
+            cancel.SetBounds(ClientSize.Width - pad - cancelW, info.Bottom + (int)(12 * k), cancelW, btnH);
+            ok.SetBounds(cancel.Left - (int)(10 * k) - okW, cancel.Top, okW, btnH);
 
             Controls.Add(pic); Controls.Add(title); Controls.Add(info); Controls.Add(ok); Controls.Add(cancel);
             AcceptButton = ok;
             CancelButton = cancel;
             ActiveControl = ok;
+
+            // Kontrola nezávislá na výpočtu výše: kolik místa chtějí samy ovládací prvky.
+            int needH = info.GetPreferredSize(new Size(info.Width, 0)).Height;
+            int needOk = ok.GetPreferredSize(Size.Empty).Width, needCancel = cancel.GetPreferredSize(Size.Empty).Width;
+            bool fits = needH <= info.Height && needOk <= ok.Width && needCancel <= cancel.Width && title.Left + title.PreferredWidth <= ClientSize.Width &&
+                        Width <= screen.Width && Height <= screen.Height;
+            FitReport = "window " + Width + "x" + Height + " (screen " + screen.Width + "x" + screen.Height + "), text " + info.Width + "x" + info.Height + " needs height " + needH +
+                        ", start button " + ok.Width + " needs " + needOk + ", cancel button " + cancel.Width + " needs " + needCancel +
+                        ", title needs " + title.PreferredWidth + " of " + (ClientSize.Width - title.Left) + ": " + (fits ? "FITS" : "DOES NOT FIT");
         }
     }
 }
